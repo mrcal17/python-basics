@@ -1,0 +1,102 @@
+---
+kind: section
+title: "Numbers: int and float"
+order: 2
+moduleSlug: "02-variables-and-types"
+---
+
+Python has two main number types: **`int`** for whole numbers and **`float`** for numbers with a decimal point.
+
+## Integers (`int`)
+
+An `int` is a whole number — positive, negative, or zero, with no fractional part:
+
+```python
+age = 25
+temperature = -3
+zero = 0
+big = 1_000_000   # underscores are allowed as visual separators
+```
+
+One thing worth knowing: Python integers have **no size limit** built into the language. In many other languages, integers are capped at a certain number of bits (say, 32 or 64), and if you go past that the number overflows and wraps around. Python's `int` grows as large as your computer's memory allows:
+
+```python
+x = 2 ** 1000   # 2 to the 1000th power — a gigantic number
+print(x)        # prints all 302 digits, no overflow
+```
+
+You won't need this every day, but it's nice to know the floor never falls out from under you.
+
+## Floats (`float`)
+
+A `float` is a number with a decimal point:
+
+```python
+pi = 3.14159
+price = 19.99
+negative = -0.5
+whole_but_float = 2.0    # still a float because of the .0
+```
+
+Floats can also be written in scientific notation with an `e`: `1.5e3` means `1.5 * 10**3`, which is `1500.0`.
+
+A quirk you should know about right away: floats are **approximate**. Computers store them in binary, and some decimal numbers can't be represented exactly in binary — the same way `1/3` can't be written exactly as a decimal. This leads to surprises:
+
+```python
+print(0.1 + 0.2)    # 0.30000000000000004
+```
+
+That tiny error is real and comes up often enough that you'll see it in the wild. Don't panic — for most everyday uses, floats are fine. Just remember that comparing floats with `==` is fragile. (We'll see better ways later.)
+
+## Arithmetic operators
+
+Python has seven arithmetic operators. Here they are, applied to a pair of numbers:
+
+```python
+a = 7
+b = 2
+
+print(a + b)     # 9     addition
+print(a - b)     # 5     subtraction
+print(a * b)     # 14    multiplication
+print(a / b)     # 3.5   true division — always returns a float
+print(a // b)    # 3     floor division — divides, then rounds down
+print(a % b)     # 1     modulo — the remainder after division
+print(a ** b)    # 49    exponentiation — a to the power of b
+```
+
+Two of these deserve a closer look:
+
+- **`/` (true division)** always returns a `float`, even if the result has no fractional part. `10 / 2` is `5.0`, not `5`.
+- **`//` (floor division)** divides and throws away the fractional part, rounding *down* toward negative infinity. `7 // 2` is `3`. `(-7) // 2` is `-4`, not `-3`, because floor rounds toward negative infinity.
+- **`%` (modulo)** gives you the remainder. `7 % 2` is `1` because 7 divided by 2 is 3 with 1 left over. Handy for checking if a number is even: `n % 2 == 0`.
+
+Operators follow standard math precedence: `**` binds tighter than `*` and `/`, which bind tighter than `+` and `-`. Use parentheses when in doubt:
+
+```python
+print(2 + 3 * 4)     # 14, because * is evaluated first
+print((2 + 3) * 4)   # 20, because parentheses force + first
+```
+
+## Mixing ints and floats
+
+When you combine an `int` and a `float` in an arithmetic expression, Python **promotes** the result to `float`:
+
+```python
+print(3 + 1.5)     # 4.5       float wins
+print(type(3 + 1.5))  # <class 'float'>
+```
+
+So if you ever see a float appear where you expected an int, check whether a stray `.0` snuck into the math somewhere.
+
+## Checking the type with `type()`
+
+The built-in `type()` function tells you what type a value has:
+
+```python
+print(type(5))       # <class 'int'>
+print(type(5.0))     # <class 'float'>
+print(type(-17))     # <class 'int'>
+```
+
+You'll use this constantly while learning Python — any time you're unsure what you're holding, ask `type()`.

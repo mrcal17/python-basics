@@ -1,0 +1,95 @@
+---
+kind: section
+title: "Why `with`"
+order: 5
+moduleSlug: "11-input-output"
+---
+
+You have seen the `with` statement in the last two sections:
+
+```python
+with open("notes.txt") as f:
+    content = f.read()
+```
+
+It is time to explain why it exists and why it is the default way to work with files in Python.
+
+## Files are a limited resource
+
+When you call `open()`, your program asks the operating system to give it a **file handle** — a small bookkeeping object that tracks which file is open, where you are in it, whether you are reading or writing, and so on. Handles are not free. Every operating system has a cap on how many files a process can have open at once, and while that cap is usually high (thousands), a program with a bug that keeps opening files and never closing them will eventually hit the limit and crash.
+
+Even before you hit the cap, leaving files open is a bad idea for other reasons:
+
+- On some systems (Windows especially), an open file is **locked** — other programs cannot modify or delete it until you let it go.
+- Writes are often **buffered** in memory and only actually flushed to disk when the file is closed. If you forget to close the file after writing, the data may simply never reach disk, and another program reading the file will see outdated content (or nothing at all).
+
+So closing a file is not optional. The question is just: how do you make sure it always happens?
+
+## The manual way: `f.close()` (and why it's fragile)
+
+The first thing you might try is to call `.close()` yourself:
+
+```python
+f = open("notes.txt")
+content = f.read()
+f.close()
+```
+
+This works fine as long as nothing goes wrong between opening and closing. But what if `.read()` raises an exception? Then `f.close()` never runs, and the file stays open until the program exits.
+
+You can fix this properly with a `try` / `finally` block (a feature covered later in the course on error handling). The idea is that the `finally` clause runs no matter what — even if an exception was raised:
+
+```python
+f = open("notes.txt")
+try:
+    content = f.read()
+finally:
+    f.close()
+```
+
+This is correct, but it is noisy. You would have to write these four lines every single time you touch a file. That is a lot of ceremony for something you do constantly.
+
+## The `with` statement handles it for you
+
+Python's `with` statement is exactly the clean solution. It is purpose-built for this pattern: acquire a resource, use it, release it no matter what.
+
+```python
+with open("notes.txt") as f:
+    content = f.read()
+```
+
+Here is what the `with` line actually does, step by step:
+
+1. Evaluate `open("notes.txt")` — this returns a file object.
+2. Bind that file object to the name `f` (that is what `as f` means).
+3. Run the indented block.
+4. **When the block ends, close the file** — even if an exception was raised inside.
+
+That last step is the whole point. Whether the block finishes normally, returns early from inside a function, or crashes with an exception, Python guarantees the file gets closed. You never have to write a `try`/`finally` yourself for this.
+
+## The rule of thumb
+
+**Use `with` whenever you open a file.** The longer form with `try`/`finally` exists, and in rare advanced situations you may see code that does not use `with` — for instance, when the file handle needs to live beyond a single block. But for everyday reading and writing, `with` is the right tool, full stop. Any Python code review will flag a bare `open()` without a matching `close()` as a bug.
+
+```python
+# Good — close happens automatically.
+with open("data.txt") as f:
+    for line in f:
+        print(line.rstrip("\n"))
+
+# Acceptable, but verbose — and easy to get wrong.
+f = open("data.txt")
+try:
+    for line in f:
+        print(line.rstrip("\n"))
+finally:
+    f.close()
+
+# Bad — if anything in the loop raises, the file stays open.
+f = open("data.txt")
+for line in f:
+    print(line.rstrip("\n"))
+f.close()
+```
+
+The `with` statement will come back in later modules for other resources that need clean-up (locks, network connections, database sessions). The pattern is the same every time: a block, a guaranteed release. Get used to it here with files, and it will feel natural everywhere else.

@@ -1,0 +1,78 @@
+---
+kind: section
+title: "return"
+order: 2
+moduleSlug: "10-functions"
+---
+
+The `return` statement is how a function hands a value back to whoever called it. Understanding it properly means understanding two things: what it sends back, and what happens to the rest of the function when it runs.
+
+## `return` sends a value back
+
+The simplest shape is `return <expression>`. Python evaluates the expression on the right, and that value becomes the result of the function call:
+
+```python
+def square(x):
+    return x * x
+
+y = square(6)
+print(y)      # 36
+```
+
+The function `square` returns `x * x`. The line `y = square(6)` calls the function with `x = 6`, gets back the value `36`, and assigns it to `y`. The return value can be used anywhere a value can be used — stored in a variable, passed to another function, used in an expression:
+
+```python
+print(square(3) + square(4))    # 9 + 16 = 25
+```
+
+## `return` also exits the function
+
+The second thing `return` does is just as important: **it ends the function immediately**. Any code below the `return` in the same function body does not run.
+
+```python
+def absolute_value(x):
+    if x < 0:
+        return -x
+    return x
+
+print(absolute_value(-7))   # 7
+print(absolute_value(3))    # 3
+```
+
+When `absolute_value(-7)` is called, `x` is `-7`, so `x < 0` is `True`, and the function hits `return -x`, which returns `7`. The line `return x` below it is skipped entirely — the function is already done. This "return early" pattern is extremely common: you check a condition, return the answer if you've found it, and keep going otherwise.
+
+## Functions without `return` give you `None`
+
+If a function finishes without ever hitting a `return` statement, Python still gives you back a value: the special value `None`. `None` is Python's way of saying "nothing here; no answer."
+
+```python
+def say_hi(name):
+    print("Hi, " + name)
+
+result = say_hi("Ada")   # prints "Hi, Ada"
+print(result)            # None
+```
+
+`say_hi` prints something, but it never returns anything, so `result` ends up as `None`. That is not a bug — it is the default. A function that only has a *side effect* (like printing, or writing a file) and has nothing to hand back is perfectly fine; it just returns `None` implicitly.
+
+This is a very common source of confusion for beginners. If you write `x = my_list.sort()` expecting `x` to be the sorted list, you will be surprised: `list.sort()` sorts the list in place and returns `None`, so `x` is `None`. The `print` function, likewise, returns `None`. Getting comfortable with `None` as "no meaningful result" is part of reading Python code.
+
+## Bare `return` is legal
+
+You are also allowed to write `return` all by itself, with nothing after it. This exits the function early and returns `None`:
+
+```python
+def warn_if_negative(x):
+    if x >= 0:
+        return                     # bare return; we are done
+    print("Warning: x is negative:", x)
+
+warn_if_negative(5)     # nothing printed; function returned early
+warn_if_negative(-2)    # prints: Warning: x is negative: -2
+```
+
+A bare `return` is how you bail out of a function when there's no meaningful value to hand back but you still want to stop. Functionally, `return` and `return None` mean exactly the same thing.
+
+## One function, one clear job
+
+A quick stylistic note. A function should usually either **return a value** (given inputs, compute and hand back an answer) or **have a side effect** (print, write a file, send a message), but not confusingly mix both. `area_circle(r)` returns a number. `print_report(data)` prints and returns nothing. If a function does both and it's not obvious from the name, your reader has to guess whether to capture its return value.

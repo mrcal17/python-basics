@@ -1,0 +1,98 @@
+---
+kind: section
+title: "print() revisited"
+order: 1
+moduleSlug: "11-input-output"
+---
+
+You met `print()` in Module 1 and have used it constantly since. It turns out `print` has a few more options than you have touched, and now is a good time to see them all in one place. They are the kind of thing you will reach for once in a while — and when you need them, nothing else will do.
+
+## Recap: multiple arguments and `sep=`
+
+When you call `print` with more than one argument, Python joins them with a space by default:
+
+```python
+print("one", "two", "three")
+# one two three
+```
+
+The keyword argument `sep=` changes what goes **between** the arguments:
+
+```python
+print("2024", "11", "25", sep="-")
+# 2024-11-25
+
+print("a", "b", "c", sep=", ")
+# a, b, c
+```
+
+`sep` takes any string, including the empty string `""`, which glues everything together with nothing in between.
+
+## Recap: `end=` controls the line ending
+
+Every `print` call ends with a newline character (`\n`) by default, which is why two calls show up on two different lines. The keyword argument `end=` replaces that newline with something else:
+
+```python
+print("Loading", end="... ")
+print("done!")
+# Loading... done!
+```
+
+Set `end=""` and the next `print` will pick up right where the last one left off on the same line.
+
+## `flush=True` — force the output out immediately
+
+Python sometimes **buffers** its output — it collects a bit of text and only actually writes it to the screen once there is enough, or once the program ends. Ninety-nine percent of the time you do not notice. But occasionally you want a message to appear *right now*, for example when you are printing progress dots in a long-running loop:
+
+```python
+import time
+
+for i in range(5):
+    print(".", end="", flush=True)
+    time.sleep(1)
+print(" done")
+```
+
+Without `flush=True`, those dots might all appear in a burst at the end instead of one per second. Passing `flush=True` tells `print` to push the output immediately. You will not need this often, but it is the fix when "my print statements aren't showing up in the right order."
+
+## A quick word about `sys.stderr`
+
+Programs actually have **two** output streams. The default one, where `print` sends text, is called **standard output** (`stdout`). There is a second one called **standard error** (`stderr`), meant for error messages and diagnostic information that should not be confused with the program's normal output. You can send a `print` call there by passing the `file=` keyword argument:
+
+```python
+import sys
+
+print("Something went wrong!", file=sys.stderr)
+```
+
+You do not need this yet — just know the channel exists, and that you will use it in later modules when we talk about error handling.
+
+## f-strings for nicely formatted output
+
+When you want to mix variables and text together, the cleanest approach is an **f-string** (formatted string literal). You put an `f` before the opening quote, and anything inside curly braces `{}` is evaluated as Python:
+
+```python
+name = "Ada"
+age = 30
+print(f"{name} is {age} years old.")
+# Ada is 30 years old.
+```
+
+You can put expressions inside the braces too, not just variable names:
+
+```python
+price = 19.99
+quantity = 3
+print(f"Total: ${price * quantity}")
+# Total: $59.97
+```
+
+And you can control the formatting with a colon. For example, `:.2f` means "as a float, rounded to 2 decimal places":
+
+```python
+pi = 3.14159265
+print(f"pi is about {pi:.2f}")
+# pi is about 3.14
+```
+
+f-strings were added in Python 3.6 and have become the default way to build up display text. Prefer them over older approaches like string concatenation (`"Hello " + name`) or the `%` operator — they are shorter, clearer, and less error-prone. You will see them throughout the rest of the course.

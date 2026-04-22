@@ -1,0 +1,19 @@
+---
+kind: module
+title: "Input and Output"
+order: 11
+---
+
+Every program you have written so far has lived in a bubble. Values appear as literals in your source code, a few lines run, and the output vanishes when the script ends. That is fine for learning, but it is not how real programs work. Real programs have to **talk to the world**. They ask the person at the keyboard a question and wait for the answer. They print results the user can actually read. They save data to a file so it is still there tomorrow.
+
+This whole area of programming — getting information into and out of your program — is called **input and output**, or **I/O**. In this module we cover the three most common I/O tasks in Python:
+
+- **Writing to the screen** with `print()`. You have used `print` since Module 1, but it has more knobs than you have touched — separators, line endings, flushing, and a cousin called `sys.stderr` for error messages.
+- **Reading from the keyboard** with `input()`. This is how your program asks the person running it for a value. There is one important gotcha: `input()` always gives you back a string, even if the user typed a number, so you will often need to convert.
+- **Reading and writing files** with `open()`. A file on disk is just a stream of characters; Python gives you a simple object you can read from or write to, and once you learn the standard pattern (the `with` statement), files become surprisingly pleasant to work with.
+
+A theme runs through all of this: I/O is where your program meets something it does not control. The user might type the wrong thing. A file might not exist. Handling those surprises gracefully is a topic for a later module on error handling; for now, focus on the mechanics of getting values in and values out.
+
+One last note before we start. There is a small but important idea called **closing** a file. When you open a file, your program holds a resource the operating system has to let go of eventually. If you forget, weird things happen — data you wrote might not be saved, or the file might stay locked. Python gives you a tool called the `with` statement that handles this automatically, and you will use it almost every time you touch a file. The last section explains why.
+
+Work through the sections in order. By the end you will be able to write interactive programs, read configuration out of files, and save results back to disk — the building blocks of almost every useful script.

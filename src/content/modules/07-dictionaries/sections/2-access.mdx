@@ -1,0 +1,76 @@
+---
+kind: section
+title: "Access and assignment"
+order: 2
+moduleSlug: "07-dictionaries"
+---
+
+Once you have a dictionary, you need to do three things with it: look a value up, change a value, and remove a value. Python uses square-bracket notation for all three — the same `d[key]` syntax does different jobs depending on where it appears.
+
+### Looking up a value
+
+To read the value stored under a key, put the key in square brackets after the dictionary's name:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+print(ages["Ada"])     # 36
+print(ages["Grace"])   # 85
+```
+
+Read `ages["Ada"]` as "the value that `ages` stores for the key `Ada`."
+
+There is one thing to be careful about: if the key is not in the dictionary, Python raises a `KeyError` and your program stops:
+
+```python
+ages = {"Ada": 36, "Linus": 54}
+print(ages["Turing"])
+# KeyError: 'Turing'
+```
+
+That is often what you want — a crash is easier to spot and fix than silent bad data — but sometimes you need to check first, or fall back to a default. The next section covers two safer ways to do this. For now, just know that `d[key]` assumes the key is there, and complains loudly if it is not.
+
+### Setting or updating a value
+
+To add a new entry or change an existing one, use square brackets on the **left** side of an assignment:
+
+```python
+ages = {"Ada": 36, "Linus": 54}
+ages["Grace"] = 85      # adds a new entry
+ages["Ada"] = 37        # overwrites the existing value
+print(ages)
+# {'Ada': 37, 'Linus': 54, 'Grace': 85}
+```
+
+This is the same `=` you already know from variable assignment. The rule is simple: if the key is not already in the dictionary, Python adds a new entry; if it is already there, Python overwrites the old value. You cannot get "duplicate key" errors, because each key is unique by design.
+
+### Removing an entry
+
+To delete a key-value pair, use Python's `del` keyword followed by the lookup expression:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+del ages["Linus"]
+print(ages)
+# {'Ada': 36, 'Grace': 85}
+```
+
+`del ages["Linus"]` removes both the key `"Linus"` and its value from the dictionary. Like with `d[key]`, if the key is not there, Python raises a `KeyError`. So `del` also assumes the key exists.
+
+### Counting entries with `len()`
+
+The built-in `len()` function, which you already know from lists and strings, works on dictionaries too. It tells you how many key-value pairs are in the dictionary:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+print(len(ages))   # 3
+ages["Alan"] = 41
+print(len(ages))   # 4
+del ages["Linus"]
+print(len(ages))   # 3
+```
+
+One subtle point: `len(d)` counts pairs, not individual keys and values. A dictionary with three pairs has length 3, not 6. Each pair counts once.
+
+### A quick mental model
+
+Think of a dictionary as a set of labeled boxes. Each label (the key) is unique, and behind it sits a value. `d[key]` opens the box; `d[key] = value` relabels the box (or builds a new one if no box with that label existed); `del d[key]` throws the box away; `len(d)` counts the boxes. That is nearly the whole story for everyday use.

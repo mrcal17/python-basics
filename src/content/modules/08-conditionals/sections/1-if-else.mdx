@@ -1,0 +1,58 @@
+---
+kind: section
+title: "if / else"
+order: 1
+moduleSlug: "08-conditionals"
+---
+
+An `if` statement is how you tell Python to run some code only when a certain condition is true. Here is the simplest possible form:
+
+```python
+age = 20
+if age >= 18:
+    print("You can vote.")
+```
+
+Let's pick this apart piece by piece, because every little detail matters.
+
+- The keyword `if` starts the statement.
+- `age >= 18` is the **condition** — an expression that evaluates to either `True` or `False`. Here, `age` is `20`, so `age >= 18` evaluates to `True`.
+- The **colon** `:` at the end of the `if` line is required. Forgetting it is the single most common mistake beginners make. If you leave it off, Python will raise a `SyntaxError`.
+- The next line, `print("You can vote.")`, is **indented** by four spaces. That indentation is what tells Python, "this line belongs inside the `if`." When the condition is true, every indented line runs in order. When the condition is false, they are all skipped.
+
+Indentation, in Python, is not just a style preference — it is part of the language itself. Other languages use curly braces `{}` or keywords like `end` to mark blocks of code; Python uses the indentation on the left. **Four spaces per level** is the universal convention, and you should stick to it religiously. Do not mix tabs and spaces — this causes errors that are notoriously hard to see. Most code editors, including VS Code, will insert four spaces when you press the **Tab** key on a Python file.
+
+**Adding an `else` branch.** Often you want to do one thing when the condition is true and something different when it is false. That is what `else` is for:
+
+```python
+age = 15
+if age >= 18:
+    print("You can vote.")
+else:
+    print("You are too young to vote.")
+```
+
+Only one of the two `print` lines will run — never both. When `age` is `15`, the condition `age >= 18` is `False`, so Python skips the `if` block and runs the `else` block instead. Notice that `else` also ends in a colon, and its body is also indented by four spaces. The `else` keyword lines up vertically with the `if` it belongs to.
+
+**An `if` block can have many lines.** You are not limited to a single indented line — put as many as you need, and they will all run in order when the condition is true:
+
+```python
+password = "secret123"
+if len(password) < 8:
+    print("Password is too short.")
+    print("Please choose a longer one.")
+    print("At least 8 characters, please.")
+```
+
+As long as every line is indented by the same amount, Python considers them part of the same block. The block ends when you go back to the original (un-indented) level:
+
+```python
+if age >= 18:
+    print("Welcome!")
+    print("You can vote.")
+print("Thanks for visiting.")  # always runs, regardless of age
+```
+
+That final `print` line is *not* indented, so it is not part of the `if` block. It runs every time, whether or not the condition was true. This is the whole mechanic: **indentation defines the block**. Once you get used to it, Python code becomes remarkably easy to read because the shape of the code matches the shape of the logic.
+
+One last detail: the condition does not have to be a comparison. It can be any expression that Python can turn into a boolean. `if True:` always runs its body; `if False:` never does. We will see more interesting conditions in the sections ahead.

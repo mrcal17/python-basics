@@ -1,0 +1,60 @@
+---
+kind: section
+title: "Creating dictionaries"
+order: 1
+moduleSlug: "07-dictionaries"
+---
+
+There are three common ways to create a dictionary in Python. Let's meet all of them.
+
+**1. The empty dictionary.** If you want a dictionary you can add things to later, you start with an empty one. You do that with a pair of curly braces:
+
+```python
+contacts = {}
+```
+
+That creates a dictionary called `contacts` with no entries in it. Be careful: it looks very similar to the empty `set`, which you will meet in a later module — but for now, empty curly braces always mean an empty dictionary.
+
+**2. The braces-with-pairs form.** Most of the time, you know what you want to put in the dictionary right away. You write the pairs inside curly braces, separating the key from the value with a colon `:`, and separating each pair from the next with a comma `,`:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+prices = {"apple": 1.25, "banana": 0.40, "cherry": 3.75}
+```
+
+Read the first example out loud: "Ada maps to 36, Linus maps to 54, Grace maps to 85." The thing on the left of each colon is the **key**; the thing on the right is the **value**. You can spread the pairs across multiple lines if the dictionary is big — Python will not complain as long as the braces are balanced:
+
+```python
+ages = {
+    "Ada": 36,
+    "Linus": 54,
+    "Grace": 85,
+}
+```
+
+It is common to leave a trailing comma after the last pair; it makes adding new lines later less error-prone.
+
+**3. The `dict()` function.** Python also gives you a built-in function called `dict()` that can build a dictionary from keyword arguments. This form is handy when your keys are simple names:
+
+```python
+ages = dict(Ada=36, Linus=54, Grace=85)
+```
+
+This produces the same dictionary as the brace form above. The catch is that because keyword-argument names have to follow Python's rules for variable names, you cannot use this form if your keys contain spaces, numbers at the start, or any punctuation. So `dict(name="Ada")` works, but `dict("full name"="Ada")` does not — for keys like `"full name"` you must use the brace form.
+
+### What can be a key?
+
+Not every value is allowed to be a dictionary key. Python requires keys to be **immutable** — that is, values that cannot be changed after they are created. The practical list of what works:
+
+- **Strings** are the most common keys: `"name"`, `"email"`, `"Ada"`.
+- **Numbers** work fine: `1`, `42`, `3.14`.
+- **Tuples** work *if* their contents are also immutable: `(1, 2)` is a valid key, `("x", "y")` is a valid key.
+- **Lists do not work** — they are mutable, so Python refuses to use them as keys:
+
+```python
+bad = {[1, 2]: "nope"}   # TypeError: unhashable type: 'list'
+```
+
+Why this rule? Dictionaries use keys to quickly find values, and that only works if the key's identity stays stable. If you could use a list as a key and then append to it, the dictionary would lose track of where the value was stored. You will meet the word **hashable** later in your Python journey — for now, just remember: strings, numbers, and tuples are fine; lists are not.
+
+Values, on the other hand, can be anything at all — numbers, strings, lists, other dictionaries, you name it. The restriction only applies to keys.

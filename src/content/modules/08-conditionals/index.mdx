@@ -1,0 +1,25 @@
+---
+kind: module
+title: "Conditionals"
+order: 8
+---
+
+A program that always does the same thing is not very interesting. The moment you want a program to *react* to its input — charge extra on weekends, greet returning users differently than new ones, refuse to log someone in with a wrong password — you need a way to ask a question and take different paths depending on the answer. That ability to choose is called **control flow**, and the most fundamental tool for it is the `if` statement.
+
+An `if` statement reads almost like English. You write a **condition** — some expression that Python can evaluate as either true or false — and you indent the lines that should only run when that condition is true. If you also want something to happen in the opposite case, you add an `else` block. If there are several alternatives to consider, Python offers `elif` (short for "else if") to chain them together cleanly. The shape is simple, but the idea is powerful: with these three keywords you can express every decision your program ever needs to make.
+
+```python
+temperature = 72
+if temperature > 80:
+    print("It is hot.")
+elif temperature > 60:
+    print("It is nice out.")
+else:
+    print("It is chilly.")
+```
+
+What goes inside the parentheses after `if` doesn't have to be a simple comparison. It can be any Python expression. This is where two big ideas come in. The first is **comparison operators** — the familiar `==`, `!=`, `<`, `>`, `<=`, `>=` that let you compare values. The second is **logical operators** — `and`, `or`, and `not` — which let you combine smaller conditions into bigger ones. Want to check that someone is both logged in *and* an admin? `if logged_in and is_admin:`. Want to know that a number is outside a range? `if x < 0 or x > 100:`. These words are how you build up the actual logic of your program.
+
+There is one more wrinkle to learn about, and it is one of Python's most distinctive features: **truthiness**. It turns out that any value in Python can be used as a condition, not just `True` and `False`. Empty containers, zero, `None`, and the empty string all count as "false"; everything else counts as "true". This lets you write natural-sounding checks like `if my_list:` to mean "if the list has anything in it." Once you know the rules, your conditions become shorter and more readable.
+
+This module covers all of the above: basic `if` and `else`, chained `elif`, the comparison operators, the logical operators, the rules of truthiness, and finally the **ternary expression** — a one-line shortcut for simple either-or assignments. Work through the sections in order, and by the end your programs will be able to make real decisions.

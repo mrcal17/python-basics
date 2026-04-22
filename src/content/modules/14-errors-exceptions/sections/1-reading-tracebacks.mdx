@@ -1,0 +1,86 @@
+---
+kind: section
+title: "Reading a traceback"
+order: 1
+moduleSlug: "14-errors-exceptions"
+---
+
+When a Python program crashes, it prints a **traceback**: a report that shows where the error happened and how your code got there. Beginners often look at tracebacks as walls of noise. They are not. They have a fixed structure, and once you know the shape, you can usually find the bug in seconds.
+
+Here is a tiny program that crashes, and the traceback it produces.
+
+```python
+def greet(name):
+    return "Hello, " + name
+
+def main():
+    names = ["Ada", "Linus", None]
+    for n in names:
+        print(greet(n))
+
+main()
+```
+
+Running this gives:
+
+```
+Traceback (most recent call last):
+  File "hello.py", line 9, in <module>
+    main()
+  File "hello.py", line 7, in main
+    print(greet(n))
+  File "hello.py", line 2, in greet
+    return "Hello, " + name
+           ~~~~~~~~~~^~~~~~
+TypeError: can only concatenate str (not "NoneType") to str
+```
+
+Let's read it carefully, because every part tells you something.
+
+### Read from the bottom, not the top
+
+The **most important line is the last one**:
+
+```
+TypeError: can only concatenate str (not "NoneType") to str
+```
+
+This is the **exception type** (`TypeError`) followed by a colon and a **message** (`can only concatenate str (not "NoneType") to str`). The type tells you the *kind* of problem — a type mismatch in this case. The message tells you the *specifics* — Python tried to add a string and a `None`, and cannot. When you are new to Python, this last line alone usually tells you what happened. Read it first. Always.
+
+### Then look at the last frame
+
+Above the exception line, Python shows you a chain of function calls called **frames**. Each frame is introduced by a `File "...", line N, in <name>` header, followed by the line of code that was running in that frame. The **top of the chain** is where your program started; the **bottom** of the chain is where the exception was actually raised.
+
+In the example:
+
+- Frame 1: line 9, `main()` — this is where execution entered `main`.
+- Frame 2: line 7, `print(greet(n))` — inside `main`, we called `greet(n)`.
+- Frame 3: line 2, `return "Hello, " + name` — inside `greet`, this is the line that actually blew up.
+
+The line number you want is almost always the one closest to the error message — here, line 2. That is where to look first. The frames above it are the chain of calls that led there, which is useful context when the bug is caused by the wrong *argument* being passed in rather than by the function itself.
+
+### "Most recent call last"
+
+That first line, `Traceback (most recent call last):`, is reminding you of the order. The list is printed oldest call first, newest call last. It reads top-to-bottom like a story: "`main` was called, then inside `main` we called `greet`, then inside `greet` this line failed." If you get confused about which end is which, remember: **the line right above the error message is the line that broke**.
+
+### The little arrows
+
+In Python 3.11 and later, Python also underlines the exact expression that caused the error:
+
+```
+    return "Hello, " + name
+           ~~~~~~~~~~^~~~~~
+```
+
+The `^` points at the operator or sub-expression that raised. In this case, the `+` between `"Hello, "` and `name` is highlighted, which confirms the concatenation is the problem — not, say, a bug in `return`. For long lines with many sub-expressions, this pointer is a huge time-saver.
+
+### Checklist for a traceback
+
+When you see a traceback, scan in this order:
+
+1. **Last line** — what type of exception, and what does the message say?
+2. **Bottom frame** — which file and which line number is the error on? Open that line in your editor.
+3. **The arrows (if present)** — which part of that line?
+4. **Walk up the frames only if needed** — when the bottom frame looks innocent, the real bug is usually that a caller passed the wrong value in. The frames above tell you who called who.
+
+That four-step scan handles the vast majority of first-year Python bugs. The rest of this module teaches you what to *do* once you have identified the problem — and, for errors you can see coming, how to handle them gracefully before they ever become a traceback.

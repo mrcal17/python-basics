@@ -1,0 +1,15 @@
+---
+kind: module
+title: "Strings"
+order: 3
+---
+
+Almost every program you will ever write needs to deal with text — names, messages, file paths, lines read from a file, things people type into a form. In Python, a piece of text is called a **string**. A string is a *sequence of characters*, which just means an ordered row of individual letters, digits, spaces, or punctuation marks stored one after the other. The word `Hello` is a string made of five characters: `H`, `e`, `l`, `l`, `o`, in that exact order.
+
+Python has unusually rich built-in support for strings. Many languages hand you a bare minimum — "here is a blob of text, good luck" — and then make you hunt through separate libraries to do simple jobs like chop a string in half or glue two of them together. Python does the opposite. Strings are first-class citizens of the language, and an enormous amount of useful behaviour is baked in. You can ask a string how long it is, pull out a single character, take a slice of characters in the middle, replace one piece of text with another, split text on a comma, glue a list of words back together with spaces between them, turn all the letters lowercase, check whether the string starts with `"http"` — all without importing anything. Once you know the common patterns, reading and writing text in Python feels almost effortless.
+
+This module covers the everyday ways you will create and manipulate strings. We will start by looking at the different ways to *write a string down* in your code — single quotes, double quotes, triple quotes for text that spans multiple lines, and **escape sequences** like `\n` for putting a newline inside a string. Then we will see how to glue strings together with `+` and repeat them with `*`, and why Python refuses to glue a string onto a number without you being explicit about what you want.
+
+After that we will meet **indexing** and **slicing**, which are the tools you use to reach into a string and grab a specific character or a range of characters. We will work through the most useful string **methods** — small built-in functions attached to every string, like `.upper()`, `.strip()`, `.split()`, and `.replace()` — and see how to combine them. Then we will take a proper look at **f-strings**, which are the modern, readable way to paste values into a piece of text. Finally we will end on an important idea that trips up a lot of beginners: strings are **immutable**, meaning once a string exists, you cannot change it in place. You can only build a new one.
+
+Use the table of contents below to work through each section in order.

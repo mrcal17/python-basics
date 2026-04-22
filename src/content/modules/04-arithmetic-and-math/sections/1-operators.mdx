@@ -1,0 +1,58 @@
+---
+kind: section
+title: "Arithmetic operators"
+order: 1
+moduleSlug: "04-arithmetic-and-math"
+---
+
+Let's start with the four operations you already know from school. In Python they are written like this:
+
+```python
+2 + 3    # 5   (addition)
+10 - 4   # 6   (subtraction)
+6 * 7    # 42  (multiplication)
+15 / 4   # 3.75 (division)
+```
+
+No surprises there, except for one detail worth pausing on. When you divide two whole numbers with `/`, Python *always* gives you back a number with a decimal point — even when the division comes out exactly. For example, `8 / 2` is `4.0`, not `4`. This is called **true division**: the `/` operator always produces a **float** (a number with a fractional part), regardless of the inputs. That is a deliberate design choice in Python 3 and it is one of the first things to get comfortable with.
+
+If you actually want integer division — the kind of division you did before you learned about fractions, where `7` divided by `2` is `3` with a leftover of `1` — Python gives you two separate operators:
+
+```python
+7 // 2   # 3  (integer division, a.k.a. "floor division")
+7 % 2    # 1  (modulo — the remainder left over)
+```
+
+The `//` operator is called **floor division** because it rounds *down* toward the smaller number. The `%` operator is called **modulo** and gives you just the remainder. These two are a matched pair: if you floor-divide and then take the modulo of the same two numbers, you have enough information to reconstruct the original. Modulo is surprisingly useful in everyday code — for example, `n % 2` is `0` when `n` is even and `1` when `n` is odd, which is the standard way to test evenness.
+
+Finally, there is the **exponent** operator, written as `**`:
+
+```python
+2 ** 3   # 8    (two cubed)
+5 ** 2   # 25   (five squared)
+2 ** 0.5 # 1.41... (the square root of two)
+```
+
+> **Note:** Do not use `^` for exponents in Python. In many calculators and some other languages `^` means "to the power of", but in Python `^` is a completely different operator (bitwise XOR) and will silently give you the wrong answer. The Python operator for powers is always `**`.
+
+## Operator precedence
+
+When several operators appear in the same expression, Python needs a rule to decide which one to do first. The rule is the same one you learned in school and is often called **PEMDAS** (Parentheses, Exponents, Multiplication and Division, Addition and Subtraction). Exponents bind tightest, then multiplication and division, then addition and subtraction last. Operators at the same level run left to right.
+
+```python
+2 + 3 * 4      # 14, not 20 — multiplication happens first
+10 - 4 - 1     # 5  — left to right
+2 ** 3 ** 2    # 512 — exponents are right-to-left: 2 ** (3 ** 2) = 2 ** 9
+```
+
+Memorizing all of that is a waste of brain space. The professional habit is to **use parentheses** whenever there is any chance of ambiguity. Your future self reading the code six months later will thank you:
+
+```python
+# unclear
+price = base + base * tax_rate - discount * base
+
+# clear
+price = base + (base * tax_rate) - (discount * base)
+```
+
+Parentheses never change the meaning of correct code — they only make the order of operations obvious. When in doubt, add them.

@@ -1,0 +1,17 @@
+---
+kind: module
+title: "Functions"
+order: 10
+---
+
+Up until now, your programs have been *scripts* — a list of instructions from top to bottom that the computer follows once, in order. That works fine for tiny tasks, but it doesn't scale. As soon as you want to do the same thing twice, in slightly different situations, you start wishing you had a way to **name a block of code once and use it whenever you need it**. That is exactly what a function is.
+
+A **function** is a named, reusable chunk of code. You define it once, you give it a name, and from then on you can run that chunk as often as you like by mentioning its name. Usually, a function takes some **inputs** (called *arguments*), does some work with them, and sends back a **result** (called the *return value*). The built-in `print`, `len`, `round`, and `input` that you have already been using are all functions. Now you are going to learn how to write your own.
+
+Why bother? Three reasons. First, **you stop repeating yourself**. If the same handful of lines shows up in three different places, a function lets you write them once and call them three times. When the logic needs to change, you fix it in one spot instead of three. Second, **you give your code a vocabulary**. A well-named function like `calculate_total(prices)` tells a reader exactly what is happening — much more useful than five lines of arithmetic they have to decode. Third, **you make your code testable**. A function with clear inputs and outputs is something you can poke at in isolation. This is the point at which your code stops being a script you run top to bottom and starts being a small library of named tools.
+
+This module walks through everything you need to write solid, readable functions. We start with the `def` keyword and the basic shape of a definition — the name, the parameters in parentheses, the indented body, and the `return` statement that sends a value back out. Then we take a careful look at `return`, including the quietly surprising fact that a function without one still returns something (it returns `None`). After that we move on to **arguments**: positional arguments, default values for arguments the caller can skip, and a brief heads-up about a famous beginner trap with *mutable* defaults. Next we meet **keyword arguments**, where you call a function by naming the arguments explicitly — great for clarity when a function has several parameters. We then touch on **scope**, the rule that variables created inside a function are private to it and don't leak out. Finally, we cover **docstrings**, the short piece of documentation you write as the first line of a function's body, and show how `help()` uses them.
+
+By the end of the module, you will write six small math-helper functions in the capstone — clean, documented, and tested.
+
+Use the table of contents below to work through each section in order.

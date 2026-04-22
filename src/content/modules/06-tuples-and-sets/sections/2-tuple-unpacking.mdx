@@ -1,0 +1,93 @@
+---
+kind: section
+title: "Tuple unpacking"
+order: 2
+moduleSlug: "06-tuples-and-sets"
+---
+
+**Tuple unpacking** is one of Python's most loved features. It is a small piece of syntax that lets you pull multiple values out of a tuple in a single line, and once you see it you will notice it all over real-world Python code.
+
+### The basic idea
+
+When the left side of an `=` sign has multiple names separated by commas, and the right side is a tuple of the same length, Python assigns each value in the tuple to the corresponding name on the left:
+
+```python
+pair = (1, 2)
+a, b = pair
+print(a)   # 1
+print(b)   # 2
+```
+
+You can also skip the intermediate variable and unpack a tuple directly from a literal:
+
+```python
+a, b = (1, 2)
+# or even more naturally, without the brackets:
+a, b = 1, 2
+```
+
+Notice the right side in the last line: `1, 2` with no brackets. Python treats any comma-separated sequence of values as a tuple by default. The round brackets in `(1, 2)` are only there to make the tuple easier to read — the comma is what actually creates a tuple.
+
+### The classic use: swapping two variables
+
+In many other programming languages, swapping the values of two variables requires a temporary third variable. In Python, tuple unpacking makes it a one-liner:
+
+```python
+a = 1
+b = 2
+
+a, b = b, a   # swap!
+
+print(a)  # 2
+print(b)  # 1
+```
+
+Read the swap line as "build a tuple `(b, a)`, then unpack it into `a, b`." The right side is evaluated first, so both original values are safely captured in the tuple before either name is reassigned.
+
+### Returning multiple values from a function
+
+A function in Python technically returns only one object, but that one object can be a tuple — which gives you the effect of returning several values at once:
+
+```python
+def min_and_max(numbers):
+    return min(numbers), max(numbers)   # returns a tuple
+
+lo, hi = min_and_max([3, 1, 4, 1, 5, 9, 2, 6])
+print(lo)  # 1
+print(hi)  # 9
+```
+
+This pattern is extremely common. Any time you see a function call in Python being assigned to two variables at once, tuple unpacking is what is making it work.
+
+### Unpacking in `for` loops
+
+Tuple unpacking also works inside `for` loops. If you are iterating over a sequence whose items are themselves tuples, you can unpack each item directly in the loop header:
+
+```python
+pairs = [("alice", 90), ("bob", 85), ("carol", 92)]
+
+for name, score in pairs:
+    print(f"{name} scored {score}")
+```
+
+This is cleaner than writing `for pair in pairs:` and then reaching in with `pair[0]` and `pair[1]` inside the loop body. You will see this idiom constantly once you start working with dictionaries (where `.items()` gives back a sequence of `(key, value)` tuples) and with functions like `enumerate`, which pairs each item of a sequence with its index:
+
+```python
+colors = ["red", "green", "blue"]
+for i, color in enumerate(colors):
+    print(i, color)
+# 0 red
+# 1 green
+# 2 blue
+```
+
+### The length has to match
+
+If the number of names on the left does not match the number of items in the tuple, Python raises a `ValueError`:
+
+```python
+a, b = (1, 2, 3)   # ValueError: too many values to unpack
+a, b, c = (1, 2)   # ValueError: not enough values to unpack
+```
+
+This is actually useful — it catches bugs where you forget that a function now returns three things instead of two.

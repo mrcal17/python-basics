@@ -1,0 +1,69 @@
+---
+kind: section
+title: "Indexing and slicing"
+order: 3
+moduleSlug: "03-strings"
+---
+
+Because a string is a *sequence* of characters in a particular order, you can reach in and grab individual characters out of it — or whole ranges of characters at once. The tools for this are called **indexing** and **slicing**, and they both use square brackets `[ ]` written right after the string.
+
+To grab a single character, write the string (or the variable holding it) followed by the position of the character you want, inside square brackets:
+
+```python
+word = "Python"
+print(word[0])
+# P
+print(word[1])
+# y
+print(word[2])
+# t
+```
+
+Notice that the very first character is at position `0`, not position `1`. This is called **zero-based indexing** and it is the convention Python uses everywhere. The second character is at index `1`, the third at index `2`, and so on. It feels strange at first — people naturally want to call `P` "the first letter" — but it is a rule that becomes second nature quickly, and the rest of the language is built around it.
+
+You can also use **negative indices** to count *backwards* from the end of the string. `-1` means the last character, `-2` the second to last, and so on:
+
+```python
+word = "Python"
+print(word[-1])
+# n
+print(word[-2])
+# o
+```
+
+This is handy when you want the last character and do not feel like computing the length first.
+
+If you ask for an index that is out of range — for example `word[99]` on a six-character string — Python raises an `IndexError`. That is the language telling you "there is no character at that position."
+
+**Slicing** is the way to grab a whole range of characters at once. The syntax is `s[start:stop]`, and it gives you a new string containing every character from index `start` up to but *not including* index `stop`:
+
+```python
+word = "Python"
+print(word[0:3])
+# Pyt
+print(word[2:5])
+# tho
+```
+
+`word[0:3]` gives you indices 0, 1, and 2 — three characters. The `stop` value is exclusive, which takes a little getting used to but has a nice property: the length of the slice is always exactly `stop - start`.
+
+You can leave either end of a slice blank, and Python will assume "from the very beginning" or "to the very end":
+
+```python
+word = "Python"
+print(word[:3])   # Pyt
+print(word[3:])   # hon
+print(word[:])    # Python  (a full copy)
+```
+
+Finally, slicing accepts an optional third number called the **step**, written as `s[start:stop:step]`. The step says "take every *n*th character." A step of `2` takes every second character; a step of `-1` walks the string *backwards*, which is a famously compact way to reverse a string:
+
+```python
+word = "Python"
+print(word[::2])
+# Pto
+print(word[::-1])
+# nohtyP
+```
+
+Do not worry about memorising every combination right now. The two things to remember for day-to-day use are: `s[i]` gets you one character, and `s[a:b]` gets you the characters from `a` up to but not including `b`.

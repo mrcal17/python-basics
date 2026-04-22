@@ -1,0 +1,107 @@
+---
+kind: section
+title: "Length, sort, and copy"
+order: 5
+moduleSlug: "05-lists"
+---
+
+This section covers four common needs: knowing how long a list is, sorting it, summarizing it with `min`/`max`/`sum`, and — importantly — making an actual **copy** of it.
+
+### `len(lst)` — how many items?
+
+`len` is a built-in function that asks "how many items are in this list?":
+
+```python
+fruits = ["apple", "banana", "cherry"]
+print(len(fruits))   # 3
+print(len([]))       # 0
+```
+
+`len` works on strings too (returning the number of characters) and on many other collections you will meet later. It is one of the most-used built-ins in Python.
+
+### Sorting: two ways, and the difference matters
+
+Python gives you **two** ways to sort a list, and beginners routinely mix them up. Knowing which is which will save you real bugs.
+
+**`sorted(lst)` — returns a new sorted list, leaves the original alone:**
+
+```python
+nums = [3, 1, 4, 1, 5, 9, 2, 6]
+ordered = sorted(nums)
+print(ordered)   # [1, 1, 2, 3, 4, 5, 6, 9]
+print(nums)      # [3, 1, 4, 1, 5, 9, 2, 6]   — unchanged!
+```
+
+**`lst.sort()` — sorts the list in place and returns `None`:**
+
+```python
+nums = [3, 1, 4, 1, 5, 9, 2, 6]
+nums.sort()
+print(nums)      # [1, 1, 2, 3, 4, 5, 6, 9]   — changed in place
+```
+
+Because `.sort()` modifies `nums` directly, writing `nums = nums.sort()` is a bug — you'd replace `nums` with `None`.
+
+Which to pick? Rule of thumb: use `sorted` when you want to keep the original around (or when you are sorting something that isn't a list, like the result of `range`), and use `.sort()` when you are done with the unsorted version.
+
+Both accept a `reverse=True` argument to sort largest-first:
+
+```python
+print(sorted([3, 1, 4, 1, 5], reverse=True))  # [5, 4, 3, 1, 1]
+```
+
+### `min`, `max`, `sum`
+
+Three more built-ins, each one-shot summarizers:
+
+```python
+scores = [87, 92, 71, 100, 65]
+print(min(scores))   # 65
+print(max(scores))   # 100
+print(sum(scores))   # 415
+```
+
+`sum` only works on lists of numbers. `min` and `max` work on anything comparable, including strings (where "min" means alphabetically earliest).
+
+### Copying: why `new = lst` does NOT copy
+
+This is one of the most important ideas in the whole module. When you write:
+
+```python
+a = [1, 2, 3]
+b = a
+```
+
+...you have **not** made a copy. You have given the same list two different names. Both `a` and `b` refer to the same list object in memory. Changing one is changing the other:
+
+```python
+a = [1, 2, 3]
+b = a
+b.append(99)
+print(a)   # [1, 2, 3, 99]   — we only touched b, but a changed too!
+print(b)   # [1, 2, 3, 99]
+```
+
+This behavior is called **aliasing**, and it's a consequence of lists being mutable objects. If you actually want an independent copy that you can modify without affecting the original, you need to explicitly *ask* for one.
+
+**Two common ways to copy a list:**
+
+```python
+a = [1, 2, 3]
+b = a.copy()     # method form
+c = a[:]         # slice-the-whole-thing form
+```
+
+Both produce a fresh list with the same contents. Now `a`, `b`, and `c` are three separate lists:
+
+```python
+a = [1, 2, 3]
+b = a.copy()
+b.append(99)
+print(a)   # [1, 2, 3]      — untouched
+print(b)   # [1, 2, 3, 99]
+```
+
+Both styles are common in real Python code. `a.copy()` reads more clearly; `a[:]` is a slightly older idiom you will see in other people's code. Pick one and recognize both.
+
+> **Note.** These are called **shallow copies** — they copy the outer list but not any lists *inside* it. For simple lists of numbers and strings, that is all you need. Nested lists have one more subtlety, which is the subject of section 6.

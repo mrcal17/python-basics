@@ -1,0 +1,59 @@
+---
+kind: section
+title: "Floats and precision"
+order: 2
+moduleSlug: "04-arithmetic-and-math"
+---
+
+Try this at the Python REPL:
+
+```python
+>>> 0.1 + 0.2
+0.30000000000000004
+```
+
+That is not a bug, and it is not a quirk of Python. Every mainstream programming language (JavaScript, Java, C, Go, Rust, you name it) gives the same answer. The reason is that the computer stores numbers with decimal points — **floats** — in binary, not in base 10. Some decimal fractions that look simple to us, like `0.1`, cannot be written exactly in binary, just like `1/3` cannot be written exactly as a decimal (`0.3333...`). The computer stores the closest binary approximation it can, and the tiny error shows up when you do arithmetic.
+
+The consequence of this for beginners is one big rule: **never compare floats with `==`**. This looks reasonable but is a trap:
+
+```python
+if 0.1 + 0.2 == 0.3:       # False! Do not write this.
+    print("equal")
+```
+
+You have three tools to work around this.
+
+## `round(x, n)` for display
+
+The built-in `round` function rounds a number to a given number of decimal places. It is perfect for cleaning up a value before you print it:
+
+```python
+>>> round(0.1 + 0.2, 2)
+0.3
+>>> round(3.14159, 2)
+3.14
+```
+
+The second argument is the number of decimal places to keep. If you leave it off, `round` rounds to the nearest whole number and gives you an `int`: `round(3.7)` is `4`.
+
+## `math.isclose` for comparison
+
+If you want to *compare* two floats, use `math.isclose`. It returns `True` when the two numbers are close enough to each other, within a small tolerance:
+
+```python
+import math
+
+math.isclose(0.1 + 0.2, 0.3)   # True
+math.isclose(1.0, 1.0000001)   # True (within default tolerance)
+math.isclose(1.0, 1.1)         # False
+```
+
+`math.isclose` is the standard tool for "are these two floats essentially equal?" and is what you should reach for every time you are tempted to write `==` between two floats.
+
+## When to care, when not to care
+
+If you are counting things that are naturally whole numbers (`len(items)`, a loop counter, the number of users), you are working with `int`s and none of this applies — integer arithmetic in Python is exact and has no size limit. The float precision issue only shows up when you do arithmetic with numbers that have decimal points, such as money, measurements, or results of division.
+
+> **Note:** For money specifically, Python provides a `decimal` module that does exact base-10 arithmetic. Professional financial code uses it instead of floats. We will not cover it in this course, but it is worth knowing it exists.
+
+The short version of this section: floats are approximate, `0.1 + 0.2` is not exactly `0.3`, use `round` to display and `math.isclose` to compare.

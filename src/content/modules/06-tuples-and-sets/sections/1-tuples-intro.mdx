@@ -1,0 +1,76 @@
+---
+kind: section
+title: "Tuples: immutable lists"
+order: 1
+moduleSlug: "06-tuples-and-sets"
+---
+
+A **tuple** is an ordered sequence of values, written with round brackets and commas between the items:
+
+```python
+point = (3, 4)
+colors = ("red", "green", "blue")
+mixed = (1, "hello", 3.14)
+```
+
+If you already know lists, the mental model is simple: a tuple is a list that has been **frozen**. You can look at its items and loop over them exactly the way you would with a list, but you cannot change, add, or remove anything once the tuple has been created. The technical word for "cannot be changed" is **immutable**, and you will see it often in Python.
+
+### Indexing and slicing work the same as lists
+
+Everything you already know about getting items out of a list works identically on a tuple. Items are numbered starting from 0, and you can reach into the tuple with square brackets:
+
+```python
+point = (3, 4)
+print(point[0])    # 3
+print(point[1])    # 4
+
+colors = ("red", "green", "blue")
+print(colors[-1])  # "blue" — negative indices count from the end
+
+# Slicing with : also works
+print(colors[0:2]) # ("red", "green")
+```
+
+### `len` and `in` also work the same
+
+```python
+colors = ("red", "green", "blue")
+print(len(colors))        # 3
+print("red" in colors)    # True
+print("yellow" in colors) # False
+```
+
+### The one thing you cannot do
+
+You cannot modify a tuple after it has been created. Any of the following lines would raise a `TypeError`:
+
+```python
+point = (3, 4)
+point[0] = 99        # TypeError: 'tuple' object does not support item assignment
+point.append(5)      # AttributeError: tuples have no .append method
+del point[0]         # TypeError: tuples do not support item deletion
+```
+
+This is the whole point of a tuple. When you see `(3, 4)` in code, you are being told "these two values go together and will not change."
+
+### The two syntax quirks you must know
+
+There are two small gotchas with tuple syntax. They trip up almost every beginner once, so it is worth meeting them now.
+
+**A single-element tuple needs a trailing comma.** Python uses round brackets for grouping in math too — so `(5)` is just the number 5 in parentheses, not a tuple. To create a tuple with exactly one item, you must add a comma:
+
+```python
+not_a_tuple = (5)      # this is just the integer 5
+real_tuple = (5,)      # this is a tuple containing 5
+print(type(not_a_tuple))  # <class 'int'>
+print(type(real_tuple))   # <class 'tuple'>
+```
+
+**An empty tuple is written with empty brackets.** For the empty case there is no ambiguity, so `()` is fine:
+
+```python
+empty = ()
+print(len(empty))  # 0
+```
+
+Tuples might feel restrictive right now, but in the next section you will see the feature that makes them genuinely fun to use: tuple unpacking.

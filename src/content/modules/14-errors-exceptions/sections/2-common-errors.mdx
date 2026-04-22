@@ -1,0 +1,107 @@
+---
+kind: section
+title: "Common error types"
+order: 2
+moduleSlug: "14-errors-exceptions"
+---
+
+Python has many built-in exception types, but as a beginner you will meet the same nine or ten over and over. If you recognise them by name, you will diagnose most of your bugs in seconds. Here is the short list, each with a one-line example that *will* reproduce the error if you paste it into a fresh Python session.
+
+### `SyntaxError`
+
+Your code cannot even be parsed — you have written something that is not legal Python. This one is special: it is caught *before* any of your code runs, so it cannot be handled at runtime the way the others can.
+
+```python
+if x = 5:   # SyntaxError: `=` is assignment, the comparison is `==`
+    pass
+```
+
+Other common triggers: a missing colon at the end of an `if` / `def` / `for` line, unmatched parentheses, or an unclosed string quote. Python usually points at or near the offending line.
+
+### `NameError`
+
+You used a name Python does not know about — a variable you never defined, or whose spelling you got wrong.
+
+```python
+print(agee)   # NameError: name 'agee' is not defined — meant `age`
+```
+
+Almost always a typo, a scope issue, or using a variable before assigning it.
+
+### `TypeError`
+
+You used an operation or function on a value of the wrong type.
+
+```python
+"Hello, " + 5   # TypeError: can only concatenate str (not "int") to str
+```
+
+Common causes: mixing strings and numbers without converting, calling something that is not a function, passing the wrong number of arguments to a function, or indexing a value that is not indexable (e.g. `None[0]`).
+
+### `ValueError`
+
+The type is right, but the *value* is not acceptable. A function received an argument of the correct type but with a nonsensical value.
+
+```python
+int("hello")   # ValueError: invalid literal for int() with base 10: 'hello'
+```
+
+`"hello"` is a string, which is the type `int()` expects — but it is not a *valid* string to turn into a number. `int("42")` would be fine.
+
+### `IndexError`
+
+You asked for a list (or tuple, or string) position that does not exist.
+
+```python
+nums = [10, 20, 30]
+nums[5]   # IndexError: list index out of range
+```
+
+Remember that valid indices for a length-`n` sequence go from `0` to `n - 1`. Negative indices like `-1` are valid and count from the end.
+
+### `KeyError`
+
+You asked a dictionary for a key it does not have.
+
+```python
+ages = {"Ada": 36}
+ages["Linus"]   # KeyError: 'Linus'
+```
+
+The fix is either to add the key, or to use `.get("Linus")` which returns `None` (or a default you pick) when the key is missing — see the Dictionaries module.
+
+### `ZeroDivisionError`
+
+You divided by zero, either with `/` or with `//` or `%`.
+
+```python
+10 / 0   # ZeroDivisionError: division by zero
+```
+
+Usually a sign that you forgot to check an input, e.g. dividing by the length of a list that turned out to be empty.
+
+### `FileNotFoundError`
+
+You tried to open a file that does not exist (for reading).
+
+```python
+open("does_not_exist.txt")   # FileNotFoundError: [Errno 2] No such file or directory: 'does_not_exist.txt'
+```
+
+Often caused by a wrong path, a typo in the filename, or running the script from a different directory than you expected.
+
+### `ModuleNotFoundError`
+
+You tried to `import` a module Python cannot find.
+
+```python
+import pandos   # ModuleNotFoundError: No module named 'pandos' — meant `pandas`
+```
+
+Either a typo in the module name, or the package is not installed in the environment you are running (`pip install pandas` would fix the real `pandas` case).
+
+### Why this list is worth memorising
+
+You will see many other exception types over time, but these nine account for the overwhelming majority of first-year Python bugs. When a traceback prints `ValueError: invalid literal for int() with base 10: 'hello'`, you want to immediately think "ah — someone tried to convert a non-numeric string to an integer," not "let me look up what `ValueError` is." Pattern-matching the error type is the first step, and the message fills in the rest.
+
+In the next section we start handling these with `try` and `except` instead of letting them crash the program.

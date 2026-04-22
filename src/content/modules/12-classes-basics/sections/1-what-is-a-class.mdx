@@ -1,0 +1,69 @@
+---
+kind: section
+title: "What is a class"
+order: 1
+moduleSlug: "12-classes-basics"
+---
+
+Imagine you are writing a program that needs to keep track of dogs — maybe a small app for a kennel. Each dog has a name and a breed, and each dog can bark. Without classes, you might reach for a dictionary:
+
+```python
+rex = {"name": "Rex", "breed": "Labrador"}
+buddy = {"name": "Buddy", "breed": "Poodle"}
+
+def bark(dog):
+    print(dog["name"] + " says woof!")
+
+bark(rex)      # Rex says woof!
+bark(buddy)    # Buddy says woof!
+```
+
+This works, but notice two things. First, the *data* (the dictionaries) and the *behaviour* (the `bark` function) are in completely separate places. If you come back to this code in a month, nothing tells you "the `bark` function is meant for dog-shaped dictionaries only." Second, nothing stops you from passing in a dictionary that is missing the `"name"` key, or putting a number in the `"breed"` slot — you will only find out when something crashes.
+
+A **class** fixes both problems by letting you define a new type that packages the data and the behaviour together under one name.
+
+```python
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+    def bark(self):
+        print(self.name + " says woof!")
+```
+
+Now you can create dogs and make them bark:
+
+```python
+rex = Dog("Rex", "Labrador")
+buddy = Dog("Buddy", "Poodle")
+
+rex.bark()     # Rex says woof!
+buddy.bark()   # Buddy says woof!
+```
+
+We will unpack every piece of that definition in the next two sections — for now just notice the shape of it. The keyword `class` introduces the block. `Dog` is the name of the new type. Indented inside are `__init__` (which sets up each new dog) and `bark` (a regular function, but living inside the class, which makes it a **method**).
+
+## Class vs instance
+
+There is one distinction you want to get right from the start: a **class** and an **instance of that class** are not the same thing.
+
+- The **class** is the blueprint — the definition above, starting with `class Dog:`. There is only one `Dog` class in your program, no matter how many dogs you create. You never call `Dog.bark()` and expect it to bark on its own; the class itself has no name and no breed.
+- An **instance** is a specific dog made from that blueprint. `rex` and `buddy` above are two separate instances of the `Dog` class. Each has its own `name` and its own `breed`, and each can bark on its own behalf.
+
+You can ask Python which class an object belongs to using the built-in function `type`:
+
+```python
+print(type(rex))      # <class '__main__.Dog'>
+print(type(rex) is Dog)   # True
+```
+
+Compare that to the everyday types you already know:
+
+```python
+print(type(42))           # <class 'int'>
+print(type("hello"))      # <class 'str'>
+print(type([1, 2, 3]))    # <class 'list'>
+```
+
+Numbers, strings, and lists are all instances of their respective classes. When you define `Dog`, you are doing exactly what the Python designers did when they defined `list` and `str` — you are creating a new kind of value. Your value is now a first-class citizen of the type system, not a dictionary in disguise.

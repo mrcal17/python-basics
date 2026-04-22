@@ -1,0 +1,448 @@
+- id: q01
+  type: mcq
+  question: "What best describes the relationship between a class and an instance?"
+  choices:
+    - "A class is a specific object; an instance is the blueprint that describes how to use it."
+    - "A class is a blueprint for making objects; an instance is a specific object created from that blueprint."
+    - "They are the same thing — Python uses the two words interchangeably."
+    - "A class is a function; an instance is the return value of that function."
+  answer: 1
+  explanation: "The class is the *definition* — it describes what attributes and methods every instance will have. An instance is a concrete object built from that definition. You can have many instances of one class, each with its own attribute values."
+  section: "1-what-is-a-class"
+  sectionTitle: "What is a class"
+
+- id: q02
+  type: mcq
+  question: "What is the purpose of `__init__` in a Python class?"
+  choices:
+    - "It is a private method for internal calculations; you rarely need to define it."
+    - "It runs once when the class itself is defined, before any instances exist."
+    - "It is the constructor — it runs each time a new instance is created, and it sets up that instance's starting attributes."
+    - "It initialises the module when the file is imported."
+  answer: 2
+  explanation: "`__init__` is called every time you create a new instance (e.g. when you write `Dog('Rex')`). Its job is to attach starting attributes onto the new instance through `self.name = name` and similar assignments."
+  section: "2-init-self"
+  sectionTitle: "__init__ and self"
+
+- id: q03
+  type: mcq
+  question: "What does `self` refer to inside a method?"
+  choices:
+    - "The class itself — equivalent to writing the class name."
+    - "The instance the method is being called on."
+    - "A keyword Python reserves; you cannot rename it."
+    - "The return value of the previous method call."
+  answer: 1
+  explanation: "`self` is the parameter bound to the specific instance a method is being called on. When you write `rex.bark()`, Python passes `rex` in as `self`, so inside `bark` the expression `self.name` reads from `rex`. The name is a convention; Python does not enforce it, but every Python programmer uses `self`."
+  section: "2-init-self"
+  sectionTitle: "__init__ and self"
+
+- id: q04
+  type: mcq
+  question: "You have `class Dog` with `def __init__(self, name, breed):`. Which line correctly creates an instance?"
+  choices:
+    - "`rex = Dog.__init__('Rex', 'Labrador')`"
+    - "`rex = Dog(self, 'Rex', 'Labrador')`"
+    - "`rex = new Dog('Rex', 'Labrador')`"
+    - "`rex = Dog('Rex', 'Labrador')`"
+  answer: 3
+  explanation: "To create an instance, call the class like a function with the arguments `__init__` expects *except* `self` — Python fills `self` in automatically. There is no `new` keyword in Python, and you should never call `__init__` by hand."
+  section: "4-instances"
+  sectionTitle: "Creating and using instances"
+
+- id: q05
+  type: mcq
+  question: "Two instances `a = Dog('Rex', 'Lab')` and `b = Dog('Rex', 'Lab')` are compared with `a == b`. The class does not define `__eq__`. What is the result?"
+  choices:
+    - "`True` — Python compares their attributes automatically."
+    - "`False` — the default `==` compares identity (whether they are literally the same object), and `a` and `b` are two separate objects."
+    - "`TypeError: cannot compare Dog instances`."
+    - "`None`."
+  answer: 1
+  explanation: "Without a user-defined `__eq__`, Python falls back to identity comparison inherited from `object`, which is the same as `is`. Two distinct instances are not the same object, so `==` gives `False` even when their attributes are identical. Teaching Python to compare by content is a job for `__eq__`, which is covered in the advanced course."
+  section: "4-instances"
+  sectionTitle: "Creating and using instances"
+
+- id: q06
+  type: mcq
+  question: "A class attribute vs an instance attribute — which statement is correct?"
+  choices:
+    - "Class attributes are created inside `__init__` with `self.x = ...`; instance attributes are declared at the top of the class body."
+    - "Instance attributes belong to a specific instance (`self.x = ...` in `__init__`); class attributes live on the class itself and are shared by every instance."
+    - "They are the same concept under two names."
+    - "Class attributes cost more memory per instance than instance attributes."
+  answer: 1
+  explanation: "Class attributes are declared at the top of the class body, outside any method, and exist once on the class — every instance shares them. Instance attributes are created per-instance inside `__init__` with `self.attr = value`."
+  section: "5-class-attrs"
+  sectionTitle: "Class vs instance attributes"
+
+- id: q07
+  type: mcq
+  question: "Why is defining `__repr__` on your classes a good habit?"
+  choices:
+    - "It makes the class run faster."
+    - "Without it, `print(obj)` and typing `obj` in the REPL show an unhelpful `<Dog object at 0x...>`; a good `__repr__` produces a readable, debuggable string."
+    - "Python refuses to create instances of classes that do not define `__repr__`."
+    - "It is required for the class to be imported from other modules."
+  answer: 1
+  explanation: "`__repr__` controls how your object appears when printed, shown in the REPL, or placed inside a container that is displayed. Without it you get the opaque default `<Classname object at memory-address>`, which is useless for debugging. A good `__repr__` costs one small method and saves a lot of time."
+  section: "6-repr"
+  sectionTitle: "__repr__ for debuggability"
+
+- id: q08
+  type: mcq
+  question: "Inside a method, you want to call another method on the same instance. Which line is correct?"
+  choices:
+    - "`area()` — just call it directly, no prefix needed."
+    - "`Rectangle.area()` — use the class name."
+    - "`self.area()` — use `self` to reach the other method."
+    - "`this.area()` — `this` is Python's name for the current instance."
+  answer: 2
+  explanation: "Methods on the same instance are reached through `self`. Writing `self.area()` tells Python to look up `area` on the current instance (which finds it on the class) and call it, passing `self` in automatically. There is no `this` in Python — use `self`."
+  section: "3-methods"
+  sectionTitle: "Methods"
+
+- id: q09
+  type: mcq
+  question: "Which of these is the idiomatic `__repr__` for a `Point` class with attributes `x` and `y`?"
+  choices:
+    - "`def __repr__(self): print(f'Point({self.x}, {self.y})')`"
+    - "`def __repr__(self): return f'Point({self.x!r}, {self.y!r})'`"
+    - "`def __repr__(self): return self.x, self.y`"
+    - "`def __repr__(self): return 'a point'`"
+  answer: 1
+  explanation: "`__repr__` must **return** a string (not print one), and it should include the class name and key attributes. Using `!r` inside an f-string calls `repr()` on each value, which adds quotes around strings so they are visually distinct from numbers. Option 1 uses `print` instead of `return` (so `__repr__` would return `None` — a bug). Option 3 returns a tuple, which is not a string. Option 4 returns a constant, which is useless for debugging."
+  section: "6-repr"
+  sectionTitle: "__repr__ for debuggability"
+
+- id: q10
+  type: mcq
+  question: "What is the difference between `type(rex)` and `isinstance(rex, Dog)`?"
+  choices:
+    - "They are identical; Python aliases one to the other."
+    - "`type(rex)` returns the class object; `isinstance(rex, Dog)` returns `True` or `False`. Use `isinstance` when you want to check membership, because it is the cleaner expression."
+    - "`type` is deprecated; you should always use `isinstance`."
+    - "`isinstance` raises an error if the object is not a `Dog`; `type` just returns `None`."
+  answer: 1
+  explanation: "`type(rex)` returns the class itself (e.g. `<class 'Dog'>`). `isinstance(rex, Dog)` returns the boolean `True`/`False`. In idiomatic Python, when you want to branch on 'is this a Dog?', you use `isinstance`."
+  section: "4-instances"
+  sectionTitle: "Creating and using instances"
+
+- id: q11
+  type: predict-output
+  code: |
+    class Counter:
+        def __init__(self):
+            self.value = 0
+
+        def tick(self):
+            self.value += 1
+
+    c = Counter()
+    c.tick()
+    c.tick()
+    c.tick()
+    print(c.value)
+  accepted:
+    - "3"
+    - "3\n"
+  explanation: "`__init__` sets `self.value` to 0 on the new instance. Each call to `tick()` increments `self.value` by 1. Three calls bring it to 3."
+  section: "3-methods"
+  sectionTitle: "Methods"
+
+- id: q12
+  type: predict-output
+  code: |
+    class Dog:
+        def __init__(self, name):
+            self.name = name
+
+        def bark(self):
+            print(self.name + " says woof!")
+
+    rex = Dog("Rex")
+    buddy = Dog("Buddy")
+    rex.bark()
+    buddy.bark()
+  accepted:
+    - "Rex says woof!\nBuddy says woof!"
+    - "Rex says woof!\nBuddy says woof!\n"
+  explanation: "Each dog is a separate instance with its own `name` attribute. When `bark` runs, `self` is bound to whichever dog you called the method on, so `self.name` reads from that specific instance. Same method, different `self`, different output."
+  section: "3-methods"
+  sectionTitle: "Methods"
+
+- id: q13
+  type: predict-output
+  code: |
+    class Dog:
+        species = "Canis"
+
+        def __init__(self, name):
+            self.name = name
+
+    rex = Dog("Rex")
+    buddy = Dog("Buddy")
+    print(rex.species, buddy.species)
+    rex.species = "Good boy"
+    print(rex.species, buddy.species, Dog.species)
+  accepted:
+    - "Canis Canis\nGood boy Canis Canis"
+    - "Canis Canis\nGood boy Canis Canis\n"
+  explanation: "Initially both dogs read `species` from the class, so both show `Canis`. Assigning `rex.species = 'Good boy'` creates an instance attribute on `rex` that shadows the class attribute — `rex.species` now comes from the instance. `buddy.species` still falls back to the class, and `Dog.species` is unchanged."
+  section: "5-class-attrs"
+  sectionTitle: "Class vs instance attributes"
+
+- id: q14
+  type: predict-output
+  code: |
+    class Box:
+        contents = []    # shared mutable class attribute (trap)
+
+        def add(self, item):
+            self.contents.append(item)
+
+    a = Box()
+    b = Box()
+    a.add("apple")
+    b.add("banana")
+    print(a.contents)
+    print(b.contents)
+  accepted:
+    - "['apple', 'banana']\n['apple', 'banana']"
+    - "['apple', 'banana']\n['apple', 'banana']\n"
+  explanation: "`contents` is a single list owned by the `Box` class and shared by every instance. `a.contents.append(...)` mutates the shared list, not an instance-local copy. Both `a` and `b` see the same list. The fix is to make `contents` an instance attribute by initialising `self.contents = []` inside `__init__`."
+  section: "5-class-attrs"
+  sectionTitle: "Class vs instance attributes"
+
+- id: q15
+  type: predict-output
+  code: |
+    class Point:
+        def __init__(self, x, y):
+            self.x = x
+            self.y = y
+
+        def __repr__(self):
+            return f"Point({self.x!r}, {self.y!r})"
+
+    p = Point(3, 4)
+    print(p)
+    print([p])
+  accepted:
+    - "Point(3, 4)\n[Point(3, 4)]"
+    - "Point(3, 4)\n[Point(3, 4)]\n"
+  explanation: "`print(p)` uses the instance's string representation, which falls back to `__repr__` when no `__str__` is defined — so it prints `Point(3, 4)`. When a container (like a list) is printed, it formats each element using `repr()`, so `[p]` shows `[Point(3, 4)]` with the nice repr inside the brackets."
+  section: "6-repr"
+  sectionTitle: "__repr__ for debuggability"
+
+- id: q16
+  type: predict-output
+  code: |
+    class Dog:
+        def __init__(self, name):
+            self.name = name
+
+    a = Dog("Rex")
+    b = Dog("Rex")
+    print(a == b)
+    print(a == a)
+    print(a is a)
+  accepted:
+    - "False\nTrue\nTrue"
+    - "False\nTrue\nTrue\n"
+  explanation: "Without a user-defined `__eq__`, `==` falls back to identity comparison. `a` and `b` are two distinct instances, so `a == b` is `False`. `a == a` compares the object with itself, which is `True`. `a is a` is trivially `True`."
+  section: "4-instances"
+  sectionTitle: "Creating and using instances"
+
+- id: q17
+  type: predict-output
+  code: |
+    class Rectangle:
+        def __init__(self, w, h):
+            self.w = w
+            self.h = h
+
+        def area(self):
+            return self.w * self.h
+
+        def describe(self):
+            return f"{self.w}x{self.h} (area {self.area()})"
+
+    r = Rectangle(3, 4)
+    print(r.describe())
+  accepted:
+    - "3x4 (area 12)"
+    - "3x4 (area 12)\n"
+  explanation: "Inside `describe`, `self.area()` calls the other method on the same instance, which returns `3 * 4 = 12`. The f-string then assembles `3x4 (area 12)`."
+  section: "3-methods"
+  sectionTitle: "Methods"
+
+- id: q18
+  type: predict-output
+  code: |
+    class Dog:
+        def __init__(self, name):
+            self.name = name
+
+    rex = Dog("Rex")
+    print(type(rex) is Dog)
+    print(isinstance(rex, Dog))
+    print(isinstance(rex, str))
+  accepted:
+    - "True\nTrue\nFalse"
+    - "True\nTrue\nFalse\n"
+  explanation: "`type(rex)` returns the `Dog` class, and `type(rex) is Dog` is `True`. `isinstance(rex, Dog)` is also `True` — `rex` is a dog. `isinstance(rex, str)` is `False`, because a dog is not a string."
+  section: "4-instances"
+  sectionTitle: "Creating and using instances"
+
+- id: q19
+  type: fix-bug
+  prompt: "The `Dog` class should store the dog's name so that `dog.name` can be read back. Fix the class so the test passes."
+  starter: |
+    class Dog:
+        def __init__(self, name):
+            name = name
+  tests: |
+    def test_name_is_stored():
+        d = Dog("Rex")
+        assert d.name == "Rex"
+  explanation: "`name = name` is a useless local assignment — it assigns the parameter to itself and never touches the instance. To store the value as an attribute on the instance, write `self.name = name`. That puts `name` on the object so `d.name` can read it back."
+  section: "2-init-self"
+  sectionTitle: "__init__ and self"
+
+- id: q20
+  type: fix-bug
+  prompt: "The `bark` method should print the dog's name followed by 'says woof!'. Fix the class so both tests pass."
+  starter: |
+    class Dog:
+        def __init__(self, name):
+            self.name = name
+
+        def bark():
+            print(name + " says woof!")
+  tests: |
+    def test_bark_uses_instance_name(capsys):
+        d = Dog("Rex")
+        d.bark()
+        out = capsys.readouterr().out
+        assert "Rex says woof!" in out
+
+    def test_bark_uses_different_instance_name(capsys):
+        d = Dog("Buddy")
+        d.bark()
+        out = capsys.readouterr().out
+        assert "Buddy says woof!" in out
+  explanation: "Two bugs. First, `def bark():` is missing the `self` parameter — every method must take `self` as its first argument. Second, `name` inside the body references a non-existent variable; to read the instance's name, write `self.name`. The fixed method is `def bark(self): print(self.name + ' says woof!')`."
+  section: "3-methods"
+  sectionTitle: "Methods"
+
+- id: q21
+  type: fix-bug
+  prompt: "`Basket` should give each basket its own independent list of items. Fix the class so the test passes."
+  starter: |
+    class Basket:
+        items = []
+
+        def add(self, item):
+            self.items.append(item)
+  tests: |
+    def test_baskets_are_independent():
+        a = Basket()
+        b = Basket()
+        a.add("apple")
+        assert a.items == ["apple"]
+        assert b.items == []
+  explanation: "`items = []` is a class attribute — one list shared by every `Basket` instance. When one basket appends to it, all baskets see the change. The fix is to make `items` an instance attribute by moving it into `__init__`: `def __init__(self): self.items = []`. Then each basket gets its own fresh list."
+  section: "5-class-attrs"
+  sectionTitle: "Class vs instance attributes"
+
+- id: q22
+  type: fix-bug
+  prompt: "`Point.__repr__` should return a string shaped like `Point(3, 4)`. Fix it so the tests pass."
+  starter: |
+    class Point:
+        def __init__(self, x, y):
+            self.x = x
+            self.y = y
+
+        def __repr__(self):
+            print(f"Point({self.x}, {self.y})")
+  tests: |
+    def test_repr_returns_string():
+        p = Point(3, 4)
+        assert repr(p) == "Point(3, 4)"
+
+    def test_repr_with_floats():
+        p = Point(1.5, -2.0)
+        assert repr(p) == "Point(1.5, -2.0)"
+  explanation: "`__repr__` must **return** a string, not print one. Replace `print(...)` with `return`. With `print`, the function returns `None` implicitly, which Python then rejects as an invalid repr (or silently mishandles). The fix: `return f'Point({self.x}, {self.y})'`."
+  section: "6-repr"
+  sectionTitle: "__repr__ for debuggability"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor the `Dog` class below to use proper class structure: use `__init__` to store attributes on `self`, make `bark` a method that uses `self.name`, and add a `__repr__` shaped like `Dog('Rex')`. All tests must pass."
+  starter: |
+    class Dog:
+        name = "unknown"
+
+        def set_name(self, name):
+            Dog.name = name
+
+        def bark(self):
+            print(Dog.name + " says woof!")
+  tests: |
+    def test_each_dog_has_own_name():
+        a = Dog("Rex")
+        b = Dog("Buddy")
+        assert a.name == "Rex"
+        assert b.name == "Buddy"
+
+    def test_bark_uses_own_name(capsys):
+        a = Dog("Rex")
+        b = Dog("Buddy")
+        a.bark()
+        b.bark()
+        out = capsys.readouterr().out
+        assert "Rex says woof!" in out
+        assert "Buddy says woof!" in out
+
+    def test_repr():
+        assert repr(Dog("Rex")) == "Dog('Rex')"
+  explanation: "The starter mis-uses a class attribute as if it were per-instance data — `Dog.name = name` overwrites the shared class attribute, so every dog ends up with the same name. The idiomatic version stores `name` on `self` inside `__init__`, reads it as `self.name` in methods, and defines `__repr__` to return a readable string. Example: `def __init__(self, name): self.name = name`, `def bark(self): print(self.name + ' says woof!')`, `def __repr__(self): return f\"Dog({self.name!r})\"`."
+  section: "2-init-self"
+  sectionTitle: "__init__ and self"
+
+- id: q24
+  type: refactor
+  prompt: "Refactor `Circle` so that instead of the caller computing the area from the attributes, the class exposes an `area()` method and a `circumference()` method. Also add a `__repr__` shaped like `Circle(5)`. All tests must pass."
+  starter: |
+    import math
+
+    class Circle:
+        def __init__(self, radius):
+            self.radius = radius
+  tests: |
+    import math
+
+    def test_area():
+        c = Circle(5)
+        assert math.isclose(c.area(), math.pi * 25)
+
+    def test_circumference():
+        c = Circle(5)
+        assert math.isclose(c.circumference(), 2 * math.pi * 5)
+
+    def test_repr():
+        assert repr(Circle(5)) == "Circle(5)"
+  explanation: "Add two methods that compute area and circumference from `self.radius`, and a `__repr__` that returns a readable string. Example: `def area(self): return math.pi * self.radius ** 2`, `def circumference(self): return 2 * math.pi * self.radius`, `def __repr__(self): return f'Circle({self.radius})'`. The behaviour now lives *with* the data, which is the whole point of classes."
+  section: "3-methods"
+  sectionTitle: "Methods"
+
+- id: q25
+  type: short-answer
+  question: "In plain English, explain the difference between a class attribute and an instance attribute, and give one reason you would pick each. Why is it risky to use a *mutable* class attribute (like `items = []` at the top of the class body)?"
+  reference: "A class attribute lives on the class itself and is shared by every instance — assigning it once at the top of the class body creates a single value every instance can read through `self.attr` or `ClassName.attr`. An instance attribute is created inside `__init__` with `self.attr = ...` and belongs to that one specific instance; each instance gets its own copy. Use a class attribute for a value that genuinely does not vary per instance — a constant, a default, a tag. Use an instance attribute for anything that changes from one instance to the next — names, balances, counts. A *mutable* class attribute is risky because every instance shares the same object: if one instance mutates it (e.g. calls `.append` on a shared list), every other instance sees the change, because there is only one list. The fix is to initialise mutable data per-instance inside `__init__`."
+  explanation: "The answer should hit: (1) class attributes live on the class and are shared; instance attributes live on each instance and are independent; (2) pick class for shared constants / defaults, instance for per-object data; (3) mutable class attributes are a trap because the one shared object gets mutated through any instance, affecting them all — fix by moving the initialisation into `__init__`."
+  section: "5-class-attrs"
+  sectionTitle: "Class vs instance attributes"

@@ -1,0 +1,30 @@
+---
+kind: section
+title: "What the advanced course covers"
+order: 4
+moduleSlug: "15-next-steps"
+---
+
+This course was called "Python Basics" for a reason: it covered the foundation, and stopped. There is a second course — sometimes called *intermediate* or *advanced* Python — that builds on everything you now know and introduces language features that let you write shorter, more expressive, and more powerful code.
+
+**You do not need to take it.** A great many working Python programmers are perfectly productive with exactly what you now have. The advanced features below exist because they solve specific problems that come up once your programs get bigger, and reaching for them before you have the problem usually produces code that is harder to read, not easier. Only pursue these topics when you find yourself wanting them.
+
+With that caveat out of the way, here is a quick tour of what's next:
+
+- **List comprehensions.** A compact one-line syntax for building a list from another iterable, like `[x * x for x in range(10) if x % 2 == 0]`. You have written the equivalent loop in this course; comprehensions are the idiomatic Python replacement for many such loops. There are also *dict comprehensions* and *set comprehensions*.
+
+- **Decorators.** A way to wrap a function in another function to add behaviour — logging, timing, caching, access control — without modifying the original. You have probably seen `@something` sitting above a function definition somewhere; that is a decorator. They are one of the most distinctive Python features.
+
+- **Generators.** A way to produce a sequence of values *lazily*, one at a time, instead of building the whole list in memory. A generator function looks like a normal function except it uses `yield` instead of `return`. Generators make it possible to iterate over an infinite stream, or to process a 100-gigabyte file one line at a time without loading it all.
+
+- **More advanced classes.** You have met `__init__`, `__repr__`, and `__len__`. There are many more of these "dunder" methods, and they let you make your own classes behave like built-in types — objects that can be added with `+`, compared with `<`, used as dictionary keys, iterated over, called like functions, and used in a `with` block. You will also meet `@property`, `@classmethod`, and `@staticmethod`, plus inheritance in earnest.
+
+- **Type hints.** Optional annotations like `def greet(name: str) -> str:` that tell readers (and tools) what types a function expects and returns. Python does not enforce them at runtime, but tools like `mypy` can check them for you. Large Python codebases now routinely use type hints throughout.
+
+- **Testing.** You have run tests in this course; the advanced course shows you how to *write* them systematically using `pytest`, how to organize them, how to mock out external dependencies, and how to think about what to test in the first place.
+
+- **Concurrency.** Doing multiple things at once. Python has three quite different models for this: `threading`, `multiprocessing`, and `asyncio`. Each is appropriate for different kinds of problem. `asyncio` in particular is how modern Python handles thousands of simultaneous network connections, which matters if you ever write a web server or a crawler.
+
+- **Even PyTorch at the end.** The advanced course closes with a short introduction to one of the most popular numerical and machine-learning libraries. Not to make you a machine-learning engineer — that is a whole other path — but to show you that the same language you have been learning is the standard tool in scientific computing and AI research.
+
+Any of these is worth a weekend's study once you have the itch. None of them is required. The biggest gains from here are still going to come from just **writing more Python**, not from learning more features.

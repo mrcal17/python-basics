@@ -1,0 +1,15 @@
+---
+kind: module
+title: "Tuples and Sets"
+order: 6
+---
+
+You have already met two of Python's built-in collections: the **list** (an ordered, changeable sequence) and the **dictionary** (a mapping from keys to values). In this module we add two more, and by the end of it your toolbox will cover every everyday "group of things" you are likely to meet for a long time.
+
+The two collections we will learn about are **tuples** and **sets**. They are both built into the language, which means you do not need to install anything — they are ready to use the moment you open Python. Each one solves a specific problem that lists and dictionaries do not solve cleanly on their own, and knowing which one to reach for is a big part of writing Python that feels natural.
+
+A **tuple** is very similar to a list: it is an ordered sequence of values, you can index into it with square brackets, and you can loop over it with `for`. The key difference — the one everything else follows from — is that a tuple is **immutable**. Once you create a tuple, you cannot add, remove, or change its items. At first this sounds like a limitation, but it is actually useful: tuples are how Python expresses the idea "this group of values belongs together and should not change," like a pair of coordinates `(3, 4)` or a return value that carries two things at once. We will also see a small piece of syntactic magic called **tuple unpacking** that lets you pull multiple values out of a tuple in one line — it is one of the features that makes Python code read so cleanly.
+
+A **set** is a completely different kind of collection. A set is **unordered** (it does not remember the order you added things in) and holds only **unique** values (you cannot have the same item twice). Sets are the Python answer to questions like "what are the unique words in this document?" or "which users appear in both of these lists?" They also support mathematical set operations — union, intersection, difference — directly with operators like `|` and `&`, which lets you solve a whole class of problems in a single line.
+
+In the sections ahead, you will learn the exact syntax for creating both collections (including the one tricky case where an empty set is *not* written `{}`), practice tuple unpacking in the shapes you will actually use it, see how sets make membership tests and de-duplication trivial, walk through the four core set operations, and finish with a decision guide for choosing between list, tuple, and set. Use the table of contents below to work through each section in order.

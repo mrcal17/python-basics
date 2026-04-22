@@ -1,0 +1,41 @@
+---
+kind: section
+title: "Your first program"
+order: 1
+moduleSlug: "01-running-python"
+---
+
+There is a tradition, as old as programming itself, that the first program you write in a new language should display the words *Hello, world!* on the screen. We will keep the tradition alive. Here is the entire program:
+
+```python
+print("Hello, world!")
+```
+
+That is it. One line. Let's walk through what each piece means before we run it.
+
+- `print` is the name of a **function** that comes built into Python. A function is a reusable piece of code with a name; you "call" a function by writing its name followed by parentheses `()`. When you call `print`, it takes whatever you put inside the parentheses and displays it on the screen.
+- `"Hello, world!"` is a **string** — that is programmer jargon for a piece of text. In Python, you make a string by wrapping text in quotes. Double quotes `"..."` and single quotes `'...'` both work; the two forms are interchangeable.
+- Taken together, the line `print("Hello, world!")` says: "Python, please display the text `Hello, world!` on the screen."
+
+**Try this yourself.** Open a plain text editor — Notepad on Windows, TextEdit on macOS, or a code editor like [VS Code](https://code.visualstudio.com/) if you have one — and type that single line. Save the file with the name `hello.py`. The `.py` at the end is important: it tells your computer that this file holds Python code. Save it somewhere you can easily find it, like your Desktop or a folder called `python-practice`.
+
+Now open your terminal and navigate to the folder where you saved `hello.py`. If you saved it on the Desktop, you can usually get there by typing `cd Desktop` and pressing **Enter**. The `cd` command stands for "change directory," and a **directory** is just another word for a folder.
+
+Once you are in the right folder, type this and press **Enter**:
+
+```
+python hello.py
+```
+
+You should see:
+
+```
+Hello, world!
+```
+
+Congratulations — you are now a programmer. If instead you saw an error message, do not panic. The two most common first-timer mistakes are:
+
+- **"python: can't open file 'hello.py'"** — this means the terminal is looking in the wrong folder. Use `cd` to navigate into the folder where the file actually lives.
+- **A `SyntaxError`** — this usually means you typed something slightly off, such as missing a quotation mark or a parenthesis. Open the file again and compare it carefully, character by character, with the line shown above.
+
+**Try this too.** Change `"Hello, world!"` to `"Hello, Pluto!"`, save, and re-run. The only thing we want you to notice right now is this: when you change the code and re-run, you get new output. Code is editable; running it is free. This is the whole loop — edit, save, run, see — and you will repeat it thousands of times as you learn.

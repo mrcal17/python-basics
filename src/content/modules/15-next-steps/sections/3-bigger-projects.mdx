@@ -1,0 +1,26 @@
+---
+kind: section
+title: "Small projects to try"
+order: 3
+moduleSlug: "15-next-steps"
+---
+
+Short exercises build fluency, but they do not build **intuition for real programs**. For that, you need to pick something slightly bigger — something with more than one file, something you would actually want to use, something that takes a weekend rather than an hour. The list below is a menu of projects that are small enough to finish, but real enough to teach you about design decisions that never come up in a 20-line exercise.
+
+None of these requires any library outside the Python standard library. All of them are buildable with what you already know from this course.
+
+- **A to-do CLI.** A command-line program that lets you add tasks, mark them done, list them, and save them to a file so they persist between runs. This is the capstone project for this module, so you will already have built a good version by the end. The natural next step is to wrap your `TodoList` in a real command-line interface using the standard library's `argparse` module (so you can type `todo add "buy milk"` in your terminal) and give it a proper save file in your home directory.
+
+- **A password generator.** Takes a desired length and some flags (include digits? include symbols?) and produces a random password. The interesting part is not generating the string — `random.choices` does most of the work — but the design: how do you expose the flags, how do you make the output copyable, how do you let a user *also* generate a passphrase of five dictionary words, how do you make sure the randomness is good enough for passwords (hint: look up `secrets` in the standard library).
+
+- **A word-frequency counter.** Reads a text file and prints the N most common words. Easy to write in ten lines; interesting to write well. What counts as a word? Do you strip punctuation? Do you case-fold? Do you exclude "the", "a", "and", and friends (this is called a *stopword list*)? How do you handle a 500-megabyte file that does not fit in memory? Each of those questions becomes a design decision.
+
+- **A simple hangman game.** Pick a random word from a list, let the user guess letters, draw the stick figure as they miss. Pure terminal I/O. This is the first project on the list where you will really feel the benefit of a **class** — a `Game` object that holds the state (word, guesses, remaining lives) is much easier to reason about than a pile of loose variables.
+
+- **A unit converter.** Convert between miles and kilometres, Celsius and Fahrenheit, pounds and kilograms, and so on. The interesting part is how you organize it: do you have one giant `if`/`elif` chain, or a dictionary that maps unit names to conversion functions, or a class per conversion? Different designs scale differently as you add more units; you will feel the tradeoffs directly.
+
+- **A habit tracker that reads and writes JSON.** Let the user log habits (`run`, `meditate`, `read`) each day; store the whole history in a JSON file; print a weekly summary. This project exercises almost everything you have learned — file I/O, JSON, dictionaries, loops, classes, `datetime` — and the output is genuinely useful to have around.
+
+**A few tips.** Pick one. Start by writing the *smallest possible version* that does *one* thing end to end (add a task and print it). Do not try to build the whole feature list at once. Get that minimal version working, run it, use it, and then add one feature. That rhythm — tiny version, then improve — is how real programs get built.
+
+Do not worry about making it pretty or fast. Make it *work*.

@@ -1,0 +1,15 @@
+---
+kind: module
+title: "Classes (Basics)"
+order: 12
+---
+
+Up to now, you have been modelling information with the built-in types Python gives you: numbers, strings, lists, dictionaries. That carries you a long way. But as your programs grow, you will keep bumping into the same pattern — a bundle of values that *belong together*, plus a handful of operations that only make sense against that bundle. A bank account has an owner and a balance; it also needs to be able to deposit and withdraw. A dog has a name and a breed; it barks. You could keep these as loose dictionaries and loose functions, and many small programs do — but at some point it pays to give the bundle a proper name and package the data and the behaviour together. That package is called a **class**.
+
+A **class is a blueprint for making objects**. The class itself is not a thing you use directly; it is the *design* for a thing. From one class you can stamp out as many **instances** as you like, each with its own data, all sharing the same behaviour. When you write `x = [1, 2, 3]`, you are stamping out an instance of the built-in `list` class. When you define your own class and write `rex = Dog("Rex")`, you are doing the exact same thing — creating an instance of a class you designed. Every value in Python is already an instance of *some* class; writing your own classes just lets you design new kinds of values.
+
+Each instance has **attributes** (the data it carries — `rex.name`, `rex.breed`) and **methods** (the behaviour it supports — `rex.bark()`). A class groups both of those into one named unit. Reading a well-designed class is pleasant precisely because everything that has to do with a "dog" lives in one place: you do not have to hunt around the codebase to find the functions that operate on dog-shaped dictionaries.
+
+This module covers the first 80% of classes — enough to model real things in your code and start building programs that feel grown-up. You will learn how to define a class, how `__init__` and `self` work, how to add methods, how class-level attributes differ from instance-level attributes, and the single most useful "dunder" method you should always define (`__repr__`). We keep it focused: we will not touch inheritance, properties, class methods, abstract base classes, or the deeper protocol mechanics. Those wait for the advanced course, which spends several full modules on just the mechanics of classes — there is genuinely that much to say. For now, the goal is fluency with the everyday cases. By the end you will write a small `BankAccount` class from scratch in the capstone, including error handling and a useful `__repr__`.
+
+Use the table of contents below to work through each section in order.

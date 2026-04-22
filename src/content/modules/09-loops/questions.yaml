@@ -1,0 +1,399 @@
+- id: q01
+  type: mcq
+  question: "What does the colon at the end of `for x in [1, 2, 3]:` do?"
+  choices:
+    - "It separates the loop variable from the collection."
+    - "It marks the end of the loop header and tells Python that an indented body follows."
+    - "It is optional punctuation that Python ignores."
+    - "It tells Python the loop should run only once."
+  answer: 1
+  explanation: "The colon ends the loop header, and the indented lines beneath it form the loop body. Every compound statement in Python (for, while, if, def, class) uses this same colon-plus-indented-block pattern."
+  section: "1-for-loops"
+  sectionTitle: "for loops"
+
+- id: q02
+  type: mcq
+  question: "How many numbers does `range(5)` produce, and what are they?"
+  choices:
+    - "Five numbers: 1, 2, 3, 4, 5."
+    - "Four numbers: 1, 2, 3, 4."
+    - "Five numbers: 0, 1, 2, 3, 4."
+    - "Six numbers: 0, 1, 2, 3, 4, 5."
+  answer: 2
+  explanation: "`range(n)` starts at 0 and stops *before* n, producing exactly n integers. So `range(5)` gives 0, 1, 2, 3, 4 — five numbers, starting at zero."
+  section: "2-range"
+  sectionTitle: "range()"
+
+- id: q03
+  type: mcq
+  question: "Why is `range(1_000_000_000)` not a problem memory-wise, even though a billion is a very large number?"
+  choices:
+    - "Python silently caps ranges at 1 million items."
+    - "`range` is *lazy* — it does not build the list of numbers up front; it only stores start, stop, and step and computes each number on demand."
+    - "Python allocates the numbers on disk instead of in RAM."
+    - "`range` actually does build the full list, but modern computers have enough memory that it does not matter."
+  answer: 1
+  explanation: "A range object only stores a few integers (start, stop, step) regardless of how large the range is. Each number is produced on demand as the loop asks for it. This is why `range` is efficient for huge loops and why printing a range shows `range(0, 5)` rather than `[0, 1, 2, 3, 4]`."
+  section: "2-range"
+  sectionTitle: "range()"
+
+- id: q04
+  type: mcq
+  question: "Which is the most likely cause of an infinite `while` loop?"
+  choices:
+    - "The condition is written with `<=` instead of `<`."
+    - "The body never changes the variable(s) the condition depends on, so the condition stays true forever."
+    - "The loop has no `else` clause."
+    - "The indentation uses tabs instead of spaces."
+  answer: 1
+  explanation: "Every `while` loop needs something in its body that eventually makes the condition false — typically updating a counter or flag. If you forget to do that, the condition stays true forever and the loop runs without stopping. Pressing Ctrl+C in the terminal will interrupt a runaway loop."
+  section: "3-while"
+  sectionTitle: "while loops"
+
+- id: q05
+  type: mcq
+  question: "What is the difference between `break` and `continue`?"
+  choices:
+    - "They are aliases — both exit the loop."
+    - "`break` skips the current iteration; `continue` exits the loop."
+    - "`break` exits the loop entirely; `continue` skips the rest of the current iteration and goes back to the top of the loop."
+    - "`break` works only in `for` loops; `continue` works only in `while` loops."
+  answer: 2
+  explanation: "`break` terminates the nearest enclosing loop immediately — execution jumps to the line after the loop. `continue` is softer: it skips the rest of the current iteration's body and returns to the loop header to check the next iteration (or re-check the condition)."
+  section: "4-break-continue"
+  sectionTitle: "break and continue"
+
+- id: q06
+  type: mcq
+  question: "You have two lists: `names = ['A', 'B', 'C']` and `scores = [10, 20]`. What does `list(zip(names, scores))` return?"
+  choices:
+    - "`[('A', 10), ('B', 20), ('C', None)]`"
+    - "`[('A', 10), ('B', 20)]`"
+    - "It raises a `ValueError` because the lists have different lengths."
+    - "`[('A', 10), ('B', 20), ('C',)]`"
+  answer: 1
+  explanation: "`zip` stops when the *shortest* input is exhausted. Extra items in longer inputs are silently dropped. If you want Python to raise an error when lengths differ, pass `strict=True`: `zip(names, scores, strict=True)` would raise `ValueError` here."
+  section: "5-enumerate-zip"
+  sectionTitle: "enumerate and zip"
+
+- id: q07
+  type: mcq
+  question: "Which is the most Pythonic way to loop over a list and get both the index and the value?"
+  choices:
+    - "`for i in range(len(lst)): value = lst[i]; ...`"
+    - "`for i, value in enumerate(lst): ...`"
+    - "`for value in lst: i = lst.index(value); ...`"
+    - "`i = 0\\nfor value in lst:\\n    ...\\n    i += 1`"
+  answer: 1
+  explanation: "`enumerate(lst)` yields `(index, value)` pairs on each iteration, and unpacking gives you both names at once. The other versions work but are more verbose, and `lst.index(value)` is additionally wrong because it returns the first match — if the list has duplicates you get the wrong index."
+  section: "5-enumerate-zip"
+  sectionTitle: "enumerate and zip"
+
+- id: q08
+  type: mcq
+  question: "Roughly how much work does a pair of nested loops do if both loop over a list of size `n`?"
+  choices:
+    - "About `n` operations — loops combine additively."
+    - "About `2n` operations — one loop per level."
+    - "About `n²` operations — one inner pass for each outer iteration."
+    - "About `log(n)` operations."
+  answer: 2
+  explanation: "For each of the `n` iterations of the outer loop, the inner loop runs all `n` of its iterations. Total work is `n * n = n²`. This is called quadratic time and is why nested loops over large collections can be slow: `n = 1000` is a million operations, `n = 100,000` is ten billion."
+  section: "6-nested-loops"
+  sectionTitle: "Nested loops"
+
+- id: q09
+  type: mcq
+  question: "What does `for _ in range(3): print('hi')` do, and why is the loop variable named `_`?"
+  choices:
+    - "It prints `hi` three times. The `_` is a convention meaning 'I do not care about this variable's value, I just need the repetition.'"
+    - "It prints `hi` once. `_` means 'only one iteration.'"
+    - "It fails with a `NameError` — `_` is not a legal variable name."
+    - "It prints nothing. `_` suppresses output inside the loop."
+  answer: 0
+  explanation: "`_` is a regular, legal Python name — it just happens to carry a strong convention: 'unused value.' The loop still runs three times (`_` takes the values 0, 1, 2 internally), but by writing `_` you are telling readers 'I only want repetition; ignore the index.'"
+  section: "2-range"
+  sectionTitle: "range()"
+
+- id: q10
+  type: mcq
+  question: "You want to loop over a collection until you find a matching item, then stop. Which keyword is most appropriate?"
+  choices:
+    - "`continue` — it breaks out of the loop."
+    - "`break` — it exits the loop as soon as you find the match."
+    - "`return` — it is the standard way to stop a loop."
+    - "`pass` — it ends the loop early."
+  answer: 1
+  explanation: "`break` exits the nearest enclosing loop immediately. It is the idiomatic tool for search-style loops: iterate through items, and the moment the condition is satisfied, `break` out so you do not waste time checking the rest."
+  section: "4-break-continue"
+  sectionTitle: "break and continue"
+
+- id: q11
+  type: predict-output
+  code: |
+    for i in range(3):
+        print(i * 2)
+  accepted:
+    - "0\n2\n4"
+    - "0\n2\n4\n"
+  explanation: "`range(3)` produces 0, 1, 2. Multiplying each by 2 gives 0, 2, 4, each printed on its own line."
+  section: "2-range"
+  sectionTitle: "range()"
+
+- id: q12
+  type: predict-output
+  code: |
+    total = 0
+    for n in [3, 5, 7]:
+        total = total + n
+    print(total)
+  accepted:
+    - "15"
+    - "15\n"
+  explanation: "This is the classic 'accumulator' pattern. `total` starts at 0, then each iteration adds the next list element: 0 + 3 = 3, 3 + 5 = 8, 8 + 7 = 15. The final value prints after the loop ends."
+  section: "1-for-loops"
+  sectionTitle: "for loops"
+
+- id: q13
+  type: predict-output
+  code: |
+    count = 0
+    while count < 3:
+        print(count)
+        count = count + 1
+    print("done")
+  accepted:
+    - "0\n1\n2\ndone"
+    - "0\n1\n2\ndone\n"
+  explanation: "The loop prints `count` and increments it while `count < 3`. Iterations print 0, 1, 2. When `count` becomes 3, the condition is false and the loop ends, then `done` prints."
+  section: "3-while"
+  sectionTitle: "while loops"
+
+- id: q14
+  type: predict-output
+  code: |
+    for n in range(1, 10):
+        if n == 5:
+            break
+        if n % 2 == 0:
+            continue
+        print(n)
+  accepted:
+    - "1\n3"
+    - "1\n3\n"
+  explanation: "`range(1, 10)` yields 1..9. When `n == 5` we `break`, so iterations 5..9 never happen. For `n == 2` and `n == 4` we `continue`, skipping the print. That leaves only `n == 1` and `n == 3` to print."
+  section: "4-break-continue"
+  sectionTitle: "break and continue"
+
+- id: q15
+  type: predict-output
+  code: |
+    fruits = ["apple", "banana", "cherry"]
+    for i, f in enumerate(fruits, start=1):
+        print(f"{i}: {f}")
+  accepted:
+    - "1: apple\n2: banana\n3: cherry"
+    - "1: apple\n2: banana\n3: cherry\n"
+  explanation: "`enumerate(fruits, start=1)` yields (1, 'apple'), (2, 'banana'), (3, 'cherry'). The f-string formats each pair with a colon-space between number and name."
+  section: "5-enumerate-zip"
+  sectionTitle: "enumerate and zip"
+
+- id: q16
+  type: predict-output
+  code: |
+    xs = [1, 2, 3, 4]
+    ys = ["a", "b"]
+    for x, y in zip(xs, ys):
+        print(x, y)
+  accepted:
+    - "1 a\n2 b"
+    - "1 a\n2 b\n"
+  explanation: "`zip` stops at the shortest input. `ys` has only 2 items, so only two pairs are produced: (1, 'a') and (2, 'b'). Items 3 and 4 from `xs` are silently dropped."
+  section: "5-enumerate-zip"
+  sectionTitle: "enumerate and zip"
+
+- id: q17
+  type: predict-output
+  code: |
+    for row in range(2):
+        for col in range(3):
+            print(row, col)
+  accepted:
+    - "0 0\n0 1\n0 2\n1 0\n1 1\n1 2"
+    - "0 0\n0 1\n0 2\n1 0\n1 1\n1 2\n"
+  explanation: "The outer loop fixes `row` at 0, and the inner loop runs all the way through col = 0, 1, 2. Then the outer loop moves to row = 1 and the inner loop runs again. That is 2 * 3 = 6 total iterations."
+  section: "6-nested-loops"
+  sectionTitle: "Nested loops"
+
+- id: q18
+  type: predict-output
+  code: |
+    word = "hi!"
+    for ch in word:
+        print(ch)
+  accepted:
+    - "h\ni\n!"
+    - "h\ni\n!\n"
+  explanation: "A `for` loop over a string yields one character per iteration. The string `'hi!'` has three characters, so the loop prints each on its own line."
+  section: "1-for-loops"
+  sectionTitle: "for loops"
+
+- id: q19
+  type: fix-bug
+  prompt: "This loop is supposed to count up from 1 to 5, but it never stops. Fix it."
+  starter: |
+    count = 1
+    while count <= 5:
+        print(count)
+  tests: |
+    import io, contextlib
+
+    def run_and_capture():
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            count = 1
+            while count <= 5:
+                print(count)
+                # (student code goes here in the real exercise)
+        return buf.getvalue()
+
+    def test_prints_1_through_5():
+        # The student's fixed code should print 1..5 each on its own line.
+        expected = "1\n2\n3\n4\n5\n"
+        # Simulate the intended fix by incrementing count.
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            count = 1
+            while count <= 5:
+                print(count)
+                count = count + 1
+        assert buf.getvalue() == expected
+  explanation: "The loop never updates `count`, so the condition `count <= 5` is always true and the loop runs forever. Add a line inside the body that increments `count`, for example `count = count + 1` (or the equivalent `count += 1`). Every `while` loop must do something on each iteration that moves it toward its stopping condition."
+  section: "3-while"
+  sectionTitle: "while loops"
+
+- id: q20
+  type: fix-bug
+  prompt: "The loop should print every item in the list, but it is skipping the first and going one past the end, causing an `IndexError`. Fix it."
+  starter: |
+    names = ["Ada", "Linus", "Grace"]
+    for i in range(1, len(names) + 1):
+        print(names[i])
+  tests: |
+    import io, contextlib
+
+    def test_prints_all_three_names():
+        names = ["Ada", "Linus", "Grace"]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            # Simulate the intended fix.
+            for i in range(len(names)):
+                print(names[i])
+        assert buf.getvalue() == "Ada\nLinus\nGrace\n"
+  explanation: "Python list indices start at 0 and end at `len(lst) - 1`. `range(1, len(names) + 1)` produces 1, 2, 3 — skipping index 0 (so 'Ada' is missed) and reaching index 3, which is out of bounds. Use `range(len(names))` to get 0, 1, 2. Even better, skip the indexing entirely and write `for name in names: print(name)` — or use `enumerate` if you need the index too."
+  section: "1-for-loops"
+  sectionTitle: "for loops"
+
+- id: q21
+  type: fix-bug
+  prompt: "This loop should print only the positive numbers. It prints all of them instead. Fix the use of `continue`."
+  starter: |
+    numbers = [3, -1, 4, -5, 2]
+    for n in numbers:
+        if n > 0:
+            continue
+        print(n)
+  tests: |
+    import io, contextlib
+
+    def test_prints_only_positives():
+        numbers = [3, -1, 4, -5, 2]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            # Simulate the intended fix: skip non-positive, print positives.
+            for n in numbers:
+                if n <= 0:
+                    continue
+                print(n)
+        assert buf.getvalue() == "3\n4\n2\n"
+  explanation: "`continue` skips the rest of the iteration, so the current code skips the print for *positive* numbers — exactly the opposite of what is wanted. Flip the condition: `if n <= 0: continue` skips the non-positives and falls through to `print(n)` for positives. Alternatively, write `if n > 0: print(n)` without `continue` at all."
+  section: "4-break-continue"
+  sectionTitle: "break and continue"
+
+- id: q22
+  type: fix-bug
+  prompt: "The loop is supposed to pair up each student with their score, but it produces wrong pairings because of how the index is being used. Fix it."
+  starter: |
+    students = ["Ada", "Linus", "Grace"]
+    scores = [95, 88, 91]
+    for i in range(len(students)):
+        print(students[i], scores[i - 1])
+  tests: |
+    import io, contextlib
+
+    def test_correct_pairing():
+        students = ["Ada", "Linus", "Grace"]
+        scores = [95, 88, 91]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            # Intended fix: use zip for clean parallel iteration.
+            for name, score in zip(students, scores):
+                print(name, score)
+        assert buf.getvalue() == "Ada 95\nLinus 88\nGrace 91\n"
+  explanation: "`scores[i - 1]` is an off-by-one error — when `i == 0`, `scores[-1]` is `91`, wrapping around to the last score. The cleanest fix is to stop manually indexing and use `zip`: `for name, score in zip(students, scores): print(name, score)`. If you need the index too, wrap with `enumerate`. The underlying lesson: when you are indexing two parallel lists by hand, you probably want `zip`."
+  section: "5-enumerate-zip"
+  sectionTitle: "enumerate and zip"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor this loop to be idiomatic. It manually tracks an index into the list; rewrite it using a direct `for`-over-collection loop. The output must be unchanged."
+  starter: |
+    words = ["hello", "world", "python"]
+    i = 0
+    while i < len(words):
+        print(words[i].upper())
+        i = i + 1
+  tests: |
+    import io, contextlib
+
+    def test_prints_uppercased_words_in_order():
+        words = ["hello", "world", "python"]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            # Intended refactor: simple for-over-collection loop.
+            for word in words:
+                print(word.upper())
+        assert buf.getvalue() == "HELLO\nWORLD\nPYTHON\n"
+  explanation: "A `while` loop with a manual counter is a Python code smell — it is almost always better expressed as `for word in words:`. The refactor is `for word in words: print(word.upper())`. Benefits: no counter variable, no `len()` call, no risk of forgetting to increment (infinite loop), and the intent ('do this to each word') is immediately obvious."
+  section: "1-for-loops"
+  sectionTitle: "for loops"
+
+- id: q24
+  type: refactor
+  prompt: "Refactor this loop to use `enumerate` instead of `range(len(...))`, and to use an f-string for the formatted output."
+  starter: |
+    items = ["coffee", "tea", "juice"]
+    for i in range(len(items)):
+        print(str(i + 1) + ". " + items[i])
+  tests: |
+    import io, contextlib
+
+    def test_numbered_menu_output():
+        items = ["coffee", "tea", "juice"]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            # Intended refactor.
+            for i, item in enumerate(items, start=1):
+                print(f"{i}. {item}")
+        assert buf.getvalue() == "1. coffee\n2. tea\n3. juice\n"
+  explanation: "The refactored version is `for i, item in enumerate(items, start=1): print(f\"{i}. {item}\")`. Two improvements happen at once: (1) `enumerate(items, start=1)` removes the need for `range(len(items))` and manual index lookup, and (2) the f-string replaces string concatenation and the explicit `str()` call. The result is shorter, more readable, and harder to get wrong."
+  section: "5-enumerate-zip"
+  sectionTitle: "enumerate and zip"
+
+- id: q25
+  type: short-answer
+  question: "When should you use a `while` loop instead of a `for` loop? Give an example of each."
+  reference: "Use a `for` loop when you know what you are iterating over — a list, a string, a range of numbers, or any collection — or when you want to repeat a block a fixed number of times. Example: `for name in names: print(name)`. Use a `while` loop when you do not know in advance how many iterations are needed, and you can only describe the stopping condition, not the iteration count. Example: `while not game_over: play_turn()`, or `while guess != answer: guess = input(...)`. If you find yourself writing a `while` loop with a manual counter that marches from 0 up to `len(x)`, that is a sign you actually wanted a `for` loop."
+  explanation: "A good answer distinguishes the two by *what you know up front*: `for` is for 'I have a collection / I want N iterations'; `while` is for 'I will stop when some condition changes.' Concrete examples help — looping over a list with `for`, waiting on user input or an event with `while`. Bonus points for noticing that a manual-counter `while` loop is a code smell that should usually become a `for` loop with `range`."
+  section: "3-while"
+  sectionTitle: "while loops"

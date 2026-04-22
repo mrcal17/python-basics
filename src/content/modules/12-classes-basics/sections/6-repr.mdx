@@ -1,0 +1,83 @@
+---
+kind: section
+title: "__repr__ for debuggability"
+order: 6
+moduleSlug: "12-classes-basics"
+---
+
+Here is an experience every Python beginner has at least once. You have written a class, you have created an instance, and you want to see what is in it. So you do what feels natural — you print it:
+
+```python
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+rex = Dog("Rex", "Labrador")
+print(rex)
+```
+
+And you get this:
+
+```
+<__main__.Dog object at 0x7f8e4c0a9f10>
+```
+
+Not helpful. That long string tells you the class name and the memory address of the object, and nothing else. The same thing happens if you type `rex` into a REPL, or if you have a list of dogs and you print that list — you get a pile of `<__main__.Dog object at 0x...>` entries. When you are trying to debug a program, that is the exact opposite of what you need.
+
+The fix is a small dunder method called `__repr__` (short for "representation"). You define it on the class, and Python will call it whenever someone tries to display an instance as a string:
+
+```python
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+    def __repr__(self):
+        return f"Dog({self.name!r}, {self.breed!r})"
+```
+
+Now:
+
+```python
+rex = Dog("Rex", "Labrador")
+print(rex)         # Dog('Rex', 'Labrador')
+print([rex])       # [Dog('Rex', 'Labrador')]
+rex                # Dog('Rex', 'Labrador')   (in the REPL)
+```
+
+Every beginner should define `__repr__` on every class they write. It costs you one tiny method and it will save you hours of debugging later.
+
+## The shape of a good `__repr__`
+
+A `__repr__` method must return a **string**. The conventional shape looks like a constructor call — that is, a piece of text that would recreate the object if you pasted it back into Python code. The pattern is:
+
+```python
+def __repr__(self):
+    return f"ClassName(attribute1=value1, attribute2=value2)"
+```
+
+For our dog, that is `Dog('Rex', 'Labrador')`. Two small points:
+
+- **Use the real class name.** The string inside `__repr__` should exactly match the name you gave the class, so someone reading the output immediately knows what kind of object they are looking at.
+- **Use `!r` inside f-strings.** That little `!r` tells the f-string to call `repr()` on the value being inserted. For a string, `repr()` adds the quotation marks for you — so `f"{name!r}"` produces `'Rex'` while plain `f"{name}"` produces `Rex`. The version with quotes is what you want, because it makes strings visually distinct from numbers:
+
+```python
+def __repr__(self):
+    return f"Dog({self.name!r}, {self.breed!r})"   # Dog('Rex', 'Labrador')
+
+def __repr__(self):
+    return f"Dog({self.name}, {self.breed})"       # Dog(Rex, Labrador)   harder to read
+```
+
+Use `!r`. It is the small habit that separates polished `__repr__`s from sloppy ones.
+
+## Why the funny name?
+
+The `__` on each side of `repr` — pronounced "dunder" — is Python's signal that this is a **special method** the language machinery calls automatically on your behalf. You never write `rex.__repr__()` directly in your own code; instead, Python calls it for you when you `print` an object, when you type the variable name in the REPL, or when the object is inside a container that is being displayed. Python has many such dunders (`__init__` is one you have already met), each hooking into a different piece of the language. The advanced course spends a long time on them. For this module, `__init__` and `__repr__` are the two you need to know, and the rule is simple: **always define both**.
+
+## That is the first 80%
+
+You now know enough about classes to start modelling real things in your programs — objects with data (attributes), objects with behaviour (methods), objects that print nicely for debugging (`__repr__`), and a first taste of the shared-vs-individual attribute distinction. That is genuinely most of what you need for day-to-day Python.
+
+What comes later, in the advanced course, is a lot: **inheritance** (building new classes from old ones), **properties** (attributes that run code when you read or write them), **class methods and static methods**, **abstract base classes**, the full family of dunder methods (`__eq__`, `__hash__`, `__iter__`, `__len__`, `__getitem__`, and many more — each hooking into a different built-in), **metaclasses**, **dataclasses**, and the deeper mechanics of how `self` and attribute lookup really work under the hood. Each of those is a full topic on its own. For now, though, you have enough to write useful object-oriented code — and the capstone at the end of this module is where you will put it all together.

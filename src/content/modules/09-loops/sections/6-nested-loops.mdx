@@ -1,0 +1,86 @@
+---
+kind: section
+title: "Nested loops"
+order: 6
+moduleSlug: "09-loops"
+---
+
+Nothing stops you from putting a loop inside another loop. A loop is just a statement, and loops can contain any statement, including other loops. When one loop lives inside another, we call the arrangement **nested loops**.
+
+Here is the classic example: printing a small multiplication table.
+
+```python
+for row in range(1, 4):
+    for col in range(1, 4):
+        print(row * col, end=" ")
+    print()
+```
+
+Output:
+
+```
+1 2 3 
+2 4 6 
+3 6 9 
+```
+
+Let's trace through exactly what happens. The outer loop sets `row` to `1`. Now we enter the inner loop, which runs all the way through with `col = 1, 2, 3`, printing `1`, `2`, `3`. When the inner loop ends, we fall out to `print()`, which adds a newline. Then the outer loop moves on: `row = 2`, and the inner loop runs *again* from scratch with `col = 1, 2, 3`, printing `2`, `4`, `6`. Then a newline. Then `row = 3`, and so on.
+
+The key idea: **the inner loop runs fully, from start to finish, for each single iteration of the outer loop.** That is a lot of work. If the outer loop runs 3 times and the inner loop runs 3 times, the body runs 3 × 3 = 9 times total. With a 10-item outer loop and a 10-item inner loop, that is 100. With 1,000 and 1,000, that is 1,000,000.
+
+## A 2D grid example
+
+Nested loops are the natural way to walk over a 2D grid — a list of lists. Suppose you have a small game board:
+
+```python
+board = [
+    ["X", ".", "O"],
+    [".", "X", "."],
+    ["O", ".", "X"],
+]
+
+for row in board:
+    for cell in row:
+        print(cell, end=" ")
+    print()
+```
+
+Output:
+
+```
+X . O 
+. X . 
+O . X 
+```
+
+The outer loop walks through each **row** (a list). The inner loop walks through each **cell** in that row. When the inner loop finishes, we print a newline so the next row starts on a new line.
+
+If you want the row and column *indices* as well — say, to print coordinates — combine nested loops with `enumerate`:
+
+```python
+for r, row in enumerate(board):
+    for c, cell in enumerate(row):
+        print(f"({r},{c})={cell}", end=" ")
+    print()
+```
+
+## Quadratic work — a brief word of warning
+
+When you nest two loops, your work grows *multiplicatively*, not additively. Two flat loops of size `n` each do `n + n = 2n` work. Two *nested* loops of size `n` each do `n * n = n²` work. This is called **quadratic** time, and it matters in practice.
+
+With `n = 10`, quadratic is 100 operations — no problem. With `n = 1,000`, it is 1,000,000 operations — still fine on a modern computer, probably under a second. With `n = 100,000`, it is 10,000,000,000 operations — your program will grind for a long time, maybe minutes. With `n = 1,000,000`, it is a trillion; you will not finish today.
+
+This is not a reason to avoid nested loops. Sometimes the problem genuinely needs them. But it is a reason to **notice** when you are writing them, and to ask whether there is a cleverer approach — a dict lookup, a `set` membership check, a library function — that could do the same job in a single pass. You will see concrete techniques for this in later modules; for now, the awareness alone is a big step.
+
+## A teaser: `itertools.product`
+
+When your nested loop is purely cartesian — "every combination of the first list with the second list" — Python's standard library has a tool that expresses the same thing in a single loop: `itertools.product`. You do not need to use it yet, but it is worth knowing the name for later:
+
+```python
+from itertools import product
+
+for row, col in product(range(1, 4), range(1, 4)):
+    print(row * col, end=" ")
+```
+
+That is a single `for` loop, but internally it is still doing the same 9 iterations the nested version did. Once you are comfortable with plain nested loops, `itertools` will give you ways to express many of them more compactly — but the nested form is the foundation, and everything else is syntactic sugar on top.

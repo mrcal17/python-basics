@@ -1,0 +1,450 @@
+- id: q01
+  type: mcq
+  question: "What is required at the end of the line that starts with `if`?"
+  choices:
+    - "A semicolon `;`"
+    - "A colon `:`"
+    - "A pair of curly braces `{}`"
+    - "Nothing — you just press Enter."
+  answer: 1
+  explanation: "Every `if`, `elif`, and `else` line must end with a colon `:`. Forgetting it is one of the most common beginner mistakes and raises a `SyntaxError`. Python uses the colon (plus indentation on the next line) to mark the start of the block."
+  section: "1-if-else"
+  sectionTitle: "if / else"
+
+- id: q02
+  type: mcq
+  question: "How does Python know which lines belong inside an `if` block?"
+  choices:
+    - "It looks for a matching pair of curly braces."
+    - "It looks for the `end` keyword."
+    - "It uses the indentation (typically 4 spaces) of the lines under the `if`."
+    - "It runs everything until the next blank line."
+  answer: 2
+  explanation: "Python uses indentation to define blocks. Every line indented by the same amount under the `if` belongs to that block. The convention is 4 spaces per level. Mixing tabs and spaces, or using inconsistent indentation, causes errors."
+  section: "1-if-else"
+  sectionTitle: "if / else"
+
+- id: q03
+  type: mcq
+  question: "In a chain of `if` / `elif` / `else`, how many branches run when the input matches multiple conditions?"
+  choices:
+    - "All branches whose condition is true run, in order."
+    - "Exactly one — Python runs the first branch whose condition is true and skips the rest."
+    - "Only the final `else` branch runs if any conditions matched."
+    - "None — ambiguous matches raise a `ValueError`."
+  answer: 1
+  explanation: "An `if` / `elif` / `else` chain always executes at most one branch: the first one whose condition is true. Once a match is found, all subsequent `elif` and `else` branches are skipped, even if their conditions would also be true."
+  section: "2-elif"
+  sectionTitle: "elif"
+
+- id: q04
+  type: mcq
+  question: "Which comparison operator tests whether two values are equal?"
+  choices:
+    - "`=`"
+    - "`==`"
+    - "`equals`"
+    - "`<=>`"
+  answer: 1
+  explanation: "A single `=` is the assignment operator (it stores a value in a variable). A double `==` is the equality comparison operator. Writing `if x = 5:` is a `SyntaxError`; you need `if x == 5:`."
+  section: "3-comparison"
+  sectionTitle: "Comparison operators"
+
+- id: q05
+  type: mcq
+  question: "Which of the following values is **truthy** in Python?"
+  choices:
+    - "`0`"
+    - "`\"\"` (empty string)"
+    - "`[0]` (a list containing a single zero)"
+    - "`None`"
+  answer: 2
+  explanation: "The list `[0]` is non-empty (it contains one element), so it is truthy — even though the element it contains is itself falsy. Truthiness of a container depends only on whether it has any items, not on what those items are. `0`, `\"\"`, and `None` are all falsy."
+  section: "5-truthiness"
+  sectionTitle: "Truthiness"
+
+- id: q06
+  type: mcq
+  question: "What is the idiomatic way to check whether a variable `x` is specifically the value `None`?"
+  choices:
+    - "`if x == None:`"
+    - "`if x is None:`"
+    - "`if not x:`"
+    - "`if x == \"None\":`"
+  answer: 1
+  explanation: "The recommended form is `if x is None:`. It is faster, cannot be fooled by a class that customizes `==`, and is the form preferred by Python's style guide. `if not x:` also triggers for `0`, `\"\"`, `[]`, and other falsy values — which usually is not what you want."
+  section: "5-truthiness"
+  sectionTitle: "Truthiness"
+
+- id: q07
+  type: mcq
+  question: "In the expression `a or b and c`, which operation is evaluated first?"
+  choices:
+    - "`or` — because it appears first from left to right."
+    - "`and` — because `and` has higher precedence than `or`."
+    - "They are evaluated simultaneously."
+    - "It depends on the values of `a`, `b`, and `c`."
+  answer: 1
+  explanation: "Logical operator precedence, from highest to lowest, is `not`, then `and`, then `or`. So `a or b and c` is evaluated as `a or (b and c)`. When in doubt, use parentheses to make the grouping explicit."
+  section: "4-logical"
+  sectionTitle: "and, or, not"
+
+- id: q08
+  type: mcq
+  question: "What does 'short-circuit evaluation' mean for the expression `A and B`?"
+  choices:
+    - "If `A` is false, `B` is not evaluated — Python already knows the result is false."
+    - "If `B` is true, `A` is skipped."
+    - "Both `A` and `B` are always evaluated, just very quickly."
+    - "The expression fails with a `ShortCircuitError` if `A` is false."
+  answer: 0
+  explanation: "Short-circuit evaluation means Python stops as soon as the answer is determined. For `A and B`, if `A` is false then the whole expression must be false regardless of `B`, so Python skips evaluating `B`. For `A or B`, if `A` is true then `B` is skipped. This lets you write safe checks like `if x is not None and len(x) > 0:`."
+  section: "4-logical"
+  sectionTitle: "and, or, not"
+
+- id: q09
+  type: mcq
+  question: "Which is the idiomatic way to check whether a list `items` contains at least one element?"
+  choices:
+    - "`if len(items) > 0:`"
+    - "`if items != []:`"
+    - "`if items:`"
+    - "`if items.isEmpty() == False:`"
+  answer: 2
+  explanation: "`if items:` is the idiomatic Python check — an empty list is falsy, a non-empty list is truthy. `len(items) > 0` works but is verbose. Lists do not have an `isEmpty()` method. The `items:` form also works for strings, dicts, sets, and most custom containers, making it a universal 'has anything in it' check."
+  section: "5-truthiness"
+  sectionTitle: "Truthiness"
+
+- id: q10
+  type: mcq
+  question: "Which of these is a valid ternary expression in Python?"
+  choices:
+    - "`x = cond ? \"yes\" : \"no\"`"
+    - "`x = \"yes\" if cond else \"no\"`"
+    - "`x = if cond then \"yes\" else \"no\"`"
+    - "`x = \"yes\" when cond otherwise \"no\"`"
+  answer: 1
+  explanation: "Python's ternary uses the syntax `<value-if-true> if <condition> else <value-if-false>`. Unlike C or JavaScript, Python does not have `?:`. The `else` clause is required — a ternary always produces one of the two values."
+  section: "6-ternary"
+  sectionTitle: "Ternary expressions"
+
+- id: q11
+  type: predict-output
+  code: |
+    x = 10
+    if x > 5:
+        print("big")
+    if x > 0:
+        print("positive")
+    else:
+        print("non-positive")
+  accepted:
+    - "big\npositive"
+    - "big\npositive\n"
+  explanation: "These are two separate `if` statements, not an `if` / `else` chain. The first runs its block because `10 > 5`. The second is its own independent `if` / `else`, and `10 > 0` is true, so it prints `positive`. The `else` belongs to the second `if`, not the first, because it is at the same indentation level as that second `if`."
+  section: "1-if-else"
+  sectionTitle: "if / else"
+
+- id: q12
+  type: predict-output
+  code: |
+    score = 85
+    if score >= 60:
+        print("D")
+    elif score >= 70:
+        print("C")
+    elif score >= 80:
+        print("B")
+    elif score >= 90:
+        print("A")
+    else:
+        print("F")
+  accepted:
+    - "D"
+    - "D\n"
+  explanation: "Only the first matching branch runs. `85 >= 60` is true, so Python prints `D` and stops — it never checks the other conditions. This is the classic 'conditions out of order' bug: for threshold chains you must write the narrowest condition first (highest grade first, or lowest score first), not the other way around."
+  section: "2-elif"
+  sectionTitle: "elif"
+
+- id: q13
+  type: predict-output
+  code: |
+    a = [1, 2, 3]
+    b = [1, 2, 3]
+    c = a
+    print(a == b)
+    print(a is b)
+    print(a is c)
+  accepted:
+    - "True\nFalse\nTrue"
+    - "True\nFalse\nTrue\n"
+  explanation: "`==` compares values: `a` and `b` have the same contents, so `a == b` is `True`. `is` compares identity: `a` and `b` are two separate lists in memory, so `a is b` is `False`. `c = a` binds `c` to the same list object as `a`, so `a is c` is `True`."
+  section: "3-comparison"
+  sectionTitle: "Comparison operators"
+
+- id: q14
+  type: predict-output
+  code: |
+    x = 0
+    y = None
+    z = ""
+    items = [0]
+    print(bool(x), bool(y), bool(z), bool(items))
+  accepted:
+    - "False False False True"
+    - "False False False True\n"
+  explanation: "`0`, `None`, and `\"\"` are all falsy. `items` is a list containing one element; it is non-empty, so it is truthy — even though the element inside is itself falsy. Truthiness of a container depends only on whether it has any elements, not on the values of those elements."
+  section: "5-truthiness"
+  sectionTitle: "Truthiness"
+
+- id: q15
+  type: predict-output
+  code: |
+    x = 5
+    label = "small" if x < 10 else "big"
+    print(label)
+    result = "even" if x % 2 == 0 else "odd"
+    print(result)
+  accepted:
+    - "small\nodd"
+    - "small\nodd\n"
+  explanation: "Ternary expressions read as `<value-if-true> if <condition> else <value-if-false>`. For `x = 5`: `5 < 10` is true, so `label` is `\"small\"`. `5 % 2` is `1` (not `0`), so the condition is false and `result` is `\"odd\"`."
+  section: "6-ternary"
+  sectionTitle: "Ternary expressions"
+
+- id: q16
+  type: predict-output
+  code: |
+    def side_effect():
+        print("evaluated")
+        return True
+
+    a = False
+    if a and side_effect():
+        print("both true")
+    print("---")
+    b = True
+    if b or side_effect():
+        print("at least one true")
+  accepted:
+    - "---\nat least one true"
+    - "---\nat least one true\n"
+  explanation: "Short-circuit evaluation means the second operand is only evaluated if needed. For `a and side_effect()`, `a` is `False`, so Python already knows the whole expression is false and skips calling `side_effect()` — `evaluated` is never printed. For `b or side_effect()`, `b` is `True`, so Python skips `side_effect()` again. So only `---` and `at least one true` appear in the output."
+  section: "4-logical"
+  sectionTitle: "and, or, not"
+
+- id: q17
+  type: predict-output
+  code: |
+    age = 25
+    if 18 <= age <= 65:
+        print("working age")
+    if age >= 18 and age <= 65:
+        print("also working age")
+    if not (age < 18 or age > 65):
+        print("still working age")
+  accepted:
+    - "working age\nalso working age\nstill working age"
+    - "working age\nalso working age\nstill working age\n"
+  explanation: "All three conditions are equivalent ways of saying 'between 18 and 65 inclusive'. The chained comparison `18 <= age <= 65` is a Python shortcut for `18 <= age and age <= 65`. The third form uses De Morgan's law: `not (A or B)` is the same as `not A and not B`."
+  section: "3-comparison"
+  sectionTitle: "Comparison operators"
+
+- id: q18
+  type: predict-output
+  code: |
+    name = ""
+    if name:
+        print("name is set")
+    else:
+        print("name is empty")
+
+    items = [0]
+    if items:
+        print("items has stuff")
+    else:
+        print("items is empty")
+  accepted:
+    - "name is empty\nitems has stuff"
+    - "name is empty\nitems has stuff\n"
+  explanation: "`if name:` checks truthiness. The empty string `\"\"` is falsy, so the first check takes the `else` branch. `[0]` is a list with one element — non-empty and therefore truthy — so the second check takes the `if` branch. Note that truthiness of a container does not depend on whether its contents are falsy."
+  section: "5-truthiness"
+  sectionTitle: "Truthiness"
+
+- id: q19
+  type: fix-bug
+  prompt: "The function should return a letter grade based on the score. But right now, a score of 95 returns `\"D\"` instead of `\"A\"`. Fix the bug."
+  starter: |
+    def letter_grade(score):
+        if score >= 60:
+            return "D"
+        elif score >= 70:
+            return "C"
+        elif score >= 80:
+            return "B"
+        elif score >= 90:
+            return "A"
+        else:
+            return "F"
+  tests: |
+    def test_ninety_five_is_a():
+        assert letter_grade(95) == "A"
+    def test_eighty_five_is_b():
+        assert letter_grade(85) == "B"
+    def test_seventy_five_is_c():
+        assert letter_grade(75) == "C"
+    def test_sixty_five_is_d():
+        assert letter_grade(65) == "D"
+    def test_fifty_is_f():
+        assert letter_grade(50) == "F"
+  explanation: "The bug is that the conditions are in the wrong order. Because `if`/`elif` chains take the first match, `score >= 60` matches *everything* from 60 upward — including 95. The later `elif` branches never get checked. The fix is to put the narrowest (highest) condition first: check `score >= 90` first, then `>= 80`, then `>= 70`, then `>= 60`, then the `else`."
+  section: "2-elif"
+  sectionTitle: "elif"
+
+- id: q20
+  type: fix-bug
+  prompt: "The function should print `\"valid\"` only when `name` is a non-empty string. Right now it crashes with a `TypeError` when `name` is `None`. Fix it."
+  starter: |
+    def check_name(name):
+        if len(name) > 0 and name is not None:
+            print("valid")
+        else:
+            print("invalid")
+  tests: |
+    def test_non_empty_name():
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            check_name("Ada")
+        assert buf.getvalue().strip() == "valid"
+    def test_empty_name():
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            check_name("")
+        assert buf.getvalue().strip() == "invalid"
+    def test_none_name():
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            check_name(None)
+        assert buf.getvalue().strip() == "invalid"
+  explanation: "The order of the conditions is wrong. `len(None)` raises a `TypeError`, and because `and` evaluates its left operand first, the crash happens before Python ever gets to the `name is not None` check. Swap the order: `if name is not None and len(name) > 0:`. Now the safety check runs first, and short-circuit evaluation skips `len(name)` entirely when `name` is `None`."
+  section: "4-logical"
+  sectionTitle: "and, or, not"
+
+- id: q21
+  type: fix-bug
+  prompt: "This function should check whether a list has any items. It works for most inputs but behaves oddly when given `[0]` or `[False]`. Fix it."
+  starter: |
+    def has_items(lst):
+        if lst and lst[0]:
+            return True
+        return False
+  tests: |
+    def test_empty_list():
+        assert has_items([]) is False
+    def test_list_with_one_item():
+        assert has_items([1]) is True
+    def test_list_with_zero():
+        assert has_items([0]) is True
+    def test_list_with_false():
+        assert has_items([False]) is True
+    def test_longer_list():
+        assert has_items([1, 2, 3]) is True
+  explanation: "The bug is the `and lst[0]` part. The function is supposed to check whether the list has any items — which is just `if lst:` by itself, using truthiness. Adding `and lst[0]` also requires the first *element* to be truthy, which wrongly returns `False` for `[0]`, `[False]`, `[\"\"]`, etc. Fix: `return bool(lst)`, or equivalently `if lst: return True; return False`."
+  section: "5-truthiness"
+  sectionTitle: "Truthiness"
+
+- id: q22
+  type: fix-bug
+  prompt: "This function should return `\"adult\"` when `age` is 18 or more, otherwise `\"minor\"`. It raises a `SyntaxError`. Fix the syntax."
+  starter: |
+    def classify(age):
+        if age = 18:
+            return "adult"
+        elif age > 18
+            return "adult"
+        else
+            return "minor"
+  tests: |
+    def test_adult():
+        assert classify(25) == "adult"
+    def test_exactly_eighteen():
+        assert classify(18) == "adult"
+    def test_minor():
+        assert classify(10) == "minor"
+    def test_just_under():
+        assert classify(17) == "minor"
+  explanation: "Three syntax bugs: (1) `if age = 18:` uses assignment `=` instead of comparison `==`; (2) the `elif age > 18` line is missing its colon `:`; (3) the `else` line is also missing its colon. Also, the whole function can be shortened to one branch by using `age >= 18` — no need to handle `==` and `>` separately. A clean fix: `if age >= 18: return \"adult\"` then `else: return \"minor\"`."
+  section: "1-if-else"
+  sectionTitle: "if / else"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor this function to use a ternary expression for the assignment, and use `if items:` / `if name is None:` idioms instead of explicit length and equality checks. All tests must still pass."
+  starter: |
+    def summarize(name, items):
+        if name == None:
+            display_name = "anonymous"
+        else:
+            display_name = name
+        if len(items) > 0:
+            status = "active"
+        else:
+            status = "inactive"
+        return display_name + ":" + status
+  tests: |
+    def test_active_named():
+        assert summarize("Ada", [1, 2]) == "Ada:active"
+    def test_inactive_named():
+        assert summarize("Ada", []) == "Ada:inactive"
+    def test_active_anonymous():
+        assert summarize(None, [1]) == "anonymous:active"
+    def test_inactive_anonymous():
+        assert summarize(None, []) == "anonymous:inactive"
+  explanation: "A Pythonic refactor uses three improvements. (1) Compare to `None` with `is`, not `==`: `name is None`. (2) Use truthiness for the emptiness check: `if items:` instead of `if len(items) > 0:`. (3) Collapse the four-line `if`/`else` that picks between two values into a ternary: `display_name = \"anonymous\" if name is None else name` and `status = \"active\" if items else \"inactive\"`. The refactored function is half the length and reads more like the intent."
+  section: "6-ternary"
+  sectionTitle: "Ternary expressions"
+
+- id: q24
+  type: refactor
+  prompt: "Refactor this function to remove the deeply nested `if` statements. Use logical operators (`and`, `or`) to combine the conditions into a flat `if` / `elif` / `else` chain. All tests must still pass."
+  starter: |
+    def price(age, is_member):
+        if age < 13:
+            return 5
+        else:
+            if age >= 65:
+                return 8
+            else:
+                if is_member:
+                    return 10
+                else:
+                    return 15
+  tests: |
+    def test_child():
+        assert price(10, False) == 5
+        assert price(10, True) == 5
+    def test_senior():
+        assert price(70, False) == 8
+        assert price(70, True) == 8
+    def test_member_adult():
+        assert price(30, True) == 10
+    def test_non_member_adult():
+        assert price(30, False) == 15
+    def test_boundary_thirteen():
+        assert price(13, True) == 10
+    def test_boundary_sixty_five():
+        assert price(65, True) == 8
+  explanation: "The nested version is a staircase: each `else` introduces another level of indentation even though the cases are really just alternatives. A flat `if`/`elif`/`else` reads much more clearly: `if age < 13: return 5` / `elif age >= 65: return 8` / `elif is_member: return 10` / `else: return 15`. Note that the order matters — checking `age < 13` first ensures a 12-year-old member still gets the child price."
+  section: "2-elif"
+  sectionTitle: "elif"
+
+- id: q25
+  type: short-answer
+  question: "Explain the difference between `==` and `is` in Python. Give one case where using the wrong one will cause a subtle bug."
+  reference: "`==` tests value equality — it asks whether two things represent the same value, which often delegates to the type's `__eq__` method. `is` tests identity — it asks whether two names refer to the exact same object in memory. For most comparisons (numbers, strings, lists), `==` is what you want. `is` is the recommended form specifically when comparing to `None` (and by convention also to `True` and `False`), because `x is None` is faster, universally supported, and cannot be fooled by a class that overrides `__eq__`. A subtle bug: using `is` to compare two integers or strings can *appear* to work for small integers and short interned strings (because CPython caches them), but fail for larger values — e.g., `1000 is 1000` may be `False` in some contexts. Conversely, using `== None` works but is considered non-idiomatic and is slower; the style guide specifies `is None`."
+  explanation: "A good answer must distinguish value-equality from identity: `==` compares what the objects represent, `is` compares whether they are literally the same object. Bonus points for the two canonical examples: (1) comparing two separate lists `[1,2,3] == [1,2,3]` is `True` but `[1,2,3] is [1,2,3]` is `False` because they are distinct objects; (2) always use `is None` / `is not None` rather than `== None` / `!= None`. A common pitfall worth mentioning: `is` on small integers or short strings sometimes *seems* to work due to CPython's caching, which masks the bug — do not rely on it."
+  section: "3-comparison"
+  sectionTitle: "Comparison operators"

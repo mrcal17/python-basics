@@ -1,0 +1,60 @@
+---
+kind: section
+title: "Running scripts"
+order: 5
+moduleSlug: "01-running-python"
+---
+
+A **script** is just another word for a `.py` file you intend to run as a complete program. In Section 1 you already ran one — `hello.py`. Here we go a little deeper: we look at the command you use to run a script, what happens when something goes wrong, and how to peek at a concept (command-line arguments) we will properly cover later.
+
+**The command.** To run a script, open your terminal, navigate into the folder where the script lives, and type:
+
+```
+python your_script.py
+```
+
+...replacing `your_script.py` with the actual name of your file. Python reads the file from top to bottom, executing each statement as it goes. When it reaches the end of the file, it exits cleanly and returns you to the terminal prompt.
+
+On some systems the command is `python3` rather than `python` (especially on macOS and Linux, where the plain `python` name is sometimes reserved for the older Python 2). If `python --version` gave you a Python 3 version, you are fine; if it did not, try `python3 --version` and use whichever name works on your machine.
+
+**What happens when there is an error.** Sooner than you would like, you will run a script and see a wall of red (or just intimidating-looking) text. Do not panic — this is called a **traceback**, and it is Python being helpful, not angry. Here is a small example. Save this as `oops.py`:
+
+```python
+print("before")
+print(undefined_name)
+print("after")
+```
+
+Run it with `python oops.py`, and you will see something like:
+
+```
+before
+Traceback (most recent call last):
+  File "oops.py", line 2, in <module>
+    print(undefined_name)
+          ^^^^^^^^^^^^^^
+NameError: name 'undefined_name' is not defined
+```
+
+Let's read this together, top to bottom:
+
+- `before` — Python printed this successfully. So the first line of the script worked.
+- `Traceback (most recent call last):` — a header that says "something went wrong; here is the context."
+- `File "oops.py", line 2, in <module>` — the **where**. The problem is in the file `oops.py`, on line 2. (`<module>` just means "the top level of the file," as opposed to inside a specific function.)
+- `print(undefined_name)` — the **what**. Python shows you the exact line that caused the trouble.
+- `^^^^^^^^^^^^^^` — the **more precisely where**. Python points at the specific part of the line it could not make sense of.
+- `NameError: name 'undefined_name' is not defined` — the **why**. `NameError` is the type of error, and the message says Python has never heard of the name `undefined_name`.
+
+Notice that `after` was never printed. When an error happens, Python stops dead in its tracks — it does not try to soldier on and run the rest of the file. That is usually what you want: if something is wrong, you would rather know immediately than have the program silently produce garbage.
+
+**Reading tracebacks is a skill.** As a beginner, you do not need to understand every kind of error yet. You just need the habit of reading the bottom line first — it names the problem — and then looking at the file-and-line pointer to find where to look. If the message is unfamiliar, copy it into a search engine; every common error has been thoroughly explained already.
+
+**Command-line arguments (a brief mention).** You can pass extra information to a script after its filename, like this:
+
+```
+python greet.py Alice
+```
+
+The word `Alice` here is called a **command-line argument**. Inside the script, you can read those arguments through a list called `sys.argv`. We will cover this properly in a later module; for now, all you need to know is that it exists. Until we get there, we will pass information to our programs by writing it directly into the code.
+
+**Try this yourself.** Write a small script called `mistake.py` that contains exactly one line of code you know is broken — a deliberate typo or a missing quote. Run it. Read the traceback. Do not try to fix the bug; just practice reading the error message. The more time you spend looking at errors calmly, the less frightening they get.

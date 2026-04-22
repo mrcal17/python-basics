@@ -1,0 +1,28 @@
+---
+kind: module
+title: "Dictionaries"
+order: 7
+---
+
+So far you have mostly stored data in **lists** — ordered collections where every item has a numeric position (0, 1, 2, ...). Lists are great when what matters is the order, but a lot of real-world data does not naturally fit a number line. If you are tracking a phone book, you do not want to remember that "Ada" is at index 37; you want to look her up by name. If you are storing a user's profile, you do not want to remember that the email is slot 2 and the age is slot 4; you want to ask for them by name. For this, Python gives you a different kind of collection: the **dictionary**.
+
+A dictionary, often shortened to **dict**, is a collection that maps **keys** to **values**. You pick a key (a name, a number, a word — anything immutable), and the dictionary gives you back the value you stored under that key. Think of it like a real dictionary in the physical sense: you look up a word (the key) and get a definition (the value). Or think of it like a contacts app: you type a name (the key) and get back the phone number (the value). Python uses this structure constantly, and once you see it you will start noticing it everywhere — it is how you build lookup tables, records, counts, and configuration objects.
+
+In code, a dictionary looks like this:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+print(ages["Ada"])
+```
+
+The curly braces `{}` say "this is a dictionary," and inside you write pairs of the form `key: value`, separated by commas. To fetch a value, you write the dictionary name followed by the key in square brackets: `ages["Ada"]`. Python looks up `"Ada"` in the dictionary and hands back `36`.
+
+Dictionaries are different from lists in three important ways:
+
+- **You look up by key, not by position.** The order in which you added items does not matter for lookup.
+- **Keys must be unique.** You cannot have two entries with the same key — if you assign to an existing key, the old value is overwritten.
+- **Keys must be immutable.** Strings, numbers, and tuples are fine as keys. Lists are not, because they can change.
+
+This module will walk through creating dictionaries, accessing and changing their contents, the safer `get()` method for when a key might be missing, the most useful methods (`keys()`, `values()`, `items()`), how to loop over a dictionary, and finally how to nest dictionaries inside each other to build structured data. By the end, you will have one of the most important tools in Python at your fingertips.
+
+Use the table of contents below to work through each section in order.

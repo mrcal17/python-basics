@@ -1,0 +1,420 @@
+- id: q01
+  type: mcq
+  question: "What does the `input()` function return?"
+  choices:
+    - "Whatever the user typed, converted to an `int` automatically."
+    - "Always a `str`, no matter what the user typed."
+    - "Either a `str` or an `int`, depending on what the user typed."
+    - "Nothing — `input()` only prints the prompt."
+  answer: 1
+  explanation: "`input()` always returns a string. If the user types `42`, you get back the string `'42'`, not the number `42`. You have to convert explicitly with `int(...)` or `float(...)` when you want a number."
+  section: "2-input"
+  sectionTitle: "input()"
+
+- id: q02
+  type: mcq
+  question: "Which of these is the preferred idiom for reading a text file in Python?"
+  choices:
+    - "`f = open('x.txt'); content = f.read()` with no close."
+    - "`with open('x.txt') as f: content = f.read()`"
+    - "`content = read('x.txt')`"
+    - "`import file; content = file.read('x.txt')`"
+  answer: 1
+  explanation: "The `with` statement opens the file, binds it to `f`, and guarantees the file is closed when the block exits — even if an exception is raised inside. This is the standard idiom in Python."
+  section: "3-reading-files"
+  sectionTitle: "Reading files"
+
+- id: q03
+  type: mcq
+  question: "What does the file mode `\"w\"` do when the file already exists?"
+  choices:
+    - "Appends new data to the end of the file."
+    - "Raises an error because the file exists."
+    - "Truncates (empties) the file before writing."
+    - "Leaves the file alone and writes to a temporary file instead."
+  answer: 2
+  explanation: "`\"w\"` mode truncates the file: the old contents are discarded the moment you open it. Use `\"a\"` (append) if you want to add to existing content instead."
+  section: "4-writing-files"
+  sectionTitle: "Writing files"
+
+- id: q04
+  type: mcq
+  question: "What is special about f-strings compared to regular strings?"
+  choices:
+    - "They are faster at runtime but look identical."
+    - "They start with an `f` before the quote, and Python evaluates expressions inside `{}`."
+    - "They can only contain single characters."
+    - "They are automatically uppercase."
+  answer: 1
+  explanation: "An f-string is written as `f\"...\"` and treats anything inside `{}` as a Python expression whose result is converted to text and spliced into the string. They are the cleanest way to mix variables and text."
+  section: "1-print-deeper"
+  sectionTitle: "print() revisited"
+
+- id: q05
+  type: mcq
+  question: "What does the `sep=` argument to `print()` control?"
+  choices:
+    - "The prefix printed before each argument."
+    - "The string printed between multiple arguments (default is a single space)."
+    - "The character printed at the end of the line."
+    - "Whether to flush the output immediately."
+  answer: 1
+  explanation: "`sep=` controls what goes between the arguments you pass to `print`. The default is a single space. `end=` controls the line ending, and `flush=` controls buffering."
+  section: "1-print-deeper"
+  sectionTitle: "print() revisited"
+
+- id: q06
+  type: mcq
+  question: "Why is it important to close a file after writing to it?"
+  choices:
+    - "Closing a file makes subsequent reads faster."
+    - "Writes are often buffered — if you do not close the file, some data may never reach disk."
+    - "Python charges you for every open file."
+    - "The file's contents become read-only unless closed."
+  answer: 1
+  explanation: "Writes are often held in an in-memory buffer and flushed only when the file is closed (or the buffer fills). Forgetting to close a file you wrote to can mean the data never actually makes it to disk. The `with` statement handles closing for you."
+  section: "5-with-and-close"
+  sectionTitle: "Why `with`"
+
+- id: q07
+  type: mcq
+  question: "Given `lines = f.readlines()` after reading a text file, what do the strings in `lines` typically look like?"
+  choices:
+    - "The content of each line with trailing newlines stripped."
+    - "The content of each line, including the trailing `'\\n'` character."
+    - "A single concatenated string of the whole file."
+    - "A list of words, not lines."
+  answer: 1
+  explanation: "`.readlines()` returns a list where each element is one line **including** its trailing newline character (if any). Call `.rstrip('\\n')` on each line when you want the newline removed."
+  section: "3-reading-files"
+  sectionTitle: "Reading files"
+
+- id: q08
+  type: mcq
+  question: "Which call writes the literal text `hello\\n` to a file called `out.txt`?"
+  choices:
+    - "`open('out.txt').write('hello')`"
+    - "`with open('out.txt', 'w') as f: f.write('hello\\n')`"
+    - "`with open('out.txt') as f: f.write('hello\\n')`"
+    - "`with open('out.txt', 'r') as f: f.write('hello\\n')`"
+  answer: 1
+  explanation: "You need write mode `'w'`, and you need to include the newline yourself — `f.write()` does not add one the way `print()` does. The default mode `'r'` (reading) would raise an error on `.write()`."
+  section: "4-writing-files"
+  sectionTitle: "Writing files"
+
+- id: q09
+  type: mcq
+  question: "What happens if you pass `flush=True` to a `print()` call?"
+  choices:
+    - "Python discards the output instead of printing it."
+    - "Python forces the buffered output out immediately instead of waiting for the buffer to fill."
+    - "Python adds a newline after the output."
+    - "Python prints to `sys.stderr` instead of `sys.stdout`."
+  answer: 1
+  explanation: "`flush=True` forces the underlying stream to be flushed right away. Useful for progress indicators in long-running loops, where you want each update to appear immediately rather than in a burst at the end."
+  section: "1-print-deeper"
+  sectionTitle: "print() revisited"
+
+- id: q10
+  type: mcq
+  question: "What is `sys.stderr`?"
+  choices:
+    - "A Python function that raises an error."
+    - "A second output stream, separate from standard output, meant for error and diagnostic messages."
+    - "The file handle for the last file you opened."
+    - "A method on strings that checks for errors."
+  answer: 1
+  explanation: "Every program has two output streams: `sys.stdout` for normal output and `sys.stderr` for errors and diagnostics. You can send a `print` call to stderr with `print(msg, file=sys.stderr)`. Mixing diagnostic text into stdout can confuse other programs that consume your output."
+  section: "1-print-deeper"
+  sectionTitle: "print() revisited"
+
+- id: q11
+  type: predict-output
+  code: |
+    print("a", "b", "c", sep="-")
+    print("done", end="!")
+    print()
+  accepted:
+    - "a-b-c\ndone!"
+    - "a-b-c\ndone!\n"
+  explanation: "`sep=\"-\"` glues the three arguments with dashes, giving `a-b-c`. Then `print(\"done\", end=\"!\")` prints `done!` without a trailing newline, and the final `print()` with no arguments just prints a newline, ending the line."
+  section: "1-print-deeper"
+  sectionTitle: "print() revisited"
+
+- id: q12
+  type: predict-output
+  code: |
+    name = "Ada"
+    age = 30
+    print(f"{name} is {age} years old, or {age * 12} months.")
+  accepted:
+    - "Ada is 30 years old, or 360 months."
+    - "Ada is 30 years old, or 360 months.\n"
+  explanation: "The f-string evaluates each `{...}` as Python: `{name}` becomes `Ada`, `{age}` becomes `30`, and `{age * 12}` evaluates the expression and becomes `360`."
+  section: "1-print-deeper"
+  sectionTitle: "print() revisited"
+
+- id: q13
+  type: predict-output
+  code: |
+    pi = 3.14159265
+    print(f"pi: {pi:.3f}")
+  accepted:
+    - "pi: 3.142"
+    - "pi: 3.142\n"
+  explanation: "`:.3f` is an f-string format spec meaning 'format as a float with 3 digits after the decimal point.' Python rounds 3.14159265 to 3.142."
+  section: "1-print-deeper"
+  sectionTitle: "print() revisited"
+
+- id: q14
+  type: predict-output
+  code: |
+    import io
+    data = "one\ntwo\nthree\n"
+    f = io.StringIO(data)
+    lines = f.readlines()
+    print(len(lines))
+    print(repr(lines[0]))
+  accepted:
+    - "3\n'one\\n'"
+    - "3\n'one\\n'\n"
+  explanation: "The text has three newline-terminated lines, so `.readlines()` returns a list of three strings. Each element includes its trailing `\\n`; `repr(lines[0])` shows the escape sequence explicitly."
+  section: "3-reading-files"
+  sectionTitle: "Reading files"
+
+- id: q15
+  type: predict-output
+  code: |
+    import io
+    f = io.StringIO("hi\nthere\n")
+    for line in f:
+        print(line.rstrip("\n"))
+  accepted:
+    - "hi\nthere"
+    - "hi\nthere\n"
+  explanation: "Iterating over a file object yields one line at a time, including the trailing newline. `.rstrip('\\n')` removes it before printing. The print statement itself adds a newline, so the output is still two lines."
+  section: "3-reading-files"
+  sectionTitle: "Reading files"
+
+- id: q16
+  type: predict-output
+  code: |
+    import io
+    f = io.StringIO()
+    f.write("a\n")
+    f.write("b")
+    f.write("c\n")
+    print(repr(f.getvalue()))
+  accepted:
+    - "'a\\nbc\\n'"
+    - "'a\\nbc\\n'\n"
+  explanation: "`.write()` does not add newlines for you. Three writes of `'a\\n'`, `'b'`, and `'c\\n'` concatenate into `'a\\nbc\\n'` — `b` and `c` end up on the same line because there is no newline between them."
+  section: "4-writing-files"
+  sectionTitle: "Writing files"
+
+- id: q17
+  type: predict-output
+  code: |
+    print("1", 2, 3.0, sep=" | ", end=".\n")
+    print("next")
+  accepted:
+    - "1 | 2 | 3.0.\nnext"
+    - "1 | 2 | 3.0.\nnext\n"
+  explanation: "`sep=\" | \"` goes between each argument, producing `1 | 2 | 3.0`. `end=\".\\n\"` adds a period then a newline. The second `print` starts on the next line."
+  section: "1-print-deeper"
+  sectionTitle: "print() revisited"
+
+- id: q18
+  type: predict-output
+  code: |
+    import io
+    f = io.StringIO("alpha\nbeta\ngamma\n")
+    print(f.readline().rstrip("\n"))
+    print(f.readline().rstrip("\n"))
+  accepted:
+    - "alpha\nbeta"
+    - "alpha\nbeta\n"
+  explanation: "`.readline()` (not covered in depth in this module, but straightforward) reads one line at a time, advancing a position inside the file object. The first call gives `'alpha\\n'`, the second gives `'beta\\n'`, and `.rstrip('\\n')` cleans them for printing."
+  section: "3-reading-files"
+  sectionTitle: "Reading files"
+
+- id: q19
+  type: fix-bug
+  prompt: "`greet_user()` should read a name from `name_source` and return the string `'Hello, <name>!'`. The test calls it with an `io.StringIO` standing in for stdin. Fix the bug so the function returns the right string with no trailing newline in the name."
+  starter: |
+    def greet_user(name_source):
+        name = name_source.readline()
+        return "Hello, " + name + "!"
+  tests: |
+    import io
+
+    def test_basic_name():
+        src = io.StringIO("Ada\n")
+        assert greet_user(src) == "Hello, Ada!"
+
+    def test_different_name():
+        src = io.StringIO("Bob\n")
+        assert greet_user(src) == "Hello, Bob!"
+
+    def test_name_without_trailing_newline():
+        src = io.StringIO("Carol")
+        assert greet_user(src) == "Hello, Carol!"
+  explanation: "`.readline()` includes the trailing newline (when there is one), so the returned string becomes `'Hello, Ada\\n!'` — notice the newline sitting between the name and the `!`. Strip it before concatenating: `name = name_source.readline().rstrip('\\n')`. An f-string works nicely too: `return f'Hello, {name}!'`."
+  section: "2-input"
+  sectionTitle: "input()"
+
+- id: q20
+  type: fix-bug
+  prompt: "`add_one_from_input(src)` should read a number from `src` and return that number plus one. The test fails because of a type error. Fix it."
+  starter: |
+    def add_one_from_input(src):
+        value = src.readline()
+        return value + 1
+  tests: |
+    import io
+
+    def test_integer_input():
+        src = io.StringIO("41\n")
+        assert add_one_from_input(src) == 42
+
+    def test_zero():
+        src = io.StringIO("0\n")
+        assert add_one_from_input(src) == 1
+
+    def test_negative():
+        src = io.StringIO("-5\n")
+        assert add_one_from_input(src) == -4
+  explanation: "`readline()` (like `input()`) always returns a string. Adding `1` to `'41\\n'` raises `TypeError`. Convert to an integer first: `value = int(src.readline())`. The newline does not matter for `int()` — it ignores leading and trailing whitespace."
+  section: "2-input"
+  sectionTitle: "input()"
+
+- id: q21
+  type: fix-bug
+  prompt: "`write_greeting(f, name)` should write the string `'Hello, <name>!\\n'` to the file-like object `f`. The test is failing. Fix the bug."
+  starter: |
+    def write_greeting(f, name):
+        f.write("Hello, ")
+        f.write(name)
+        f.write("!")
+  tests: |
+    import io
+
+    def test_writes_full_greeting():
+        f = io.StringIO()
+        write_greeting(f, "Ada")
+        assert f.getvalue() == "Hello, Ada!\n"
+
+    def test_different_name():
+        f = io.StringIO()
+        write_greeting(f, "Bob")
+        assert f.getvalue() == "Hello, Bob!\n"
+
+    def test_empty_name():
+        f = io.StringIO()
+        write_greeting(f, "")
+        assert f.getvalue() == "Hello, !\n"
+  explanation: "`.write()` does not add newlines for you. The current code writes `'Hello, Ada!'` with no trailing newline. Add `f.write('\\n')` at the end, or better, replace the three writes with a single f-string: `f.write(f'Hello, {name}!\\n')`."
+  section: "4-writing-files"
+  sectionTitle: "Writing files"
+
+- id: q22
+  type: fix-bug
+  prompt: "`count_lines(src)` should return the number of lines in the text source. The test fails because of a subtle bug. Fix it."
+  starter: |
+    def count_lines(src):
+        count = 0
+        for line in src:
+            count = 1
+        return count
+  tests: |
+    def test_three_lines():
+        import io
+        src = io.StringIO("a\nb\nc\n")
+        assert count_lines(src) == 3
+
+    def test_empty_input():
+        import io
+        src = io.StringIO("")
+        assert count_lines(src) == 0
+
+    def test_one_line():
+        import io
+        src = io.StringIO("only\n")
+        assert count_lines(src) == 1
+  explanation: "The bug is `count = 1` inside the loop — it keeps resetting `count` to `1` on every iteration instead of incrementing it. Change it to `count += 1` (or `count = count + 1`)."
+  section: "3-reading-files"
+  sectionTitle: "Reading files"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor this to use a `with` statement and an f-string. The function should read a name from `src` and write a greeting to `dest`. All tests must still pass."
+  starter: |
+    def greet_into(src, dest):
+        name = src.readline()
+        if name.endswith("\n"):
+            name = name[:-1]
+        dest.write("Hello, ")
+        dest.write(name)
+        dest.write("!")
+        dest.write("\n")
+  tests: |
+    import io
+
+    def test_basic():
+        src = io.StringIO("Ada\n")
+        dest = io.StringIO()
+        greet_into(src, dest)
+        assert dest.getvalue() == "Hello, Ada!\n"
+
+    def test_without_trailing_newline():
+        src = io.StringIO("Bob")
+        dest = io.StringIO()
+        greet_into(src, dest)
+        assert dest.getvalue() == "Hello, Bob!\n"
+
+    def test_empty_name():
+        src = io.StringIO("\n")
+        dest = io.StringIO()
+        greet_into(src, dest)
+        assert dest.getvalue() == "Hello, !\n"
+  explanation: "A clean rewrite: strip the trailing newline with `.rstrip('\\n')` rather than a manual `if`/slice, and use a single f-string `.write()` call instead of four separate ones. Example: `def greet_into(src, dest):\\n    name = src.readline().rstrip('\\n')\\n    dest.write(f'Hello, {name}!\\n')`. The `with` mention in the prompt is a red herring for in-memory objects — `StringIO` does not need closing — but the refactor still clarifies the code dramatically."
+  section: "1-print-deeper"
+  sectionTitle: "print() revisited"
+
+- id: q24
+  type: refactor
+  prompt: "Refactor this to use a single `with` block and iterate over the file object line by line, rather than calling `.readlines()` and looping over the list. The function should return a list of non-empty lines with trailing newlines stripped."
+  starter: |
+    def non_empty_lines(src):
+        lines = src.readlines()
+        result = []
+        for line in lines:
+            stripped = line.rstrip("\n")
+            if stripped != "":
+                result.append(stripped)
+        return result
+  tests: |
+    import io
+
+    def test_basic():
+        src = io.StringIO("a\n\nb\nc\n")
+        assert non_empty_lines(src) == ["a", "b", "c"]
+
+    def test_all_empty():
+        src = io.StringIO("\n\n\n")
+        assert non_empty_lines(src) == []
+
+    def test_no_trailing_newline():
+        src = io.StringIO("hi\nthere")
+        assert non_empty_lines(src) == ["hi", "there"]
+  explanation: "You can iterate over the file object directly, which reads one line at a time without loading the whole file into memory. Pair it with a list comprehension for concision: `return [line.rstrip('\\n') for line in src if line.rstrip('\\n') != '']`. Or more Pythonically, use the fact that empty strings are falsy: `return [s for s in (line.rstrip('\\n') for line in src) if s]`."
+  section: "3-reading-files"
+  sectionTitle: "Reading files"
+
+- id: q25
+  type: short-answer
+  question: "Why is using `with open(path) as f:` preferred over calling `open(path)` and `f.close()` manually?"
+  reference: "The `with` statement guarantees the file is closed when the block exits — even if an exception is raised inside it. If you call `open()` and `.close()` manually, any exception between them skips the close, leaving the file open. Open files hold operating-system resources, may stay locked from other programs, and (for writes) may have buffered data that never reaches disk. You can write an equivalent `try` / `finally` yourself, but `with` says the same thing in one line and is the agreed-on idiom in the Python community."
+  explanation: "Key points: (1) `with` closes the file even when an exception is raised. (2) Unclosed files can leak OS resources, stay locked, or lose buffered writes. (3) The manual equivalent requires `try`/`finally`; `with` is the idiomatic shortcut."
+  section: "5-with-and-close"
+  sectionTitle: "Why `with`"

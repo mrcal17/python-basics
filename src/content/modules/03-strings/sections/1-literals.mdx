@@ -1,0 +1,58 @@
+---
+kind: section
+title: "String literals"
+order: 1
+moduleSlug: "03-strings"
+---
+
+A **literal** is just a value written directly in your code. `42` is an integer literal. `"hello"` is a **string literal** — the actual text of a string, spelled out between quote marks so Python knows where it begins and where it ends.
+
+Python lets you write string literals in several different ways, and they are all equally valid. The most common are single quotes and double quotes:
+
+```python
+greeting = 'hello'
+name = "Alice"
+```
+
+There is no difference in behaviour between `'hello'` and `"hello"` — the resulting string is the same. Python just gives you both so that you can pick whichever is more convenient. If your string needs to contain a single quote (like an apostrophe in `don't`), it is easier to wrap the whole thing in double quotes: `"don't"`. If it needs to contain a double quote (like `She said "hi"`), it is easier to wrap it in single quotes: `'She said "hi"'`. Pick whichever avoids a clash with the characters already inside.
+
+For text that spans more than one line, Python has **triple-quoted strings**, written with three single quotes or three double quotes in a row:
+
+```python
+message = """This is a string
+that spans several
+lines at once."""
+```
+
+The actual newlines you press inside the triple quotes become part of the string. Triple-quoted strings are especially useful for things like multi-line messages, longer blocks of text, or documentation attached to functions.
+
+Sometimes you need to put a character inside a string that would otherwise be hard to write literally — a newline, a tab, a quote mark of the same kind as the surrounding quotes, or a backslash itself. For these cases, Python uses **escape sequences**: a backslash `\` followed by another character that together stand for something special.
+
+| Escape | Meaning |
+| ------ | ------- |
+| `\n` | newline (line break) |
+| `\t` | tab |
+| `\\` | a single backslash |
+| `\"` | a double-quote character |
+| `\'` | a single-quote character |
+
+For example:
+
+```python
+line = "first\nsecond"
+print(line)
+# first
+# second
+```
+
+The two characters `\` and `n` in the source code become a *single* newline character inside the string.
+
+Occasionally you want the backslashes to be taken literally — for example when writing a Windows file path like `C:\Users\Alice`, where `\U` and `\A` could be misread. For this Python has **raw strings**, written with an `r` in front of the opening quote. Inside a raw string, escape sequences are not processed:
+
+```python
+path = r"C:\Users\Alice"
+print(path)
+# C:\Users\Alice
+```
+
+Same characters in your source code, but now Python treats the backslashes as ordinary characters. Raw strings are especially common in **regular expressions**, which you will meet much later.

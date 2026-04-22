@@ -1,0 +1,60 @@
+---
+kind: section
+title: "__init__ and self"
+order: 2
+moduleSlug: "12-classes-basics"
+---
+
+A class on its own is just a blueprint. To get an actual object to work with, you have to **create an instance** of the class, and every time you do that, Python needs to know *how to set that instance up* — what values it starts with, what attributes it should have. That setup step is handled by a special method called `__init__` (read aloud as "dunder init" — the leading and trailing double underscores mean "Python uses this internally"). This method is often called the **constructor**, because its job is to construct (that is, initialise) a new instance.
+
+Here is the minimal pattern:
+
+```python
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+```
+
+Three things to notice in that definition:
+
+1. The method is called `__init__`, with two underscores on each side. Not one. Not `init`. The exact spelling matters — Python looks up this exact name when you create a new instance.
+2. The first parameter is `self`. This is always there, always first, on every method you write inside a class. More on it in a moment.
+3. The other parameters (`name`, `breed`) are the pieces of information you want each new dog to be given when it is created.
+
+To create an instance, you **call the class like a function**, passing the arguments that `__init__` expects — except you do **not** pass `self` yourself; Python fills that in for you:
+
+```python
+rex = Dog("Rex", "Labrador")
+```
+
+When you write that line, Python creates a fresh empty `Dog` object behind the scenes, then calls `__init__` on it with `self` bound to the new object and `name="Rex"`, `breed="Labrador"`. Inside the body, the lines `self.name = name` and `self.breed = breed` attach those values to the new object as **attributes**. Once `__init__` finishes, `rex` is a fully-initialised `Dog` instance.
+
+You can then read the attributes back using dot notation:
+
+```python
+print(rex.name)    # Rex
+print(rex.breed)   # Labrador
+```
+
+## What is `self`?
+
+`self` is the name by which a method refers to **the instance it is being called on**. When you write `rex.bark()`, Python translates that under the hood into roughly "call `Dog.bark` and pass `rex` in as the first argument." That first argument — `rex`, the specific instance — is what `self` is bound to for the duration of the call.
+
+The name `self` is a convention, not a keyword. Python does not actually care what you call the first parameter; it will just pass the instance in as whatever name you pick. But **every Python programmer calls it `self`**, and if you pick a different name you will confuse everyone who reads your code, including yourself in six months. Use `self`. Always.
+
+So when you see `self.name = name` inside `__init__`, read it as: "take the `name` argument I was given, and attach it to **this particular instance** under the attribute name `name`."
+
+## Without `__init__` on every new instance, the attributes would not exist
+
+You might wonder: can't I just assign attributes from outside the class, skipping `__init__`?
+
+```python
+class Dog:
+    pass
+
+rex = Dog()
+rex.name = "Rex"      # Python does not complain
+```
+
+Technically yes, this works — Python is permissive and will let you attach attributes to almost any object at any time. But it is a terrible idea. Every `Dog` you create has to be set up the same way, or your methods (like `bark`, coming in the next section) will break when they try to read `self.name` from a dog that never had one assigned. `__init__` is how you *guarantee* every instance starts life with the attributes your class needs. Use it.

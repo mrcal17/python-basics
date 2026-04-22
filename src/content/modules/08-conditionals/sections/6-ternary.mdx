@@ -1,0 +1,89 @@
+---
+kind: section
+title: "Ternary expressions"
+order: 6
+moduleSlug: "08-conditionals"
+---
+
+Sometimes you want to assign one of two values to a variable based on a condition. You can always do this with a regular `if`/`else`:
+
+```python
+if age >= 18:
+    status = "adult"
+else:
+    status = "minor"
+```
+
+That works, but it is four lines to do something fairly simple. Python has a more concise form for exactly this case, called a **ternary expression** (also sometimes called a "conditional expression"). It lets you do the same thing in a single line:
+
+```python
+status = "adult" if age >= 18 else "minor"
+```
+
+Read it left to right, like an English sentence: **"`status` gets `adult` if `age >= 18`, else `minor`."** The value on the left of `if` is what you get when the condition is true; the value after `else` is what you get when it is false. It is still one expression; Python evaluates the condition, picks one of the two values, and assigns it.
+
+Here are a few more examples to get the feel of it:
+
+```python
+>>> x = 7
+>>> "even" if x % 2 == 0 else "odd"
+'odd'
+
+>>> name = "Ada"
+>>> greeting = f"Hi, {name}" if name else "Hi, stranger"
+>>> greeting
+'Hi, Ada'
+
+>>> temperature = 40
+>>> jacket = "heavy" if temperature < 32 else "light"
+>>> jacket
+'light'
+```
+
+Notice the difference in the word order from the full `if` statement. A regular `if` puts the condition first:
+
+```python
+if temperature < 32:
+    jacket = "heavy"
+```
+
+The ternary puts the *value* first, then the condition, then the fallback. The pattern is always:
+
+```
+<value-if-true> if <condition> else <value-if-false>
+```
+
+The `else` part is **not** optional in a ternary — if you want a fall-through default, you have to spell it out. Unlike a statement `if`, a ternary is an **expression**, which means it always produces a value. An expression without an `else` would sometimes produce no value at all, which is not something Python allows.
+
+**When to use a ternary — and when not to.** Ternaries are great for short, simple either-or choices that you want to drop directly into an assignment, a return statement, or the middle of another expression. They shine in situations like:
+
+```python
+# Simple either-or
+label = "positive" if n > 0 else "non-positive"
+
+# Inline in a function call
+print("Welcome!" if logged_in else "Please sign in.")
+
+# As a return value
+def absolute(n):
+    return n if n >= 0 else -n
+```
+
+They become a liability when they get complicated. Do not nest ternaries — compare these two ways to write a three-way decision:
+
+```python
+# Nested ternary: hard to read, easy to get wrong
+size = "small" if n < 10 else "medium" if n < 100 else "large"
+
+# Regular if/elif/else: crystal clear
+if n < 10:
+    size = "small"
+elif n < 100:
+    size = "medium"
+else:
+    size = "large"
+```
+
+Both snippets do the same thing, but the second one is obvious at a glance. As soon as you have more than two branches, or the condition or the values are nontrivial, reach for a regular `if`/`elif`/`else`. The whole point of a ternary is to be short and scannable; a long or nested ternary defeats its own purpose.
+
+The right way to think about it: a ternary is a *tool for assignment*. Whenever you find yourself writing the four-line `if`/`else` pattern just to pick one of two values for a variable, consider whether a one-line ternary would say the same thing more clearly. Often it will; sometimes it will not. Trust your eyes. If the ternary version is easier to read, use it. If not, the longer form is fine — clarity always beats brevity.

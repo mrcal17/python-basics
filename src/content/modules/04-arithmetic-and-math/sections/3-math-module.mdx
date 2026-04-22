@@ -1,0 +1,78 @@
+---
+kind: section
+title: "The math module"
+order: 3
+moduleSlug: "04-arithmetic-and-math"
+---
+
+The operators `+`, `-`, `*`, `/`, `//`, `%`, and `**` are built into Python itself. Anything more advanced — square roots, logarithms, trigonometry, the constant pi — lives in a separate toolbox called the **math module**. To use it you have to pull it in with an `import` statement at the top of your file:
+
+```python
+import math
+```
+
+Once you have done that, you can reach into the module with the `math.` prefix. Here are the most useful pieces for a beginner.
+
+## Square roots and powers
+
+```python
+import math
+
+math.sqrt(16)     # 4.0
+math.sqrt(2)      # 1.4142135623730951
+```
+
+`math.sqrt(x)` returns the positive square root of `x`. It is the same answer you would get from `x ** 0.5`, but reads more clearly in code.
+
+## The constant pi
+
+```python
+math.pi           # 3.141592653589793
+```
+
+`math.pi` is not a function — it is a **constant**, a pre-computed value the module hands you. You do not call it with parentheses; you just use it:
+
+```python
+radius = 5
+area = math.pi * radius ** 2
+```
+
+## Rounding: floor and ceiling
+
+We already met `round`, which rounds to the nearest. The math module adds two more precise rounding tools:
+
+```python
+math.floor(3.7)   # 3  (round *down* toward negative infinity)
+math.ceil(3.2)    # 4  (round *up* toward positive infinity)
+math.floor(-1.2)  # -2 (careful: "down" means more negative)
+math.ceil(-1.2)   # -1
+```
+
+`math.floor` always rounds down and `math.ceil` always rounds up, regardless of which way is "nearest". These are the ones to reach for when you need a specific direction (e.g. "how many full boxes do I need to hold these items?" uses `math.ceil`).
+
+## Logarithms
+
+```python
+math.log(math.e)    # 1.0   (natural log, base e)
+math.log(100, 10)   # 2.0   (log base 10)
+math.log(8, 2)      # 3.0   (log base 2)
+```
+
+`math.log(x)` defaults to the natural logarithm (base `e`). Pass a second argument to change the base.
+
+## Trigonometry
+
+```python
+math.sin(0)            # 0.0
+math.cos(0)            # 1.0
+math.sin(math.pi / 2)  # 1.0
+math.tan(math.pi / 4)  # 0.9999999999999999 (essentially 1, note the float wobble)
+```
+
+> **Note:** The trig functions use **radians**, not degrees. `math.pi` radians is 180 degrees. If you have a value in degrees, convert it first with `math.radians(deg)` (or use `math.degrees(rad)` to go the other way).
+
+## Discovering the rest
+
+The math module has many more functions (`math.exp`, `math.factorial`, `math.gcd`, `math.hypot`, ...). You do not need to memorize them. Whenever you wonder "can Python do this?" — search for it. The complete list lives in the [official math module documentation](https://docs.python.org/3/library/math.html).
+
+The habit to build is: **see a math problem, reach for `import math` first**, and check what is already there before writing your own version.

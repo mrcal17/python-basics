@@ -1,0 +1,85 @@
+---
+kind: section
+title: "Strings (intro)"
+order: 3
+moduleSlug: "02-variables-and-types"
+---
+
+A **string** is how Python represents text. Python's string type is called **`str`**. You create one by wrapping characters in quotes:
+
+```python
+name = "Ada"
+greeting = 'hello'
+empty = ""
+```
+
+A string can hold any text — letters, digits, spaces, punctuation, symbols. The only special thing about it is that Python treats the whole thing as a single value, not as a piece of code.
+
+## Single or double quotes
+
+Python accepts **either** single quotes (`'...'`) or double quotes (`"..."`) — both produce the exact same kind of string. Pick whichever is convenient:
+
+```python
+a = "hello"
+b = 'hello'
+print(a == b)    # True — same string
+```
+
+The usual reason to prefer one over the other is if the string itself contains a quote mark. Using the *other* kind of quote as the wrapper lets you write it without any extra fuss:
+
+```python
+msg1 = "I'm learning Python"       # double-quoted, so ' inside is fine
+msg2 = 'She said "hello"'          # single-quoted, so " inside is fine
+```
+
+Most Python code uses double quotes by default; some style guides prefer one or the other. Either is fine for now — just be consistent within a file.
+
+## Concatenation with `+`
+
+Adding two strings with `+` sticks them together. This is called **concatenation**:
+
+```python
+first = "Ada"
+last = "Lovelace"
+full = first + " " + last
+print(full)    # Ada Lovelace
+```
+
+Note that we had to add `" "` (a space) in the middle ourselves. Python doesn't insert one for you — concatenation is literal.
+
+One thing you cannot do: add a string and a number. Python will stop you:
+
+```python
+age = 25
+# print("I am " + age)   # TypeError: can only concatenate str (not "int") to str
+```
+
+To fix this, convert the number to a string first (we cover that in section 5).
+
+## Repetition with `*`
+
+Multiplying a string by an integer `n` repeats the string `n` times:
+
+```python
+print("ha" * 3)          # hahaha
+print("-" * 20)          # --------------------
+print("abc" * 0)         # '' (empty string)
+```
+
+This is great for quick separators and simple visuals. Note: the number has to be an `int`. `"ha" * 2.5` raises a `TypeError`.
+
+## Length with `len()`
+
+The built-in `len()` function tells you how many characters a string contains:
+
+```python
+print(len("hello"))     # 5
+print(len(""))          # 0
+print(len("ab cd"))     # 5 — the space counts
+```
+
+`len()` works on other things too (lists, dicts, etc.), which you'll meet later. For now: on a string, it counts characters.
+
+## A quick preview
+
+Strings can do a lot more than this — they have methods like `.upper()`, `.strip()`, `.split()`, and a special formatting syntax called f-strings. We'll dedicate a full module to strings later. For now, quoting, concatenation, repetition, and `len()` are enough to get you through the rest of this module.

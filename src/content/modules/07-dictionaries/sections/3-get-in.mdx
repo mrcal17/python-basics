@@ -1,0 +1,77 @@
+---
+kind: section
+title: "get() and in"
+order: 3
+moduleSlug: "07-dictionaries"
+---
+
+In the previous section you saw that `d[key]` raises a `KeyError` if the key is missing. That is fine when you are sure the key is there, but in real programs you are often *not* sure. Maybe the user typed a name that was never added. Maybe you are reading data from a file and some records are incomplete. For these situations, Python gives you two cleaner tools: the `get()` method and the `in` operator.
+
+### Safe lookup with `.get()`
+
+Every dictionary has a method called `get()` that works almost like `d[key]`, but with one important difference: instead of raising an error when the key is missing, it returns `None`.
+
+```python
+ages = {"Ada": 36, "Linus": 54}
+print(ages.get("Ada"))        # 36
+print(ages.get("Turing"))     # None
+```
+
+`None` is Python's special "nothing" value — you met it in an earlier module. So `ages.get("Turing")` returns the value `None` rather than crashing, which means the program keeps running and you can decide what to do about it.
+
+You can also pass a **second argument** to `get()`. That argument is the **default**: the value you want `get()` to return when the key is missing:
+
+```python
+ages = {"Ada": 36, "Linus": 54}
+print(ages.get("Ada", 0))       # 36      (key present, default ignored)
+print(ages.get("Turing", 0))    # 0       (key absent, default returned)
+```
+
+This is incredibly useful. If you are counting occurrences of things, you might write `counts.get(word, 0)` to treat "never seen before" as zero. If you are reading a config dictionary, you might write `config.get("timeout", 30)` to fall back to 30 seconds when the user did not specify one.
+
+A common beginner mistake is to assume `get()` *adds* the default to the dictionary. It does not. `get()` only reads from the dictionary; it never modifies it:
+
+```python
+ages = {"Ada": 36}
+print(ages.get("Turing", 0))
+print(ages)
+# {'Ada': 36}    — "Turing" is NOT in the dictionary
+```
+
+If you want to actually store the default, you need to assign it yourself: `ages["Turing"] = 0`.
+
+### Membership with `in`
+
+The other safe tool is the `in` keyword, which you met briefly with lists and strings. On a dictionary, `key in d` asks a simple yes-or-no question: "Is this key present?" It evaluates to `True` or `False`:
+
+```python
+ages = {"Ada": 36, "Linus": 54}
+print("Ada" in ages)       # True
+print("Turing" in ages)    # False
+```
+
+This is the cleanest way to guard a bracket lookup:
+
+```python
+ages = {"Ada": 36, "Linus": 54}
+name = "Turing"
+if name in ages:
+    print(ages[name])
+else:
+    print(f"No record for {name}.")
+```
+
+Two things to note here:
+
+- `in` checks **keys**, not values. `36 in ages` is `False`, even though `36` is a value in the dictionary.
+- The opposite is `not in`, which you use exactly as you would expect: `"Turing" not in ages` evaluates to `True`.
+
+### When to use which
+
+A rough guide:
+
+- **`d[key]`** — use when you are sure the key is there. A crash is acceptable (or desirable) if it is not.
+- **`d.get(key)`** or **`d.get(key, default)`** — use when a missing key is a normal, expected case and you want a value back anyway.
+- **`key in d`** — use when you need to do different things depending on whether the key is present, not just pick a default value.
+
+Using the right one of these three makes your code both shorter and more honest about what it expects.

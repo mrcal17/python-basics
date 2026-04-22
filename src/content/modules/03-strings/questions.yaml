@@ -1,0 +1,352 @@
+- id: q01
+  type: mcq
+  question: "What is a string in Python?"
+  choices:
+    - "A number written with quotes around it."
+    - "A sequence of characters — letters, digits, spaces, or punctuation stored in order."
+    - "A special type only used for file names."
+    - "A list that can only contain single-letter words."
+  answer: 1
+  explanation: "A string is an ordered sequence of characters. That ordering is exactly why you can ask for the first character, the last character, or a range of characters in the middle."
+  section: "1-literals"
+  sectionTitle: "String literals"
+
+- id: q02
+  type: mcq
+  question: "Which pair of string literals produce exactly the same string value?"
+  choices:
+    - "`'hello'` and `\"hello\"`"
+    - "`'hello'` and `'Hello'`"
+    - "`\"hello\"` and `\" hello \"`"
+    - "`'hello'` and `'hello\\n'`"
+  answer: 0
+  explanation: "Single quotes and double quotes are interchangeable in Python. `'hello'` and `\"hello\"` are byte-for-byte the same string; Python only offers both forms so you can avoid clashes with quote characters inside the string itself."
+  section: "1-literals"
+  sectionTitle: "String literals"
+
+- id: q03
+  type: mcq
+  question: "What does the escape sequence `\\n` represent inside a string?"
+  choices:
+    - "The two characters backslash and lowercase n."
+    - "A single newline character (a line break)."
+    - "Nothing — `\\n` is a syntax error."
+    - "A tab character."
+  answer: 1
+  explanation: "`\\n` inside a normal string is an escape sequence for one newline character. The only time it stays as two literal characters is inside a raw string (written with a leading `r`, like `r\"\\n\"`)."
+  section: "1-literals"
+  sectionTitle: "String literals"
+
+- id: q04
+  type: mcq
+  question: "What is the index of the first character of a Python string?"
+  choices:
+    - "1"
+    - "0"
+    - "-1"
+    - "It depends on the length of the string."
+  answer: 1
+  explanation: "Python uses zero-based indexing: the first character is at index 0, the second at index 1, and so on. Negative indices count from the end, with -1 being the last character."
+  section: "3-indexing-slicing"
+  sectionTitle: "Indexing and slicing"
+
+- id: q05
+  type: mcq
+  question: "Which of these is the correct, idiomatic way to paste a variable `name` into a message in Python?"
+  choices:
+    - "`\"Hello, \" + name + \"!\"`"
+    - "`f\"Hello, {name}!\"`"
+    - "`\"Hello, name!\"`"
+    - "`\"Hello, %name!\"`"
+  answer: 1
+  explanation: "`f\"Hello, {name}!\"` is the modern, readable way. Concatenating with `+` works but becomes noisy as soon as more than one variable is involved, and it fails on non-string values unless you call `str(...)`."
+  section: "5-fstrings"
+  sectionTitle: "f-strings (formatted strings)"
+
+- id: q06
+  type: mcq
+  question: "What does `s.strip()` do?"
+  choices:
+    - "Removes every space in the string, including spaces between words."
+    - "Returns a new string with whitespace removed from the beginning and the end, but not from the middle."
+    - "Removes the first and last character of the string."
+    - "Modifies the original string `s` in place so it has no spaces."
+  answer: 1
+  explanation: "`.strip()` trims whitespace (spaces, tabs, newlines) off both ends and returns a *new* string. Interior spaces are left alone, and the original string is unchanged because strings are immutable."
+  section: "4-methods"
+  sectionTitle: "Common string methods"
+
+- id: q07
+  type: mcq
+  question: "Why does `\"I am \" + 30` raise a `TypeError`?"
+  choices:
+    - "Because Python adds the two values and then forgets what type the result should be."
+    - "Because `+` between a string and an integer is ambiguous, so Python refuses to guess. You must convert the number explicitly, e.g. with `str(30)`."
+    - "Because numbers cannot appear anywhere near strings in Python."
+    - "Because 30 is stored as a floating-point value behind the scenes."
+  answer: 1
+  explanation: "Python does not silently coerce between strings and numbers with `+`. You must be explicit: use `str(30)` to get the text \"30\", or (better) use an f-string like `f\"I am {30}\"`, which converts for you."
+  section: "2-concat-repeat"
+  sectionTitle: "Concatenation and repetition"
+
+- id: q08
+  type: mcq
+  question: "You write `s = \"hello\"` and then `s.upper()`. Afterwards, what does `print(s)` show?"
+  choices:
+    - "`HELLO`, because `.upper()` changed the string in place."
+    - "`hello`, because `.upper()` returns a new string and the original was not reassigned."
+    - "An error, because `.upper()` cannot be called without parentheses."
+    - "An empty string."
+  answer: 1
+  explanation: "Strings are immutable. `.upper()` returns a brand-new string `\"HELLO\"`, but because you did not capture it (e.g. with `s = s.upper()`), the result is thrown away and `s` still points at the original `\"hello\"`."
+  section: "6-immutability"
+  sectionTitle: "Strings are immutable"
+
+- id: q09
+  type: mcq
+  question: "What happens when you run `s = \"hi\"; s[0] = \"H\"`?"
+  choices:
+    - "`s` becomes `\"Hi\"`."
+    - "Python raises a `TypeError` because strings do not support item assignment."
+    - "`s` becomes `\"H\"`."
+    - "Nothing — Python silently ignores the line."
+  answer: 1
+  explanation: "Strings are immutable, so writing to a character position is not allowed. To achieve the effect, build a new string: `s = \"H\" + s[1:]`."
+  section: "6-immutability"
+  sectionTitle: "Strings are immutable"
+
+- id: q10
+  type: mcq
+  question: "Which call correctly joins the list `[\"a\", \"b\", \"c\"]` into the single string `\"a-b-c\"`?"
+  choices:
+    - "`[\"a\", \"b\", \"c\"].join(\"-\")`"
+    - "`\"-\".join([\"a\", \"b\", \"c\"])`"
+    - "`join(\"-\", [\"a\", \"b\", \"c\"])`"
+    - "`\"a\" + \"-\" + \"b\" + \"-\" + \"c\".join()`"
+  answer: 1
+  explanation: "`.join` is called on the *separator* string, and it takes the list as the argument. The pattern reads \"glue these together, with this between each one.\" It looks backwards at first but is the standard Python idiom."
+  section: "4-methods"
+  sectionTitle: "Common string methods"
+
+- id: q11
+  type: predict-output
+  code: |
+    word = "python"
+    print(word[0])
+    print(word[-1])
+    print(word[1:4])
+  accepted:
+    - "p\nn\nyth"
+    - "p\nn\nyth\n"
+  explanation: "`word[0]` is the character at index 0, which is `p`. `word[-1]` is the last character, `n`. `word[1:4]` gives indices 1, 2, and 3 (the stop is exclusive), which spell `yth`."
+  section: "3-indexing-slicing"
+  sectionTitle: "Indexing and slicing"
+
+- id: q12
+  type: predict-output
+  code: |
+    s = "Hello, World!"
+    print(s.lower())
+    print(s.upper())
+    print(s)
+  accepted:
+    - "hello, world!\nHELLO, WORLD!\nHello, World!"
+    - "hello, world!\nHELLO, WORLD!\nHello, World!\n"
+  explanation: "`.lower()` and `.upper()` return *new* strings. The original `s` is never modified — that is why the third `print` still shows `Hello, World!` with the original casing."
+  section: "6-immutability"
+  sectionTitle: "Strings are immutable"
+
+- id: q13
+  type: predict-output
+  code: |
+    a = "ab"
+    b = "cd"
+    print(a + b)
+    print(a * 3)
+    print((a + b) * 2)
+  accepted:
+    - "abcd\nababab\nabcdabcd"
+    - "abcd\nababab\nabcdabcd\n"
+  explanation: "`+` concatenates strings, and `*` repeats. `a + b` sticks them together giving `abcd`. `a * 3` gives three copies of `ab`. The last line concatenates first (to get `abcd`) and then repeats twice."
+  section: "2-concat-repeat"
+  sectionTitle: "Concatenation and repetition"
+
+- id: q14
+  type: predict-output
+  code: |
+    name = "Ada"
+    age = 35
+    print(f"{name} is {age} years old.")
+    print(f"In 5 years, {name} will be {age + 5}.")
+  accepted:
+    - "Ada is 35 years old.\nIn 5 years, Ada will be 40.\n"
+    - "Ada is 35 years old.\nIn 5 years, Ada will be 40."
+  explanation: "F-strings evaluate each expression inside the braces and paste the text result in. `{age}` becomes `35`, and `{age + 5}` evaluates `35 + 5` to produce `40`."
+  section: "5-fstrings"
+  sectionTitle: "f-strings (formatted strings)"
+
+- id: q15
+  type: predict-output
+  code: |
+    s = "  hello world  "
+    print(s.strip())
+    print(s.strip().replace("world", "python"))
+    print(len(s))
+  accepted:
+    - "hello world\nhello python\n15"
+    - "hello world\nhello python\n15\n"
+  explanation: "`s.strip()` returns `\"hello world\"` (no leading or trailing spaces). Chaining `.replace(\"world\", \"python\")` on that gives `\"hello python\"`. `len(s)` measures the *original* `s`, which still has two spaces on each end (13 visible characters plus 4 spaces, but actually: two leading spaces + 'hello world' (11) + two trailing spaces = 15)."
+  section: "4-methods"
+  sectionTitle: "Common string methods"
+
+- id: q16
+  type: predict-output
+  code: |
+    parts = "a,b,,c".split(",")
+    print(parts)
+    print(len(parts))
+    print("-".join(parts))
+  accepted:
+    - "['a', 'b', '', 'c']\n4\na-b--c"
+    - "['a', 'b', '', 'c']\n4\na-b--c\n"
+  explanation: "Splitting on `,` produces four pieces — including an *empty string* between the two adjacent commas. `len(parts)` is therefore 4. Re-joining with `-` puts a hyphen between every piece, so the empty piece becomes two adjacent hyphens: `a-b--c`."
+  section: "4-methods"
+  sectionTitle: "Common string methods"
+
+- id: q17
+  type: predict-output
+  code: |
+    word = "abcdef"
+    print(word[::2])
+    print(word[::-1])
+    print(word[1:5:2])
+  accepted:
+    - "ace\nfedcba\nbd"
+    - "ace\nfedcba\nbd\n"
+  explanation: "`word[::2]` takes every second character from the full string: `a`, `c`, `e`. `word[::-1]` walks the string with step -1, which reverses it. `word[1:5:2]` walks indices 1 and 3 (stop 5 is exclusive, step 2), which are `b` and `d`."
+  section: "3-indexing-slicing"
+  sectionTitle: "Indexing and slicing"
+
+- id: q18
+  type: predict-output
+  code: |
+    x = 3.14159
+    print(f"{x:.2f}")
+    print(f"{x:.4f}")
+    print(f"pi is about {x:.1f}")
+  accepted:
+    - "3.14\n3.1416\npi is about 3.1"
+    - "3.14\n3.1416\npi is about 3.1\n"
+  explanation: "The `:.Nf` format spec says \"show this float with N digits after the decimal point,\" rounding as needed. So `.2f` gives `3.14`, `.4f` gives `3.1416`, and `.1f` gives `3.1`."
+  section: "5-fstrings"
+  sectionTitle: "f-strings (formatted strings)"
+
+- id: q19
+  type: fix-bug
+  prompt: "`shout` is supposed to return its input in upper case, but the tests fail. Fix it."
+  starter: |
+    def shout(text):
+        text.upper()
+        return text
+  tests: |
+    def test_shout_hello():
+        assert shout("hello") == "HELLO"
+    def test_shout_mixed_case():
+        assert shout("Hello World") == "HELLO WORLD"
+    def test_shout_empty():
+        assert shout("") == ""
+  explanation: "The bug is that `text.upper()` returns a new string but the return value is thrown away — strings are immutable, so the method cannot change `text` in place. Either return the method call directly (`return text.upper()`) or reassign (`text = text.upper(); return text`)."
+  section: "6-immutability"
+  sectionTitle: "Strings are immutable"
+
+- id: q20
+  type: fix-bug
+  prompt: "`greet(name, age)` should produce a sentence like `\"Hi Alice, you are 30.\"`, but it raises a `TypeError`. Fix it."
+  starter: |
+    def greet(name, age):
+        return "Hi " + name + ", you are " + age + "."
+  tests: |
+    def test_greet_alice_30():
+        assert greet("Alice", 30) == "Hi Alice, you are 30."
+    def test_greet_bob_7():
+        assert greet("Bob", 7) == "Hi Bob, you are 7."
+  explanation: "`+` between a string and an integer raises `TypeError`. Two good fixes: wrap the number in `str(age)`, or (cleaner) use an f-string: `return f\"Hi {name}, you are {age}.\"`. The f-string version is more readable and handles the conversion automatically."
+  section: "2-concat-repeat"
+  sectionTitle: "Concatenation and repetition"
+
+- id: q21
+  type: fix-bug
+  prompt: "`first_char(s)` should return the first character of a string, but it crashes when the input is empty. Fix it so that it returns an empty string `\"\"` when `s` is empty."
+  starter: |
+    def first_char(s):
+        return s[0]
+  tests: |
+    def test_first_char_hello():
+        assert first_char("hello") == "h"
+    def test_first_char_single():
+        assert first_char("x") == "x"
+    def test_first_char_empty_returns_empty_string():
+        assert first_char("") == ""
+  explanation: "`s[0]` on an empty string raises `IndexError` because there is no character at position 0. Check the length first: `if not s: return \"\"` (or equivalently `if len(s) == 0`), then return `s[0]`. Another clean option is to use a slice, `return s[:1]`, which quietly returns `\"\"` for an empty string instead of raising."
+  section: "3-indexing-slicing"
+  sectionTitle: "Indexing and slicing"
+
+- id: q22
+  type: fix-bug
+  prompt: "`last_three(s)` should return the last three characters of a string, but for `\"ab\"` it returns the whole string instead of what the tests expect. Fix it."
+  starter: |
+    def last_three(s):
+        return s[len(s) - 3:]
+  tests: |
+    def test_last_three_long():
+        assert last_three("abcdef") == "def"
+    def test_last_three_exact():
+        assert last_three("xyz") == "xyz"
+    def test_last_three_short_is_whole_string():
+        assert last_three("ab") == "ab"
+  explanation: "When `len(s) < 3`, `len(s) - 3` is negative, which makes the slice start from *near the end* instead of the beginning — that is actually why the case `\"ab\"` surprisingly does return `\"ab\"` here, but the subtle bug is that for length-1 strings (`\"x\"`) it returns only the last two characters. The clean fix is to use negative indexing directly: `return s[-3:]`. Python's slicing is forgiving and returns the whole string when you ask for more characters than exist."
+  section: "3-indexing-slicing"
+  sectionTitle: "Indexing and slicing"
+
+- id: q23
+  type: refactor
+  prompt: "Rewrite `describe` to use an f-string instead of `+` concatenation and `str(...)` calls. The behaviour should stay exactly the same."
+  starter: |
+    def describe(name, age, city):
+        return "Name: " + name + ", Age: " + str(age) + ", City: " + city + "."
+  tests: |
+    def test_describe_alice():
+        assert describe("Alice", 30, "Paris") == "Name: Alice, Age: 30, City: Paris."
+    def test_describe_bob():
+        assert describe("Bob", 7, "Lima") == "Name: Bob, Age: 7, City: Lima."
+  explanation: "The refactored version is much easier to read: `return f\"Name: {name}, Age: {age}, City: {city}.\"`. F-strings do the conversion to text for you (no `str(age)` required) and put the literal text and the variables in the same visual order as the final sentence."
+  section: "5-fstrings"
+  sectionTitle: "f-strings (formatted strings)"
+
+- id: q24
+  type: refactor
+  prompt: "Rewrite `clean` to chain the three string methods into a single expression, without the temporary variables `a`, `b`, and `c`. The behaviour should stay exactly the same."
+  starter: |
+    def clean(s):
+        a = s.strip()
+        b = a.lower()
+        c = b.replace(" ", "-")
+        return c
+  tests: |
+    def test_clean_basic():
+        assert clean("  Hello World  ") == "hello-world"
+    def test_clean_no_change_needed():
+        assert clean("hi") == "hi"
+    def test_clean_multiple_spaces():
+        assert clean("  A B C  ") == "a-b-c"
+  explanation: "Each string method returns a new string, so you can call the next method straight onto the result: `return s.strip().lower().replace(\" \", \"-\")`. This is idiomatic Python and removes three throwaway names. Read it left-to-right: strip the ends, lowercase everything, replace spaces with hyphens."
+  section: "4-methods"
+  sectionTitle: "Common string methods"
+
+- id: q25
+  type: short-answer
+  question: "In your own words, explain what it means to say that Python strings are *immutable*, and why this means you must write `s = s.upper()` rather than just `s.upper()` when you want to change the string stored in `s`."
+  reference: "Immutable means a string's contents cannot be changed after it is created. Once `s` points at the string `\"hello\"`, there is no way to reach into that particular piece of memory and overwrite the `h` with an `H`, or to make the string longer, or to swap a character out. Any operation that looks like it 'changes' a string — such as `.upper()`, `.replace()`, or `.strip()` — actually produces a brand-new string as its result and leaves the original untouched. `s.upper()` on its own creates a new uppercase string, but because nothing captures the return value, the new string is immediately thrown away. To keep it, you have to bind a name to it, typically with `s = s.upper()`. That line does not modify the old string; it points the name `s` at a different string."
+  explanation: "A good answer should say three things: (1) immutable = cannot be changed after creation; (2) methods like `.upper()` return a *new* string and leave the original alone; (3) without reassigning (`s = ...`) the new string has no name attached and is discarded. A partial answer that only says 'strings cannot be changed' without explaining the consequence for assignment is missing the practical point."
+  section: "6-immutability"
+  sectionTitle: "Strings are immutable"

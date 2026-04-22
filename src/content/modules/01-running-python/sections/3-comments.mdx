@@ -1,0 +1,49 @@
+---
+kind: section
+title: "Comments"
+order: 3
+moduleSlug: "01-running-python"
+---
+
+A **comment** is a note you leave for a human reader inside your Python file. Python completely ignores comments when it runs the code — they exist purely to help people (including your future self) understand what is going on.
+
+**Single-line comments.** A comment starts with the `#` character (called "hash" or "pound sign") and continues to the end of the line. Everything from the `#` onward is ignored by Python.
+
+```python
+# This whole line is a comment; Python skips it.
+print("Hello")   # This part is a comment too.
+```
+
+Notice a comment can be on its own line, or it can sit at the end of a line of real code. Both styles are common, and both are fine.
+
+**Why bother?** At first, comments feel unnecessary — "I just wrote the code, obviously I know what it does." But a week from now, or a month from now, or when someone else reads your code, the **intent** behind a line is often far from obvious. A good comment explains **why**, not **what**:
+
+```python
+# Bad: the comment just repeats the code.
+x = x + 1   # add one to x
+
+# Better: the comment explains the reason.
+x = x + 1   # move to the next page; pages are 1-indexed
+```
+
+The first comment tells you nothing you could not read off the line itself. The second tells you something the code cannot: that the number represents a page, and that pages start counting from 1. That is useful.
+
+**Longer notes with triple quotes.** Sometimes you want to write a multi-line explanation — two or three sentences describing how a section of your code works. Python has triple-quoted strings for this. You can use either `"""..."""` or `'''...'''`:
+
+```python
+"""
+This program reads a file of temperature readings,
+throws out any values below absolute zero as bad data,
+and prints the average of what remains.
+"""
+
+print("starting")
+```
+
+Strictly speaking, that is a string, not a comment — Python creates a string value and then immediately discards it because nothing is done with it. In practice, this is a conventional way to write a block-style note. You will often see it at the very top of a file, as a brief description of what the file does.
+
+A special and very common case of the triple-quoted string — when it is placed as the first statement inside a function or class — is called a **docstring**, and Python does pay attention to it (you can access it through tools like `help()`). Docstrings are worth their own treatment, so we will cover them properly in a later module. For now, just remember that `"""..."""` at the top of a file is a pleasant, idiomatic way to leave a longer note.
+
+**Try this.** Open any of your `.py` files and add a comment at the top explaining, in one sentence, what the program does. Then run the file again. You will see no change in the output — Python happily ignored your new line — but the file is now a little friendlier for the next person to read it, including you.
+
+**A word of encouragement.** Beginners often feel awkward writing comments ("isn't it obvious?"). Experienced programmers write comments all the time. The difference is not that beginners need them more; it is that experienced programmers have been bitten enough times to know that what was obvious on Tuesday is mysterious by Friday. Write the comment.

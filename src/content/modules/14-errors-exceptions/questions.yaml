@@ -1,0 +1,441 @@
+- id: q01
+  type: mcq
+  question: "When Python prints a traceback, where is the line that actually caused the error?"
+  choices:
+    - "The first frame listed, right under the 'Traceback' header."
+    - "The last frame listed, right above the exception type and message."
+    - "Always line 1 of the file, because that is where the program starts."
+    - "You cannot tell — Python randomises the frame order."
+  answer: 1
+  explanation: "Tracebacks are printed 'most recent call last'. The oldest call (where the program started) is at the top; each later call is nested below it; and the line that actually raised the exception is in the very last frame, immediately above the exception type and message. That is the line you look at first."
+  section: "1-reading-tracebacks"
+  sectionTitle: "Reading a traceback"
+
+- id: q02
+  type: mcq
+  question: "Which exception type best matches: 'the argument is the right type, but its value is not valid'?"
+  choices:
+    - "`TypeError`"
+    - "`NameError`"
+    - "`ValueError`"
+    - "`SyntaxError`"
+  answer: 2
+  explanation: "`ValueError` is for values that are the correct type but unacceptable — e.g. `int('hello')` (a `str`, which is the correct type for `int()`, but not a valid one). `TypeError` is for the wrong type altogether (e.g. `'a' + 1`). `NameError` is for undefined names. `SyntaxError` is raised before the program runs."
+  section: "2-common-errors"
+  sectionTitle: "Common error types"
+
+- id: q03
+  type: mcq
+  question: "What happens in this code when the user types 'abc'?\n\n```python\ntry:\n    n = int(input())\nexcept ValueError:\n    print('bad input')\n```"
+  choices:
+    - "The program crashes with a traceback for `ValueError`."
+    - "`int()` silently returns `0` and the `except` is skipped."
+    - "`int('abc')` raises `ValueError`, so `print('bad input')` runs and the program continues normally."
+    - "The program loops forever, asking again and again."
+  answer: 2
+  explanation: "`int('abc')` raises `ValueError`, which matches the `except ValueError:` clause, so Python jumps into the except block, prints `bad input`, and carries on past the whole `try` construct. The program does not crash and there is no loop."
+  section: "3-try-except"
+  sectionTitle: "try and except"
+
+- id: q04
+  type: mcq
+  question: "Why is `except:` (with no exception type) considered a bad practice?"
+  choices:
+    - "It is slower than `except Exception:`."
+    - "It catches everything — including `KeyboardInterrupt` and `SystemExit` — which makes the program hard to stop and hides real bugs."
+    - "It is a `SyntaxError` in Python 3."
+    - "It only works inside functions, not at module level."
+  answer: 1
+  explanation: "A bare `except:` catches every exception, including `KeyboardInterrupt` (Ctrl+C) and `SystemExit`. That means the user may not be able to cancel your program the usual way, and unexpected bugs are silently swallowed instead of surfacing. If you truly need a wide net, `except Exception:` catches ordinary errors but leaves Ctrl+C and `SystemExit` alone."
+  section: "4-multiple-except"
+  sectionTitle: "Multiple except clauses"
+
+- id: q05
+  type: mcq
+  question: "Which of these is the recommended way to signal that a function received a negative number when it required a non-negative one?"
+  choices:
+    - "Return `None` and hope the caller checks."
+    - "Call `print('error')` and return 0."
+    - "`raise ValueError('age must be non-negative')`."
+    - "Let the program crash with whatever happens next — no need to intervene."
+  answer: 2
+  explanation: "This is the textbook `ValueError` case: the type is right (a number) but the value is invalid. Raising a specific exception with a clear message lets callers handle the case explicitly and gives anyone debugging a useful traceback. Returning `None` hides the error; printing and returning 0 makes the problem invisible to the caller."
+  section: "5-raising"
+  sectionTitle: "Raising exceptions"
+
+- id: q06
+  type: mcq
+  question: "A dictionary `ages` does not contain the key `'Linus'`. What is the difference between `ages['Linus']` and `ages.get('Linus')`?"
+  choices:
+    - "Both return `None`."
+    - "`ages['Linus']` raises `KeyError`; `ages.get('Linus')` returns `None`."
+    - "`ages['Linus']` returns `None`; `ages.get('Linus')` raises `KeyError`."
+    - "Both raise `KeyError`."
+  answer: 1
+  explanation: "Direct indexing `ages['Linus']` is an assertion that the key exists — if it does not, Python raises `KeyError`. The `get` method is the quiet version: it returns `None` when the key is missing (or a default you supply, e.g. `ages.get('Linus', 0)`). This is the classic 'raise vs. sentinel' distinction from the last section of this module."
+  section: "2-common-errors"
+  sectionTitle: "Common error types"
+
+- id: q07
+  type: mcq
+  question: "In this code, after the `except` block runs, can you still access `e`?\n\n```python\ntry:\n    int('hi')\nexcept ValueError as e:\n    print(e)\n\nprint(e)\n```"
+  choices:
+    - "Yes — `e` is a normal variable and persists after the block."
+    - "No — the `as e` variable is deleted when the except block ends, so `print(e)` raises `NameError`."
+    - "Yes, but only if `__future__` is imported."
+    - "It depends on the exception type."
+  answer: 1
+  explanation: "The variable introduced with `as e` is scoped to the `except` block. Python explicitly deletes it after the block finishes to avoid holding the exception (and its traceback) alive longer than necessary. Referring to `e` afterwards raises `NameError`. If you need the message later, copy it out first: `err_msg = str(e)`."
+  section: "3-try-except"
+  sectionTitle: "try and except"
+
+- id: q08
+  type: mcq
+  question: "Which pairing of code and exception type is correct?"
+  choices:
+    - "`open('nope.txt')` -> `ValueError`"
+    - "`import pandos` -> `NameError`"
+    - "`[1, 2][5]` -> `IndexError`"
+    - "`10 / 0` -> `TypeError`"
+  answer: 2
+  explanation: "`[1, 2][5]` is an out-of-range index, which raises `IndexError`. The others are wrong: `open('nope.txt')` raises `FileNotFoundError`; `import pandos` raises `ModuleNotFoundError` (not `NameError`); `10 / 0` raises `ZeroDivisionError`."
+  section: "2-common-errors"
+  sectionTitle: "Common error types"
+
+- id: q09
+  type: mcq
+  question: "When stacking multiple `except` clauses, which ordering is correct?"
+  choices:
+    - "Put `except Exception:` first, then specific types below — Python picks the most specific match."
+    - "Put the most specific exception types first and broader ones last, because Python uses the first matching clause."
+    - "Order does not matter; Python always picks the best match automatically."
+    - "Always put them in alphabetical order."
+  answer: 1
+  explanation: "Python scans `except` clauses top to bottom and runs the first one whose type matches. If you put `except Exception:` first, it would swallow `ValueError`, `KeyError`, and everything else before the specific clauses got a chance. The rule is: specific first, broad last."
+  section: "4-multiple-except"
+  sectionTitle: "Multiple except clauses"
+
+- id: q10
+  type: mcq
+  question: "For a function that searches a list for a user by name, which is the more appropriate response to 'no matching user'?"
+  choices:
+    - "Raise `ValueError('no such user')`, because any missing user is an error."
+    - "Return `None`, because 'user not found' is a normal, expected outcome the caller will want to check."
+    - "Return an empty string `''`, to avoid `None`."
+    - "Call `exit(1)` so the program stops immediately."
+  answer: 1
+  explanation: "Missing-user is a routine case the caller is likely to handle with a normal `if result is None:` check — not an exceptional violation of the function's contract. Returning a sentinel (`None`) matches how built-ins like `dict.get` and `re.search` behave. Reserve `raise` for situations where the function truly cannot do its job, not for everyday 'nothing to return'."
+  section: "5-raising"
+  sectionTitle: "Raising exceptions"
+
+- id: q11
+  type: predict-output
+  code: |
+    try:
+        x = int("7")
+        print("converted", x)
+    except ValueError:
+        print("bad")
+    print("done")
+  accepted:
+    - "converted 7\ndone"
+    - "converted 7\ndone\n"
+  explanation: "`int('7')` succeeds and returns 7, so the first `print` runs and the `except` is skipped. Execution falls out of the `try` and continues with `print('done')`. When no exception is raised, the `except` block is never entered."
+  section: "3-try-except"
+  sectionTitle: "try and except"
+
+- id: q12
+  type: predict-output
+  code: |
+    try:
+        x = int("seven")
+        print("converted", x)
+    except ValueError:
+        print("bad")
+    print("done")
+  accepted:
+    - "bad\ndone"
+    - "bad\ndone\n"
+  explanation: "`int('seven')` raises `ValueError`, so Python jumps out of the `try` before the first `print` runs and into the `except` block. `bad` prints, then execution carries on past the construct and prints `done`. Crucially, the program does not crash."
+  section: "3-try-except"
+  sectionTitle: "try and except"
+
+- id: q13
+  type: predict-output
+  code: |
+    def check(n):
+        if n < 0:
+            raise ValueError("negative")
+        return n * 2
+
+    try:
+        print(check(3))
+        print(check(-1))
+        print(check(10))
+    except ValueError as e:
+        print("error:", e)
+  accepted:
+    - "6\nerror: negative"
+    - "6\nerror: negative\n"
+  explanation: "`check(3)` returns 6 and prints it. `check(-1)` raises `ValueError('negative')`, which jumps out of the `try` immediately — the third call to `check(10)` never runs. The `except` prints `error: negative` using the exception's message."
+  section: "5-raising"
+  sectionTitle: "Raising exceptions"
+
+- id: q14
+  type: predict-output
+  code: |
+    data = {"a": 1, "b": 2}
+    try:
+        print(data["c"])
+    except KeyError:
+        print("no key")
+    except Exception:
+        print("other")
+    print("after")
+  accepted:
+    - "no key\nafter"
+    - "no key\nafter\n"
+  explanation: "`data['c']` raises `KeyError`, which matches the first `except` clause. `no key` prints and the second `except Exception:` is skipped — only one `except` runs per exception. Execution continues past the construct and prints `after`."
+  section: "4-multiple-except"
+  sectionTitle: "Multiple except clauses"
+
+- id: q15
+  type: predict-output
+  code: |
+    try:
+        n = int("0")
+        print(10 / n)
+    except ValueError:
+        print("bad value")
+    except ZeroDivisionError:
+        print("zero!")
+  accepted:
+    - "zero!"
+    - "zero!\n"
+  explanation: "`int('0')` succeeds (the string '0' is a valid integer literal), so no `ValueError` is raised. Then `10 / 0` raises `ZeroDivisionError`, which does not match the first `except` but does match the second. `zero!` prints."
+  section: "4-multiple-except"
+  sectionTitle: "Multiple except clauses"
+
+- id: q16
+  type: predict-output
+  code: |
+    try:
+        xs = [1, 2, 3]
+        print(xs[10])
+    except (IndexError, KeyError):
+        print("missing")
+  accepted:
+    - "missing"
+    - "missing\n"
+  explanation: "`xs[10]` raises `IndexError` (the list has length 3). The `except` clause uses a tuple `(IndexError, KeyError)`, meaning either exception type is handled the same way. `IndexError` matches, so `missing` prints."
+  section: "4-multiple-except"
+  sectionTitle: "Multiple except clauses"
+
+- id: q17
+  type: predict-output
+  code: |
+    try:
+        1 / 0
+    except ZeroDivisionError as e:
+        msg = str(e)
+
+    print(msg)
+  accepted:
+    - "division by zero"
+    - "division by zero\n"
+  explanation: "`1 / 0` raises `ZeroDivisionError('division by zero')`. Inside the `except`, `str(e)` pulls out the message and stores it in `msg`. Since `msg` was created by normal assignment (not with `as`), it persists after the `except` block ends — the `as e` scoping rule only deletes `e`, not other variables you happened to set inside the block."
+  section: "3-try-except"
+  sectionTitle: "try and except"
+
+- id: q18
+  type: predict-output
+  code: |
+    def safe_div(a, b):
+        try:
+            return a / b
+        except ZeroDivisionError:
+            return None
+
+    print(safe_div(10, 2))
+    print(safe_div(10, 0))
+    print(safe_div(10, 2) + 1)
+  accepted:
+    - "5.0\nNone\n6.0"
+    - "5.0\nNone\n6.0\n"
+  explanation: "`safe_div(10, 2)` returns `5.0`. `safe_div(10, 0)` catches `ZeroDivisionError` and returns `None`. The third call also returns `5.0`, and `5.0 + 1` is `6.0`. Note that if we had tried `safe_div(10, 0) + 1`, it would have raised `TypeError` because you cannot add `None` and `int` — which is exactly the trap of returning sentinels instead of raising."
+  section: "5-raising"
+  sectionTitle: "Raising exceptions"
+
+- id: q19
+  type: fix-bug
+  prompt: "`parse_age` should return an `int` when the string is a valid non-negative number, and should raise `ValueError` otherwise. Right now, invalid input crashes with the wrong exception type (a `TypeError` from subtraction), and negative numbers are silently accepted. Fix it so the tests pass."
+  starter: |
+    def parse_age(s):
+        n = int(s) - 0   # crashes on non-numeric input with a cascade of errors
+        return n
+  tests: |
+    def test_valid_age():
+        assert parse_age("30") == 30
+
+    def test_zero_is_allowed():
+        assert parse_age("0") == 0
+
+    def test_non_numeric_raises_value_error():
+        raised = False
+        try:
+            parse_age("abc")
+        except ValueError:
+            raised = True
+        assert raised, "parse_age('abc') should raise ValueError"
+
+    def test_negative_raises_value_error():
+        raised = False
+        try:
+            parse_age("-5")
+        except ValueError:
+            raised = True
+        assert raised, "parse_age('-5') should raise ValueError for negative age"
+  explanation: "Two bugs: (1) Non-numeric input relies on `int(s)` to raise `ValueError`, which is actually fine — but the subtraction `- 0` is pointless noise. The real problem is (2) the function does not check for negatives at all. The fix is to call `int(s)` (which already raises `ValueError` on non-numeric input, matching the test) and then explicitly raise `ValueError` when `n < 0`. Example: `n = int(s); if n < 0: raise ValueError('age must be non-negative'); return n`."
+  section: "5-raising"
+  sectionTitle: "Raising exceptions"
+
+- id: q20
+  type: fix-bug
+  prompt: "`find_item` is supposed to return the item at index `i` if it exists, or `None` otherwise. Right now it crashes on out-of-range indices. Fix it using `try` / `except`."
+  starter: |
+    def find_item(lst, i):
+        return lst[i]
+  tests: |
+    def test_valid_index():
+        assert find_item([10, 20, 30], 1) == 20
+
+    def test_out_of_range_returns_none():
+        assert find_item([10, 20, 30], 5) is None
+
+    def test_negative_index_works_normally():
+        assert find_item([10, 20, 30], -1) == 30
+
+    def test_very_negative_returns_none():
+        assert find_item([10, 20, 30], -100) is None
+  explanation: "Wrap the indexing in a `try` and catch `IndexError` to return `None`. A clean fix: `def find_item(lst, i):\n    try:\n        return lst[i]\n    except IndexError:\n        return None`. Normal negative indices (`-1`, `-2`) work fine because Python supports them natively; only values past the bounds in either direction raise `IndexError`."
+  section: "3-try-except"
+  sectionTitle: "try and except"
+
+- id: q21
+  type: fix-bug
+  prompt: "`read_config` catches too much — its bare `except:` swallows bugs and even blocks Ctrl+C. Tighten it so it only catches `FileNotFoundError` and returns an empty dict in that case. Any other exception should propagate."
+  starter: |
+    def read_config(path):
+        try:
+            with open(path) as f:
+                return dict(line.strip().split("=", 1) for line in f if "=" in line)
+        except:
+            return {}
+  tests: |
+    def test_missing_file_returns_empty_dict():
+        assert read_config("does_not_exist_xyz.cfg") == {}
+
+    def test_type_error_not_swallowed():
+        raised = False
+        try:
+            read_config(123)   # passing an int; open() will raise TypeError
+        except Exception:
+            raised = True
+        assert raised, "non-FileNotFoundError exceptions must propagate, not be swallowed"
+  explanation: "The bare `except:` catches *everything*, including `TypeError` from the bad argument and `KeyboardInterrupt` from Ctrl+C. Replace it with `except FileNotFoundError:` so only the specific case of a missing file is converted to an empty dict, and every other exception propagates normally to the caller (where it can be seen, logged, or debugged)."
+  section: "4-multiple-except"
+  sectionTitle: "Multiple except clauses"
+
+- id: q22
+  type: fix-bug
+  prompt: "`divide` should raise `ValueError` with the message 'cannot divide by zero' when `b` is 0, and otherwise return `a / b`. The current implementation raises the wrong exception type. Fix it."
+  starter: |
+    def divide(a, b):
+        if b == 0:
+            raise Exception("cannot divide by zero")
+        return a / b
+  tests: |
+    def test_normal_division():
+        assert divide(10, 2) == 5.0
+
+    def test_zero_raises_value_error():
+        raised = False
+        msg = ""
+        try:
+            divide(10, 0)
+        except ValueError as e:
+            raised = True
+            msg = str(e)
+        assert raised, "divide(10, 0) should raise ValueError"
+        assert msg == "cannot divide by zero"
+  explanation: "`raise Exception(...)` is too broad — callers cannot write a targeted `except ValueError:` to catch it without also catching every other `Exception` subclass. Change it to `raise ValueError('cannot divide by zero')`. Rule of thumb: pick the most specific built-in exception that fits, so callers can respond precisely."
+  section: "5-raising"
+  sectionTitle: "Raising exceptions"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor `get_first_int` to be clearer and safer. It currently uses a bare `except:` (which also swallows Ctrl+C) and catches all errors the same way. Catch only `ValueError` for non-numeric strings, and let `TypeError` (e.g. from a non-iterable argument) propagate to the caller. On a non-numeric string, return `None`. All tests must continue to pass."
+  starter: |
+    def get_first_int(values):
+        try:
+            for v in values:
+                return int(v)
+        except:
+            return None
+  tests: |
+    def test_returns_first_int_on_valid_string():
+        assert get_first_int(["42", "oops"]) == 42
+
+    def test_returns_none_on_non_numeric():
+        assert get_first_int(["hello"]) is None
+
+    def test_passes_through_ints():
+        assert get_first_int([7, 8, 9]) == 7
+
+    def test_non_iterable_argument_raises_type_error():
+        raised = False
+        try:
+            get_first_int(123)   # 123 is not iterable
+        except TypeError:
+            raised = True
+        assert raised, "non-iterable argument should raise TypeError, not be swallowed"
+  explanation: "Replace the bare `except:` with `except ValueError:`. The iteration itself is outside what we want to 'absorb' — if `values` is not iterable we want a `TypeError` to reach the caller, not be silently converted to `None`. The refactored body: `try:\n    for v in values:\n        return int(v)\nexcept ValueError:\n    return None`. Specific first, broad never."
+  section: "4-multiple-except"
+  sectionTitle: "Multiple except clauses"
+
+- id: q24
+  type: refactor
+  prompt: "Refactor `lookup_price` to follow the raise-vs-sentinel rule. Missing keys are a routine case, so the function should return `None` rather than letting `KeyError` propagate. Negative prices in the catalog are a bug, so when encountered they should `raise ValueError` with a message that names the key. Use `try` / `except` only where appropriate — do not wrap the whole body in a blanket try/except. All tests must continue to pass."
+  starter: |
+    def lookup_price(catalog, key):
+        # currently: lets KeyError escape for missing keys, and silently
+        # returns a broken value for negative prices
+        return catalog[key]
+  tests: |
+    def test_existing_key():
+        assert lookup_price({"apple": 1.25, "pear": 0.80}, "apple") == 1.25
+
+    def test_missing_key_returns_none():
+        assert lookup_price({"apple": 1.25}, "banana") is None
+
+    def test_negative_price_raises_value_error():
+        raised = False
+        msg = ""
+        try:
+            lookup_price({"broken": -1}, "broken")
+        except ValueError as e:
+            raised = True
+            msg = str(e)
+        assert raised, "negative price should raise ValueError"
+        assert "broken" in msg, "error message should name the offending key"
+  explanation: "Two rules are applied: (1) the 'missing key' case is routine — use `.get(key)` (or try/except KeyError -> None), so callers can handle missing items with a normal `if` check; (2) a negative price is genuinely invalid data, so `raise ValueError(f'negative price for {key!r}')` is appropriate. Do not wrap the entire body in try/except — only the indexing needs protection, and negative-price detection is a plain `if`."
+  section: "5-raising"
+  sectionTitle: "Raising exceptions"
+
+- id: q25
+  type: short-answer
+  question: "Explain the difference between *raising an exception* and *returning a sentinel value like `None`* when a function detects a problem. Give one situation where each is the right choice."
+  reference: "Raising signals an exceptional condition — one that violates the function's contract and that the caller probably cannot ignore. The error is loud: if the caller does nothing, the program crashes with a visible traceback. Returning a sentinel is quiet: the caller must actively check the return value, but no exception is created and normal control flow continues. Raising is right for things like `divide(a, 0)` — dividing by zero is not a normal outcome and silently returning `None` would propagate a nonsense value. Returning `None` (or some other sentinel) is right for routine 'nothing to return' cases like `find_user(users, name)` where missing users are expected in normal operation; this matches how `dict.get` and `re.search` behave. The risk of sentinels is silent failure if the caller forgets to check; the risk of raising is an unexpected crash if the caller does not anticipate it. The general lean: when in doubt, prefer raising, because Python's exception system is designed to make errors hard to ignore by accident."
+  explanation: "A good answer should cover: (1) raising is loud, a sentinel is quiet; (2) raise for genuine contract violations (e.g. divide by zero, negative sqrt, bad input type); (3) return a sentinel for routine absence-of-result (e.g. key not found, search yielded nothing) — matching built-ins like `dict.get`; (4) sentinels risk silent failure if the caller skips the check, which is why raising is usually the safer default. Bonus credit: mentioning that returning `None` can cascade into a mysterious `TypeError` downstream when the caller tries to use the result."
+  section: "5-raising"
+  sectionTitle: "Raising exceptions"

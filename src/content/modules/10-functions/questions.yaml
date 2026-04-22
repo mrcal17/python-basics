@@ -1,0 +1,398 @@
+- id: q01
+  type: mcq
+  question: "Which keyword starts a function definition in Python?"
+  choices:
+    - "`func`"
+    - "`function`"
+    - "`def`"
+    - "`define`"
+  answer: 2
+  explanation: "Python uses the `def` keyword to define a function. `func` and `function` are not keywords; `define` is not a keyword either."
+  section: "1-def-basics"
+  sectionTitle: "Defining functions"
+
+- id: q02
+  type: mcq
+  question: "What is the difference between a parameter and an argument?"
+  choices:
+    - "They are synonyms; the words are fully interchangeable."
+    - "A parameter is the variable listed in the function definition; an argument is the value passed in when the function is called."
+    - "A parameter is the value returned by a function; an argument is the value passed in."
+    - "A parameter must have a default value; an argument cannot."
+  answer: 1
+  explanation: "Parameters are the named slots in the `def` line (e.g., `def greet(name):` — `name` is a parameter). Arguments are the actual values supplied at call time (`greet(\"Ada\")` — `\"Ada\"` is an argument)."
+  section: "1-def-basics"
+  sectionTitle: "Defining functions"
+
+- id: q03
+  type: mcq
+  question: "A function has no `return` statement. What does it return when called?"
+  choices:
+    - "`0`"
+    - "An empty string `''`"
+    - "`None`"
+    - "It raises a `TypeError`."
+  answer: 2
+  explanation: "A function that never hits a `return` statement implicitly returns `None`. A bare `return` by itself also returns `None`."
+  section: "2-return"
+  sectionTitle: "return"
+
+- id: q04
+  type: mcq
+  question: "Which of these is the idiomatic fix for the mutable-default-argument trap?"
+  choices:
+    - "Never give a function more than one default argument."
+    - "Always pass arguments using keyword syntax."
+    - "Use `None` as the default and create a fresh list inside the function when needed."
+    - "Wrap the default in `tuple(...)` so it is immutable."
+  answer: 2
+  explanation: "The standard idiom is `def f(items=None): if items is None: items = []`. The default is evaluated once at definition time, so sharing a mutable default across calls causes state to leak between invocations. A `None` sentinel avoids this."
+  section: "3-args-defaults"
+  sectionTitle: "Arguments and defaults"
+
+- id: q05
+  type: mcq
+  question: "Given `def f(a, b, c=10):`, which call is **invalid**?"
+  choices:
+    - "`f(1, 2)`"
+    - "`f(1, 2, 3)`"
+    - "`f(a=1, b=2, c=3)`"
+    - "`f(a=1, 2, 3)`"
+  answer: 3
+  explanation: "You cannot place a positional argument after a keyword argument in a call. `f(a=1, 2, 3)` is a `SyntaxError`. The other three are fine: the first two omit/supply `c`, and the third uses all keyword arguments."
+  section: "4-keyword-args"
+  sectionTitle: "Keyword arguments"
+
+- id: q06
+  type: mcq
+  question: "Which statement about keyword arguments is TRUE?"
+  choices:
+    - "Keyword arguments must be listed in the same order as in the function definition."
+    - "Keyword arguments can be listed in any order; Python matches them by name."
+    - "Keyword arguments only work on parameters that have default values."
+    - "Using keyword arguments is slower than using positional arguments."
+  answer: 1
+  explanation: "Keyword arguments are matched by name, so `f(y=2, x=1)` and `f(x=1, y=2)` are equivalent. They work on any parameter (not only ones with defaults), and the style has no meaningful performance difference."
+  section: "4-keyword-args"
+  sectionTitle: "Keyword arguments"
+
+- id: q07
+  type: mcq
+  question: "A variable `x` is created inside a function. Outside the function, you try to access `x`. What happens?"
+  choices:
+    - "It returns the last value `x` had inside the function."
+    - "It returns `None`."
+    - "It raises a `NameError` because local variables do not exist outside the function."
+    - "It returns `0` as a default."
+  answer: 2
+  explanation: "Variables created inside a function are local to that function. Once the function returns, those names no longer exist. Reading them from outside raises `NameError: name 'x' is not defined`."
+  section: "5-scope"
+  sectionTitle: "Scope (the basics)"
+
+- id: q08
+  type: mcq
+  question: "Where must a docstring be placed to be picked up by `help()`?"
+  choices:
+    - "Anywhere in the function body, as long as it is a triple-quoted string."
+    - "As the very first statement inside the function body, immediately after the `def` line."
+    - "On the line above the `def`, as a comment."
+    - "It must be assigned to a variable called `__doc__`."
+  answer: 1
+  explanation: "A docstring is only recognized if it is the very first statement in the function body. Python automatically stores it as the function's `__doc__` attribute, and `help()` reads that attribute."
+  section: "6-docstrings"
+  sectionTitle: "Docstrings"
+
+- id: q09
+  type: mcq
+  question: "Which of these is **not** valid Python inside a function body?"
+  choices:
+    - "`return x`"
+    - "`return x, y`"
+    - "`return`"
+    - "`return = x`"
+  answer: 3
+  explanation: "`return = x` is a syntax error — `return` is a statement, not something you assign to. `return x` returns a value, `return x, y` returns a tuple, and a bare `return` exits the function with `None`."
+  section: "2-return"
+  sectionTitle: "return"
+
+- id: q10
+  type: mcq
+  question: "Which of these is the best reason to use a function instead of repeating code?"
+  choices:
+    - "Functions always run faster than inline code."
+    - "Python requires long programs to use functions."
+    - "It avoids repetition: one fix updates every caller, and the named function makes the code easier to read."
+    - "Functions use less memory than loops."
+  answer: 2
+  explanation: "The main wins of functions are avoiding duplication (one place to fix a bug), readability (a well-named function describes its own intent), and testability. Performance is not a reason — there's usually a tiny overhead, not a speedup."
+  section: "1-def-basics"
+  sectionTitle: "Defining functions"
+
+- id: q11
+  type: predict-output
+  code: |
+    def add(x, y):
+        return x + y
+
+    print(add(2, 3))
+    print(add("a", "b"))
+  accepted:
+    - "5\nab"
+    - "5\nab\n"
+  explanation: "`add(2, 3)` returns `5`. `add(\"a\", \"b\")` returns the string `\"ab\"` because `+` on strings concatenates them. Same function, different types."
+  section: "1-def-basics"
+  sectionTitle: "Defining functions"
+
+- id: q12
+  type: predict-output
+  code: |
+    def greet(name, greeting="Hello"):
+        return greeting + ", " + name
+
+    print(greet("Ada"))
+    print(greet("Linus", "Hi"))
+    print(greet(greeting="Hey", name="Guido"))
+  accepted:
+    - "Hello, Ada\nHi, Linus\nHey, Guido"
+    - "Hello, Ada\nHi, Linus\nHey, Guido\n"
+  explanation: "First call uses the default greeting. Second passes both positionally. Third uses keyword arguments in a different order; Python matches by name, so it works fine."
+  section: "4-keyword-args"
+  sectionTitle: "Keyword arguments"
+
+- id: q13
+  type: predict-output
+  code: |
+    def f(x):
+        if x < 0:
+            return "negative"
+        return "non-negative"
+        print("after return")
+
+    print(f(-3))
+    print(f(5))
+  accepted:
+    - "negative\nnon-negative"
+    - "negative\nnon-negative\n"
+  explanation: "`return` exits the function immediately, so the `print(\"after return\")` line is unreachable and never runs. For `-3`, the first branch returns `\"negative\"`; for `5`, the second `return` fires."
+  section: "2-return"
+  sectionTitle: "return"
+
+- id: q14
+  type: predict-output
+  code: |
+    def make_list(value, target=[]):
+        target.append(value)
+        return target
+
+    print(make_list(1))
+    print(make_list(2))
+    print(make_list(3))
+  accepted:
+    - "[1]\n[1, 2]\n[1, 2, 3]"
+    - "[1]\n[1, 2]\n[1, 2, 3]\n"
+  explanation: "The mutable-default gotcha. The list `[]` is created once at function definition time and reused across every call, so each call appends to the same list. The fix is to default to `None` and create a fresh list inside."
+  section: "3-args-defaults"
+  sectionTitle: "Arguments and defaults"
+
+- id: q15
+  type: predict-output
+  code: |
+    x = 10
+
+    def show():
+        print(x)
+
+    show()
+    print(x)
+  accepted:
+    - "10\n10"
+    - "10\n10\n"
+  explanation: "Reading a global variable from inside a function is fine. `show` looks up `x`, doesn't find it locally, finds it in the surrounding module, and prints 10. The outer `print(x)` prints 10 too."
+  section: "5-scope"
+  sectionTitle: "Scope (the basics)"
+
+- id: q16
+  type: predict-output
+  code: |
+    def double(x):
+        x = x * 2
+        return x
+
+    n = 5
+    result = double(n)
+    print(result)
+    print(n)
+  accepted:
+    - "10\n5"
+    - "10\n5\n"
+  explanation: "`x` inside `double` is a local variable, distinct from the outer `n`. Reassigning `x` does not affect `n`. The function returns `10`; the outer `n` is still `5`."
+  section: "5-scope"
+  sectionTitle: "Scope (the basics)"
+
+- id: q17
+  type: predict-output
+  code: |
+    def noop():
+        pass
+
+    result = noop()
+    print(result)
+    print(result is None)
+  accepted:
+    - "None\nTrue"
+    - "None\nTrue\n"
+  explanation: "A function with no `return` returns `None` implicitly. `result` is `None`, printing it shows `None`, and `result is None` is `True`."
+  section: "2-return"
+  sectionTitle: "return"
+
+- id: q18
+  type: predict-output
+  code: |
+    def describe(name, age=0, city="unknown"):
+        return f"{name}, {age}, {city}"
+
+    print(describe("Ada"))
+    print(describe("Linus", city="Helsinki"))
+    print(describe("Guido", 67, "Amsterdam"))
+  accepted:
+    - "Ada, 0, unknown\nLinus, 0, Helsinki\nGuido, 67, Amsterdam"
+    - "Ada, 0, unknown\nLinus, 0, Helsinki\nGuido, 67, Amsterdam\n"
+  explanation: "First call uses both defaults. Second skips `age` (uses default 0) but sets `city` by keyword. Third uses all positional arguments."
+  section: "4-keyword-args"
+  sectionTitle: "Keyword arguments"
+
+- id: q19
+  type: fix-bug
+  prompt: "`average` should return the mean of two numbers but is returning the wrong value. Fix it."
+  starter: |
+    def average(a, b):
+        return a + b / 2
+  tests: |
+    def test_simple_integers():
+        assert average(4, 6) == 5
+    def test_both_zero():
+        assert average(0, 0) == 0
+    def test_negatives():
+        assert average(-4, -6) == -5
+    def test_floats():
+        assert abs(average(1.0, 2.0) - 1.5) < 1e-9
+  explanation: "Operator precedence bug. `a + b / 2` is parsed as `a + (b / 2)` because `/` binds tighter than `+`. You need parentheses: `return (a + b) / 2`. With `average(4, 6)` the buggy version returns `4 + 3 = 7`; the fixed version returns `5`."
+  section: "1-def-basics"
+  sectionTitle: "Defining functions"
+
+- id: q20
+  type: fix-bug
+  prompt: "`add_item` should add an item to a list and return the list. A fresh empty list should be used each time no list is provided, but the tests show items leaking between calls. Fix it."
+  starter: |
+    def add_item(item, items=[]):
+        items.append(item)
+        return items
+  tests: |
+    def test_single_item_default_list():
+        assert add_item(1) == [1]
+    def test_fresh_list_each_default_call():
+        add_item(1)
+        assert add_item(2) == [2]
+    def test_explicit_list_is_used():
+        result = add_item("x", ["a", "b"])
+        assert result == ["a", "b", "x"]
+  explanation: "Mutable default argument. The list `[]` is created once at function definition time and shared across all calls that don't pass `items`. Fix: use `None` as the sentinel and create a fresh list inside. `def add_item(item, items=None): if items is None: items = []; items.append(item); return items`."
+  section: "3-args-defaults"
+  sectionTitle: "Arguments and defaults"
+
+- id: q21
+  type: fix-bug
+  prompt: "`absolute` should return the absolute value of its input but returns the wrong answer for negative numbers. Fix it."
+  starter: |
+    def absolute(x):
+        if x < 0:
+            return -x
+        print(x)
+  tests: |
+    def test_positive():
+        assert absolute(5) == 5
+    def test_negative():
+        assert absolute(-7) == 7
+    def test_zero():
+        assert absolute(0) == 0
+  explanation: "The non-negative branch prints `x` instead of returning it, so it implicitly returns `None`. `absolute(5)` prints 5 and returns `None`, which fails the test. Fix: replace `print(x)` with `return x`."
+  section: "2-return"
+  sectionTitle: "return"
+
+- id: q22
+  type: fix-bug
+  prompt: "`counter` should return the count incremented by one each time it is called. Fix it so the tests pass — without using global state."
+  starter: |
+    count = 0
+
+    def counter():
+        count = count + 1
+        return count
+  tests: |
+    def test_first_call_returns_one():
+        assert counter(0) == 1
+    def test_increments_by_one():
+        assert counter(5) == 6
+    def test_works_on_negatives():
+        assert counter(-3) == -2
+  explanation: "The starter tries to mutate a global `count`, which raises `UnboundLocalError` because the assignment makes `count` local before it is read. The tests expect `counter` to take a parameter and return the incremented value — a pure function. Fix: `def counter(count): return count + 1` (and remove the global)."
+  section: "5-scope"
+  sectionTitle: "Scope (the basics)"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor these three nearly-identical blocks into a single function `rectangle_area(width, height)` with a docstring. Then replace each original block with a call to the new function. All tests must still pass."
+  starter: |
+    # Compute area of three rectangles
+    w1, h1 = 3, 4
+    area1 = w1 * h1
+
+    w2, h2 = 5, 6
+    area2 = w2 * h2
+
+    w3, h3 = 7, 8
+    area3 = w3 * h3
+  tests: |
+    def test_rectangle_area_basic():
+        assert rectangle_area(3, 4) == 12
+    def test_rectangle_area_square():
+        assert rectangle_area(5, 5) == 25
+    def test_rectangle_area_has_docstring():
+        assert rectangle_area.__doc__ is not None
+        assert len(rectangle_area.__doc__.strip()) > 0
+  explanation: "Extract the repeated `w * h` computation into a named function: `def rectangle_area(width, height): \"\"\"Return width * height.\"\"\" return width * height`. Then `area1 = rectangle_area(3, 4)` and so on. One definition, three reuses, with a docstring documenting the intent. Replacing duplicated expressions with a named function is the most common refactor in real code."
+  section: "1-def-basics"
+  sectionTitle: "Defining functions"
+
+- id: q24
+  type: refactor
+  prompt: "Refactor `greet` to take a default greeting of `\"Hello\"` and an optional `punctuation` parameter defaulting to `\"!\"`. Remove the three separate functions and replace them with one. All tests must still pass."
+  starter: |
+    def greet_hello(name):
+        return "Hello, " + name + "!"
+
+    def greet_hi(name):
+        return "Hi, " + name + "!"
+
+    def greet_hey(name):
+        return "Hey, " + name + "?"
+  tests: |
+    def test_default_greeting():
+        assert greet("Ada") == "Hello, Ada!"
+    def test_custom_greeting():
+        assert greet("Linus", greeting="Hi") == "Hi, Linus!"
+    def test_custom_greeting_and_punctuation():
+        assert greet("Guido", greeting="Hey", punctuation="?") == "Hey, Guido?"
+    def test_keyword_order_independent():
+        assert greet("Ada", punctuation=".", greeting="Hi") == "Hi, Ada."
+  explanation: "Collapse the three near-copies into one function with default values: `def greet(name, greeting=\"Hello\", punctuation=\"!\"): return greeting + \", \" + name + punctuation`. Default arguments remove the need for repeated variants, and keyword arguments let callers pick any combination without caring about position."
+  section: "4-keyword-args"
+  sectionTitle: "Keyword arguments"
+
+- id: q25
+  type: short-answer
+  question: "Why is it a bad idea to modify a global variable from inside a function, and what is the usual alternative?"
+  reference: "Modifying globals from inside a function creates action at a distance — the function's behaviour depends on, and changes, state that isn't visible in its signature. This makes the code hard to read (a caller can't tell by looking at `f(x)` that it also mutates some variable defined elsewhere), hard to test (tests have to set up and tear down global state), and prone to bugs like `UnboundLocalError` when Python decides the name is local. The usual alternative is to write pure functions: take everything you need as parameters, and return a new value instead of mutating outer state. The caller then decides what to do with the returned value, often with `x = f(x)`."
+  explanation: "Key points: (1) globals hide dependencies — the function's behaviour isn't described by its signature; (2) mutation makes testing and reasoning hard; (3) Python's scoping rule (assignment makes names local) also produces `UnboundLocalError` bugs; (4) the alternative is to take state as parameters and return new values. Bonus credit for mentioning that pure functions are easier to test and compose."
+  section: "5-scope"
+  sectionTitle: "Scope (the basics)"

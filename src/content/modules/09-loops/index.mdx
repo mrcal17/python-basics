@@ -1,0 +1,22 @@
+---
+kind: module
+title: "Loops"
+order: 9
+---
+
+Computers are patient. They will happily do the same thing a million times without getting bored, without getting tired, and without making a typo halfway through. That is, in fact, one of the main reasons we use them. But so far, every line of code you have written runs exactly once: Python reads it, does the thing, and moves on. To unlock the patient-million-times superpower, you need a new tool. That tool is the **loop**.
+
+A loop is a piece of code that tells Python to repeat an action. Instead of writing `print("hi")` fifty times, you write a loop that says "do this fifty times," and Python handles the rest. Instead of writing one `if` statement per item in a shopping cart, you write a loop that says "for each item in the cart, do this," and it scales automatically to carts with 3 items or 3,000 items. Loops are the step that turns a list of values from something you stare at into something your program can actually process.
+
+Python has two kinds of loop, and each is suited to a slightly different question:
+
+- **`for` loops** answer the question *"do this for each item in a collection"* or *"do this N times."* You use a `for` loop when you already know what you are looping over — a list, a string, a range of numbers.
+- **`while` loops** answer the question *"keep doing this until some condition changes."* You use a `while` loop when you do not know in advance how many iterations will be needed — you just know when to stop.
+
+Both loops share the same shape: a header line ending with a colon, followed by an indented **body** that runs once per iteration. The indentation is how Python knows which lines belong to the loop and which come after. This should feel familiar from `if` statements — the rule is the same.
+
+This module covers, in order: writing `for` loops over lists, strings, and ranges; the `range()` function and why it matters; `while` loops and how to avoid infinite ones; the `break` and `continue` keywords for controlling loop flow; two hugely useful helpers — `enumerate` and `zip` — for common looping patterns; and finally nested loops, where one loop lives inside another.
+
+Getting fluent with loops is one of the biggest level-ups in your whole Python education. Up to this point, your programs could only do a fixed, pre-planned amount of work. After this module, they can respond to any amount of data you throw at them. That shift — from "a recipe for one thing" to "a recipe for any number of things" — is what separates writing lines of Python from actually programming.
+
+Work through the sections below in order.

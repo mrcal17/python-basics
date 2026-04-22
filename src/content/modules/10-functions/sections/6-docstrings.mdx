@@ -1,0 +1,78 @@
+---
+kind: section
+title: "Docstrings"
+order: 6
+moduleSlug: "10-functions"
+---
+
+A function's name and its code tell Python *what to do*, but they don't tell a human *why the function exists* or *how to use it*. That is the job of a **docstring**: a short piece of documentation you write as the very first thing inside the function body, wrapped in triple quotes.
+
+## The basic shape
+
+A docstring is a string literal — usually a triple-quoted string — placed on the first line of the function's body:
+
+```python
+def area_circle(radius):
+    """Return the area of a circle with the given radius."""
+    return 3.14159 * radius * radius
+```
+
+Notice the position carefully: the docstring comes *after* the `def` line and *before* the first real line of code. It has to be the very first statement in the body, and it uses triple double-quotes by convention (`"""..."""`).
+
+Because it's a plain string that isn't assigned to anything, Python evaluates it and throws it away — from the perspective of the code, the docstring does nothing. But Python *does* stash the text away in a special attribute called `__doc__`, and that is what makes it useful.
+
+## Looking up documentation with `help()`
+
+Once a function has a docstring, anyone using your code can read the docs without opening the source file. The built-in `help()` function prints them:
+
+```python
+help(area_circle)
+```
+
+This prints something like:
+
+```
+Help on function area_circle in module __main__:
+
+area_circle(radius)
+    Return the area of a circle with the given radius.
+```
+
+If you are in an interactive Python session, the REPL supports `help()` directly. Most editors and IDEs will show the docstring in a tooltip when you hover over a function call. This is exactly how `help(print)` and `help(len)` work on built-in functions — the Python developers wrote docstrings too.
+
+## Multi-line docstrings
+
+For anything more complex than a one-liner, you can use a multi-line docstring. The convention is a short summary on the first line, then a blank line, then any extra details:
+
+```python
+def area_triangle(base, height):
+    """Return the area of a triangle.
+
+    The formula is (1/2) * base * height. Both inputs must be
+    non-negative numbers. Raises ValueError if either is negative.
+    """
+    if base < 0 or height < 0:
+        raise ValueError("base and height must be non-negative")
+    return 0.5 * base * height
+```
+
+The first line should stand on its own as a one-sentence summary — it's what shows up in short listings. The extra paragraphs add detail for readers who need it.
+
+## Why bother?
+
+It is tempting to skip docstrings on "simple" functions, especially ones you are writing just for yourself. Resist the temptation. A few reasons:
+
+- **Six months from now, you are a stranger to your own code.** What was obvious at the time of writing will be mysterious later. A one-line docstring is a message to your future self.
+- **Functions without docstrings are hard to use.** If someone uses your function by calling `help(my_func)` and gets a blank, they have to read the source to figure out what it does. That is a much bigger ask.
+- **Tools use them.** Editors show them on hover. Documentation generators (like Sphinx or pdoc) turn them into browsable websites. Automated tests can even run example code embedded in docstrings.
+
+A good rule of thumb: if a function is worth defining, it is worth writing one sentence about. You don't need prose — just enough to answer "what does this do, and what do the arguments mean?"
+
+## Docstrings vs comments
+
+Both use text to explain things, but they aren't interchangeable:
+
+- A **comment** (`# like this`) is for explaining something to a reader of the source code. It disappears when the code runs.
+- A **docstring** is for explaining a *function* (or class, or module) to a user of the code. It stays attached at runtime and is visible through `help()`.
+
+Use comments to explain *why* a line of code is doing something surprising. Use a docstring to tell callers *what the function does and how to use it*.

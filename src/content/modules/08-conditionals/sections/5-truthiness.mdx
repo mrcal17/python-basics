@@ -1,0 +1,93 @@
+---
+kind: section
+title: "Truthiness"
+order: 5
+moduleSlug: "08-conditionals"
+---
+
+In every example so far, the condition after `if` has been a comparison that evaluates to `True` or `False`. But Python has a more general rule: **any value** can be used as a condition. When you do, Python silently converts it to either true or false based on a set of built-in rules. The jargon for this is **truthiness**: a value that counts as true is called **truthy**, and a value that counts as false is called **falsy**.
+
+Here is the complete list of values that are **falsy** in Python:
+
+- `False` itself
+- `None`
+- The number zero in any numeric type: `0`, `0.0`
+- The empty string: `""`
+- The empty list: `[]`
+- The empty tuple: `()`
+- The empty dictionary: `{}`
+- The empty set: `set()`
+
+Everything else is truthy. That includes non-zero numbers (positive *or* negative — even `-1` is truthy), any non-empty string (even `"0"` or `" "`, which contain *something*), and any non-empty container. You can always check what a value will do in a condition by passing it to `bool()`:
+
+```python
+>>> bool(0)
+False
+>>> bool(1)
+True
+>>> bool(-5)       # negative numbers are truthy
+True
+>>> bool("")
+False
+>>> bool("hi")
+True
+>>> bool("0")      # a string containing "0" is still non-empty
+True
+>>> bool([])
+False
+>>> bool([0])      # a list containing one item, even a falsy one
+True
+>>> bool(None)
+False
+```
+
+**Why does this matter?** Because it lets you write conditions that read very naturally. Instead of writing out the full comparison every time, you can often say what you actually mean in fewer words.
+
+**The `if some_list:` idiom.** Suppose you have a list and you want to do something only if it contains any items. The verbose way to write that is:
+
+```python
+if len(my_list) > 0:
+    print("The list has items.")
+```
+
+But Python lets you do this instead:
+
+```python
+if my_list:
+    print("The list has items.")
+```
+
+Because an empty list is falsy and a non-empty list is truthy, `if my_list:` reads as "if `my_list` has anything in it" — and that is exactly what it means. This is considered the idiomatic way to check emptiness in Python. The same trick works for strings (`if name:` means "if `name` is not empty"), dictionaries, and any other container. Use it. Experienced Python code is full of this pattern, and knowing it makes you fluent.
+
+**The `if not some_list:` form.** If you want the opposite — "the list is empty" — just add `not`:
+
+```python
+if not my_list:
+    print("The list is empty.")
+```
+
+This is also idiomatic and is preferred over `if len(my_list) == 0:`.
+
+**A subtle pitfall: `0` versus `None`.** Sometimes truthiness is *too* forgiving. Imagine a function that returns a user's score, or `None` if the user does not exist:
+
+```python
+score = get_score(user)
+if score:
+    print("Score:", score)
+```
+
+Looks reasonable — but there is a trap. If the user exists but scored `0`, the condition `if score:` is `False` (because `0` is falsy), and the score message never prints. In this case, a real score of `0` and a missing user are **not** the same thing, but your code treats them identically. The fix is to check for `None` explicitly:
+
+```python
+if score is not None:
+    print("Score:", score)
+```
+
+This is why the check `if x is None:` (and its counterpart `if x is not None:`) exists as a distinct idiom. When you specifically want to ask "was a value provided?" — as opposed to "is the value truthy?" — use `is None` / `is not None`. Do not use `== None`; `is None` is the recommended form (the previous section covered why).
+
+**The rule of thumb.** Two idioms to memorize, because you will use them constantly:
+
+- `if container:` — "the container has at least one thing in it" (works for lists, strings, dicts, sets, tuples, and most custom collection types).
+- `if x is None:` / `if x is not None:` — "was this value left unset?" Use this when `0`, `""`, `[]`, or any other falsy-but-valid value should be treated differently from "nothing at all."
+
+Truthiness is one of those features that seems strange at first and then quietly becomes one of your favorite parts of the language. Once you trust it, your conditions become shorter, your code becomes more readable, and you spend less time writing out comparisons that add nothing.

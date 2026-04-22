@@ -1,0 +1,85 @@
+---
+kind: section
+title: "Creating and using instances"
+order: 4
+moduleSlug: "12-classes-basics"
+---
+
+To create an instance of a class, you call the class like a function, passing the arguments `__init__` expects (minus `self`, which Python fills in for you):
+
+```python
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+rex = Dog("Rex", "Labrador")
+buddy = Dog("Buddy", "Poodle")
+```
+
+`Dog("Rex", "Labrador")` is the expression that creates the new object. The result is assigned to `rex`. Under the hood Python is doing three things: allocating a blank new object, calling `__init__` on it with the arguments you passed, and giving you back the initialised object. You do not see those steps individually, and you never write `Dog.__init__(...)` by hand — you just call `Dog(...)` and Python does the work.
+
+## Every instance has its own attributes
+
+This is important: `rex` and `buddy` above are genuinely separate objects, each with its own copy of `name` and `breed`. Changing one does not affect the other:
+
+```python
+rex = Dog("Rex", "Labrador")
+buddy = Dog("Buddy", "Poodle")
+
+rex.name = "Rex Jr."
+print(rex.name)      # Rex Jr.
+print(buddy.name)    # Buddy  (unaffected)
+```
+
+If you create a thousand dogs, you get a thousand independent objects, each holding its own data. The class definition exists once, shared by all of them; the data lives on the individual instances.
+
+You can store instances in lists, dicts, sets, or any other container just like any other value:
+
+```python
+kennel = [Dog("Rex", "Labrador"), Dog("Buddy", "Poodle"), Dog("Lassie", "Collie")]
+
+for d in kennel:
+    print(d.name)
+```
+
+There is nothing special about how Python treats your own types in containers — a list of `Dog`s behaves exactly like a list of numbers or strings.
+
+## Comparing instances: the default is identity, not content
+
+Here is a surprise that trips up almost every beginner. When you compare two freshly-created instances with `==`, the default behaviour is **not** to compare their attributes. It is to compare whether they are literally the same object in memory:
+
+```python
+a = Dog("Rex", "Labrador")
+b = Dog("Rex", "Labrador")
+
+print(a == b)    # False  (!)
+print(a == a)    # True
+```
+
+Even though `a` and `b` have identical attributes, Python says they are not equal. Why? Because the class does not tell Python how to compare two `Dog` objects by their contents, so Python falls back on the only answer it always knows: "are you the same object?" `a` and `b` are two distinct objects, so the answer is `False`.
+
+This "compares by identity" default is the same thing as the `is` operator:
+
+```python
+print(a is b)    # False
+print(a is a)    # True
+```
+
+For most classes, that is not the behaviour you want. You would usually rather say "two dogs are equal if their names and breeds match." You can teach Python to do that by defining a dunder method called `__eq__` — but how to do that properly (and the hash invariants it carries with it) is a topic for the advanced course. For this module, just be aware of the default and do not be surprised when `==` gives you `False` on two lookalike instances.
+
+The small exception is `__repr__`, which you will meet in the last section of this module. It is the one dunder beyond `__init__` that is always worth defining right away.
+
+## Instances know their own class
+
+Every instance remembers which class made it. You can ask with `type()`, and you can check membership with `isinstance()`:
+
+```python
+rex = Dog("Rex", "Labrador")
+
+print(type(rex))              # <class '__main__.Dog'>
+print(isinstance(rex, Dog))   # True
+print(isinstance(rex, str))   # False
+```
+
+`isinstance(obj, SomeClass)` is the preferred tool when you want to branch on "is this thing a Dog?" in your code. You will see it everywhere in real Python codebases.

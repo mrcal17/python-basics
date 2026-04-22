@@ -1,0 +1,80 @@
+---
+kind: section
+title: "elif"
+order: 2
+moduleSlug: "08-conditionals"
+---
+
+Sometimes two branches are not enough. Suppose you are writing a program that gives a grade based on a score. There are five possible outcomes: A, B, C, D, or F. You could write it using only `if` and `else`, but it would get ugly fast. Python gives you a better tool: **`elif`**, which is short for "else if." It lets you chain several conditions together so that exactly one branch runs.
+
+```python
+score = 75
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+elif score >= 60:
+    print("D")
+else:
+    print("F")
+```
+
+Here is how Python evaluates this:
+
+1. It checks the first condition, `score >= 90`. If true, it runs that block and then skips *everything else* — no matter how many `elif` and `else` branches follow.
+2. If the first condition is false, Python moves on to the next `elif` and checks *its* condition. If that one is true, Python runs its block and skips the rest.
+3. Python keeps going down the chain until it finds a condition that is true.
+4. If none of the conditions are true, the final `else` block runs. The `else` at the end is optional — if you leave it off and none of the conditions match, nothing happens at all.
+
+For `score = 75`, Python checks `75 >= 90` (false), then `75 >= 80` (false), then `75 >= 70` (true) — so it prints `"C"` and stops. It does not continue checking `score >= 60`, even though that is also true. This is the key point: **only one branch of an `if`/`elif`/`else` chain ever runs.**
+
+**Order matters.** Because Python takes the first match, you have to write your conditions in the right order. Imagine we had written the grading code upside-down:
+
+```python
+score = 75
+if score >= 60:   # BUG: matches 75 too
+    print("D")
+elif score >= 70:
+    print("C")
+elif score >= 80:
+    print("B")
+```
+
+This is broken. For `score = 75`, Python would check `score >= 60` first, find it true, print `"D"`, and stop. The `elif` for "C" never even gets a chance. The rule for threshold checks like these is: **check the narrowest range first**. Start with the highest grade and work down, or start with the lowest and work up — just do not put a wider condition before a narrower one that is a subset of it.
+
+**`elif` versus nested `if`.** You might wonder why `elif` exists when you could just write nested `if` statements:
+
+```python
+# Using elif (clean)
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+else:
+    print("C or worse")
+
+# Using nested if (messy)
+if score >= 90:
+    print("A")
+else:
+    if score >= 80:
+        print("B")
+    else:
+        print("C or worse")
+```
+
+The two versions do exactly the same thing, but the second one drifts further to the right with every branch. Add a few more options and you end up with a staircase of indentation that is painful to read. `elif` exists precisely to flatten this staircase and keep related conditions at the same indentation level. Use `elif` whenever you have a chain of mutually exclusive options; reserve nested `if`s for when the second decision is logically *inside* the first one:
+
+```python
+if logged_in:
+    if is_admin:
+        print("Welcome, admin.")
+    else:
+        print("Welcome, user.")
+else:
+    print("Please log in.")
+```
+
+Here the nesting is appropriate: you only ask "are they an admin?" after you already know they are logged in. The two questions are not alternatives to each other; the second depends on the first. That is the test — if your branches are alternatives, use `elif`; if the second check only makes sense after the first, nest them.

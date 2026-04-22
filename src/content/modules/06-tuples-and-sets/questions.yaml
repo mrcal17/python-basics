@@ -1,0 +1,382 @@
+- id: q01
+  type: mcq
+  question: "Which of the following creates a tuple containing the single number 5?"
+  choices:
+    - "`(5)`"
+    - "`(5,)`"
+    - "`{5}`"
+    - "`[5]`"
+  answer: 1
+  explanation: "`(5)` is just the number 5 in grouping parentheses — Python treats it as an integer, not a tuple. A single-element tuple needs a trailing comma: `(5,)`. `{5}` is a set with one item, and `[5]` is a list with one item."
+  section: "1-tuples-intro"
+  sectionTitle: "Tuples: immutable lists"
+
+- id: q02
+  type: mcq
+  question: "What is the main difference between a list and a tuple?"
+  choices:
+    - "Lists can hold any type of value, but tuples can only hold numbers."
+    - "Tuples are mutable (changeable) and lists are immutable (frozen)."
+    - "Lists are mutable (changeable) and tuples are immutable (frozen)."
+    - "There is no difference — they are just two spellings for the same thing."
+  answer: 2
+  explanation: "Both collections are ordered sequences that can hold any mix of types. The defining difference is mutability: a list can be changed after creation (`.append`, item assignment, etc.), while a tuple cannot."
+  section: "1-tuples-intro"
+  sectionTitle: "Tuples: immutable lists"
+
+- id: q03
+  type: mcq
+  question: "How do you create an empty set in Python?"
+  choices:
+    - "`{}`"
+    - "`set()`"
+    - "`[]`"
+    - "`()`"
+  answer: 1
+  explanation: "`{}` is an empty dictionary, not an empty set — the curly-brace syntax was already taken by dicts. To make an empty set you must call the `set()` constructor. `[]` is a list and `()` is a tuple."
+  section: "3-sets-intro"
+  sectionTitle: "Sets: unique unordered collections"
+
+- id: q04
+  type: mcq
+  question: "Which operator gives you the **intersection** of two sets — the items they both contain?"
+  choices:
+    - "`|`"
+    - "`&`"
+    - "`-`"
+    - "`^`"
+  answer: 1
+  explanation: "`&` is intersection (items in both). `|` is union (items in either). `-` is difference (items in the left set but not the right). `^` is symmetric difference (items in exactly one of the two)."
+  section: "4-set-operations"
+  sectionTitle: "Set operations"
+
+- id: q05
+  type: mcq
+  question: "What is the difference between `set.remove(x)` and `set.discard(x)`?"
+  choices:
+    - "`.remove` removes all occurrences; `.discard` removes only the first one."
+    - "`.remove` raises `KeyError` if `x` is not in the set; `.discard` does nothing in that case."
+    - "`.remove` works on sets; `.discard` works on lists."
+    - "They are aliases for the same method."
+  answer: 1
+  explanation: "Both methods remove an item from a set. The only difference is how they handle a missing item: `.remove` raises `KeyError`, `.discard` silently does nothing. There is no concept of 'first occurrence' because sets do not have duplicates."
+  section: "3-sets-intro"
+  sectionTitle: "Sets: unique unordered collections"
+
+- id: q06
+  type: mcq
+  question: "Which collection should you reach for when you need to store an **ordered** group of values that will **not change** after it is built — like a `(latitude, longitude)` pair?"
+  choices:
+    - "list"
+    - "tuple"
+    - "set"
+    - "dict"
+  answer: 1
+  explanation: "A tuple is the right fit for a fixed-shape record: order is meaningful (position 0 is latitude, position 1 is longitude) and the values do not change. A list would allow unwanted modification; a set would lose the order and prevent duplicate values."
+  section: "5-when-each"
+  sectionTitle: "When to use tuple vs list vs set"
+
+- id: q07
+  type: mcq
+  question: "You have `names = [\"Ada\", \"Bo\", \"Ada\", \"Cid\", \"Bo\"]` and want the unique names. Which expression does this most cleanly?"
+  choices:
+    - "`list(names)`"
+    - "`tuple(names)`"
+    - "`set(names)`"
+    - "`sorted(names)`"
+  answer: 2
+  explanation: "Wrapping a list in `set(...)` automatically drops duplicates because a set cannot contain repeats. `list` and `tuple` just change the container type without removing duplicates. `sorted` only reorders."
+  section: "3-sets-intro"
+  sectionTitle: "Sets: unique unordered collections"
+
+- id: q08
+  type: mcq
+  question: "Given `a = {1, 2, 3}` and `b = {3, 4, 5}`, what is `a - b`?"
+  choices:
+    - "`{1, 2}`"
+    - "`{4, 5}`"
+    - "`{3}`"
+    - "`{1, 2, 4, 5}`"
+  answer: 0
+  explanation: "The difference `a - b` is 'items in `a` that are not in `b`.' The number `3` appears in both, so it is excluded; `1` and `2` are in `a` but not `b`, so they remain. Note that the operation is not symmetric: `b - a` would be `{4, 5}`."
+  section: "4-set-operations"
+  sectionTitle: "Set operations"
+
+- id: q09
+  type: mcq
+  question: "Why is `x in my_set` generally much faster than `x in my_list` for large collections?"
+  choices:
+    - "Sets keep their items sorted, so Python can binary-search."
+    - "Sets use hashing, which lets Python jump to where `x` would be almost instantly instead of scanning every item."
+    - "Lists are implemented in Python and sets in C."
+    - "There is no speed difference — they use the same algorithm."
+  answer: 1
+  explanation: "Sets (and dict keys) use hashing: Python computes a hash of `x` and jumps straight to the matching bucket. A list has no such index, so membership checks must scan the items one by one. This gap grows very large as the collection grows."
+  section: "3-sets-intro"
+  sectionTitle: "Sets: unique unordered collections"
+
+- id: q10
+  type: mcq
+  question: "Which of these is the idiomatic way to swap the values of `a` and `b` in Python?"
+  choices:
+    - "`temp = a; a = b; b = temp`"
+    - "`a, b = b, a`"
+    - "`swap(a, b)`"
+    - "`a = b; b = a`"
+  answer: 1
+  explanation: "Tuple unpacking makes swapping a one-liner: the right side `b, a` builds a tuple from the original values, then the left side unpacks it into `a` and `b`. The temp-variable version works too but is not idiomatic. The last option is a bug: by the time you assign to `b`, `a` already holds the new value."
+  section: "2-tuple-unpacking"
+  sectionTitle: "Tuple unpacking"
+
+- id: q11
+  type: predict-output
+  code: |
+    point = (3, 4)
+    print(point[0])
+    print(point[-1])
+    print(len(point))
+    print(4 in point)
+  accepted:
+    - "3\n4\n2\nTrue"
+    - "3\n4\n2\nTrue\n"
+  explanation: "Tuples support indexing (`point[0]` is 3), negative indices (`point[-1]` is the last item, 4), `len` (there are 2 items), and `in` (4 is one of the items, so `True`). Everything you know about reading items from a list works on a tuple."
+  section: "1-tuples-intro"
+  sectionTitle: "Tuples: immutable lists"
+
+- id: q12
+  type: predict-output
+  code: |
+    def min_max(numbers):
+        return min(numbers), max(numbers)
+
+    lo, hi = min_max([3, 1, 4, 1, 5, 9, 2, 6])
+    print(lo)
+    print(hi)
+  accepted:
+    - "1\n9"
+    - "1\n9\n"
+  explanation: "The function returns a single tuple `(1, 9)` (because `min([...])` is 1 and `max([...])` is 9). Tuple unpacking on the left side of `=` assigns 1 to `lo` and 9 to `hi`. Returning two things from a function and unpacking them at the call site is an extremely common Python pattern."
+  section: "2-tuple-unpacking"
+  sectionTitle: "Tuple unpacking"
+
+- id: q13
+  type: predict-output
+  code: |
+    a = {1, 2, 3, 4}
+    b = {3, 4, 5, 6}
+    print(sorted(a | b))
+    print(sorted(a & b))
+    print(sorted(a ^ b))
+  accepted:
+    - "[1, 2, 3, 4, 5, 6]\n[3, 4]\n[1, 2, 5, 6]"
+    - "[1, 2, 3, 4, 5, 6]\n[3, 4]\n[1, 2, 5, 6]\n"
+  explanation: "`a | b` is the union (everything in either set). `a & b` is the intersection (items in both). `a ^ b` is the symmetric difference (items in exactly one side — union minus intersection). Sorted into lists so the output is deterministic, since sets themselves do not have a guaranteed order."
+  section: "4-set-operations"
+  sectionTitle: "Set operations"
+
+- id: q14
+  type: predict-output
+  code: |
+    s = {1, 2, 2, 3, 3, 3, 4}
+    print(len(s))
+    s.add(2)
+    print(len(s))
+    s.discard(99)
+    print(len(s))
+  accepted:
+    - "4\n4\n4"
+    - "4\n4\n4\n"
+  explanation: "Creating the set from `{1, 2, 2, 3, 3, 3, 4}` drops duplicates, leaving `{1, 2, 3, 4}` with length 4. Adding `2` has no effect because it is already in the set. `.discard(99)` also does nothing (and does not raise) because 99 is not in the set. The length stays 4 throughout."
+  section: "3-sets-intro"
+  sectionTitle: "Sets: unique unordered collections"
+
+- id: q15
+  type: predict-output
+  code: |
+    pairs = [("alice", 90), ("bob", 85), ("carol", 92)]
+    top_name = ""
+    top_score = 0
+    for name, score in pairs:
+        if score > top_score:
+            top_score = score
+            top_name = name
+    print(top_name)
+    print(top_score)
+  accepted:
+    - "carol\n92"
+    - "carol\n92\n"
+  explanation: "The `for name, score in pairs:` line is tuple unpacking in a loop header: each item of `pairs` is a two-element tuple, so `name` and `score` are bound to the tuple's fields on each iteration. Carol has the highest score (92), so she wins the comparison loop."
+  section: "2-tuple-unpacking"
+  sectionTitle: "Tuple unpacking"
+
+- id: q16
+  type: predict-output
+  code: |
+    a = {1, 2, 3}
+    b = {2, 3, 4}
+    c = a | b
+    print(sorted(a))
+    print(sorted(b))
+    print(sorted(c))
+  accepted:
+    - "[1, 2, 3]\n[2, 3, 4]\n[1, 2, 3, 4]"
+    - "[1, 2, 3]\n[2, 3, 4]\n[1, 2, 3, 4]\n"
+  explanation: "The `|` operator returns a brand-new set; it does not modify `a` or `b`. So `a` is still `{1, 2, 3}`, `b` is still `{2, 3, 4}`, and `c` is the union `{1, 2, 3, 4}`. (They are sorted into lists here only so the printed output is predictable.)"
+  section: "4-set-operations"
+  sectionTitle: "Set operations"
+
+- id: q17
+  type: predict-output
+  code: |
+    x = (1, 2, 3)
+    print(type(x))
+    y = (1,)
+    print(type(y))
+    z = (1)
+    print(type(z))
+  accepted:
+    - "<class 'tuple'>\n<class 'tuple'>\n<class 'int'>"
+    - "<class 'tuple'>\n<class 'tuple'>\n<class 'int'>\n"
+  explanation: "`(1, 2, 3)` and `(1,)` are both tuples — the comma is what makes a tuple, not the parentheses. `(1)` is just the integer 1 in grouping parentheses, so its type is `int`. This is the single-element-tuple trap."
+  section: "1-tuples-intro"
+  sectionTitle: "Tuples: immutable lists"
+
+- id: q18
+  type: predict-output
+  code: |
+    small = {1, 2}
+    big = {1, 2, 3, 4}
+    print(small.issubset(big))
+    print(big.issuperset(small))
+    print(small.issuperset(big))
+  accepted:
+    - "True\nTrue\nFalse"
+    - "True\nTrue\nFalse\n"
+  explanation: "Every item of `small` is also in `big`, so `small.issubset(big)` is `True` and the mirror check `big.issuperset(small)` is also `True`. But `small` does NOT contain everything in `big` (it is missing 3 and 4), so `small.issuperset(big)` is `False`."
+  section: "4-set-operations"
+  sectionTitle: "Set operations"
+
+- id: q19
+  type: fix-bug
+  prompt: "The function `describe_point` is supposed to return both a label and the distance from the origin, and the caller wants to unpack them into two variables. The test fails — fix the function so the test passes."
+  starter: |
+    def describe_point(x, y):
+        distance = (x ** 2 + y ** 2) ** 0.5
+        label = f"Point({x}, {y})"
+        return label
+  tests: |
+    def test_unpacks_into_two():
+        label, distance = describe_point(3, 4)
+        assert label == "Point(3, 4)"
+        assert distance == 5.0
+  explanation: "The function is returning only the label, so unpacking into two variables on the caller's side raises `ValueError: too many values to unpack` (or similar). The fix is to return both values as a tuple: `return label, distance`. The comma is what makes it a tuple — `return label, distance` and `return (label, distance)` are equivalent."
+  section: "2-tuple-unpacking"
+  sectionTitle: "Tuple unpacking"
+
+- id: q20
+  type: fix-bug
+  prompt: "The function `shared_tags` is supposed to return the set of tags that appear in BOTH lists. The test fails — find and fix the bug."
+  starter: |
+    def shared_tags(tags_a, tags_b):
+        return set(tags_a) | set(tags_b)
+  tests: |
+    def test_shared_tags_basic():
+        a = ["python", "ml", "web"]
+        b = ["python", "web", "data"]
+        assert shared_tags(a, b) == {"python", "web"}
+    def test_shared_tags_none():
+        assert shared_tags(["a", "b"], ["c", "d"]) == set()
+    def test_shared_tags_all():
+        assert shared_tags(["x", "y"], ["y", "x"]) == {"x", "y"}
+  explanation: "The starter uses `|` (union), which returns every tag from either list. The requirement is intersection — the tags that are in BOTH — so the fix is to change the operator from `|` to `&`: `return set(tags_a) & set(tags_b)`."
+  section: "4-set-operations"
+  sectionTitle: "Set operations"
+
+- id: q21
+  type: fix-bug
+  prompt: "The function `make_empty_set` should return an empty set, but the test fails. Fix it."
+  starter: |
+    def make_empty_set():
+        return {}
+  tests: |
+    def test_returns_set():
+        assert isinstance(make_empty_set(), set)
+    def test_is_empty():
+        assert len(make_empty_set()) == 0
+    def test_can_add_after():
+        s = make_empty_set()
+        s.add(1)
+        assert s == {1}
+  explanation: "`{}` is not an empty set — it is an empty dictionary. The fix is to use the `set()` constructor instead: `return set()`. This is the single most famous gotcha with Python sets, and it is worth committing to memory."
+  section: "3-sets-intro"
+  sectionTitle: "Sets: unique unordered collections"
+
+- id: q22
+  type: fix-bug
+  prompt: "The function `first_and_last` is supposed to return a tuple of the first and last items of a list. The test fails — fix it."
+  starter: |
+    def first_and_last(items):
+        return (items[0])
+  tests: |
+    def test_basic():
+        assert first_and_last([1, 2, 3, 4]) == (1, 4)
+    def test_two_items():
+        assert first_and_last(["a", "b"]) == ("a", "b")
+    def test_is_tuple():
+        assert isinstance(first_and_last([10, 20, 30]), tuple)
+  explanation: "The starter returns `(items[0])`, which is just the first item wrapped in grouping parentheses — not a tuple at all. A tuple needs at least one comma. The fix is `return items[0], items[-1]` (or equivalently `return (items[0], items[-1])`). Remember: the comma makes a tuple, not the brackets."
+  section: "1-tuples-intro"
+  sectionTitle: "Tuples: immutable lists"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor `unique_count` to use a set instead of a list. The existing implementation works but is slow because `in` on a list has to scan every item. All tests must continue to pass."
+  starter: |
+    def unique_count(items):
+        seen = []
+        for x in items:
+            if x not in seen:
+                seen.append(x)
+        return len(seen)
+  tests: |
+    def test_empty():
+        assert unique_count([]) == 0
+    def test_all_unique():
+        assert unique_count([1, 2, 3]) == 3
+    def test_with_duplicates():
+        assert unique_count([1, 2, 1, 3, 2, 1]) == 3
+    def test_strings():
+        assert unique_count(["a", "b", "a", "c", "b"]) == 3
+  explanation: "Any time you find yourself building a 'seen' list with `if x not in seen: seen.append(x)`, reach for a set. Two clean versions: `return len(set(items))` (the one-liner) or build it explicitly — `seen = set(); for x in items: seen.add(x); return len(seen)`. The one-liner is idiomatic; both are O(n) instead of the O(n^2) of the list-based version."
+  section: "5-when-each"
+  sectionTitle: "When to use tuple vs list vs set"
+
+- id: q24
+  type: refactor
+  prompt: "Refactor `iter_with_index` so it uses `enumerate` and tuple unpacking in the `for` loop header, instead of tracking an index variable by hand. All tests must continue to pass."
+  starter: |
+    def iter_with_index(items):
+        result = []
+        i = 0
+        for x in items:
+            result.append((i, x))
+            i += 1
+        return result
+  tests: |
+    def test_basic():
+        assert iter_with_index(["a", "b", "c"]) == [(0, "a"), (1, "b"), (2, "c")]
+    def test_empty():
+        assert iter_with_index([]) == []
+    def test_ints():
+        assert iter_with_index([10, 20]) == [(0, 10), (1, 20)]
+  explanation: "`enumerate` pairs each item with its index, yielding `(index, item)` tuples. Combined with unpacking in the loop header, the function collapses to three lines: `result = []; for i, x in enumerate(items): result.append((i, x)); return result`. Or even one line with a list comprehension: `return [(i, x) for i, x in enumerate(items)]` — equivalently `return list(enumerate(items))`."
+  section: "2-tuple-unpacking"
+  sectionTitle: "Tuple unpacking"
+
+- id: q25
+  type: short-answer
+  question: "You need to store 50,000 valid API keys and check very often whether an incoming request's key is among them. Explain why a **set** is a better choice than a **list** here, and mention what would go wrong if you used a tuple instead."
+  reference: "A set is the right collection because membership testing (`key in valid_keys`) uses hashing: Python computes a hash of the incoming key and jumps straight to the matching bucket, which stays fast even at 50,000 keys or 5 million. Checking membership in a list requires scanning items one at a time, so every failed lookup has to walk through all 50,000 keys — far too slow to do on every request. A tuple has the same problem as a list for this purpose (membership is a linear scan), and on top of that you cannot add or remove keys once it is built. Sets also automatically drop any duplicate keys you accidentally add, which is a nice bonus."
+  explanation: "Good answers should touch on: (1) sets use hashing, so `in` is near-constant time regardless of size; (2) lists and tuples have to scan linearly, which gets slow as the collection grows; (3) the workload here is 'many membership checks,' which is exactly what sets are optimized for; (4) bonus points for mentioning that sets also deduplicate automatically or that tuples are immutable which makes updates inconvenient."
+  section: "5-when-each"
+  sectionTitle: "When to use tuple vs list vs set"

@@ -1,0 +1,85 @@
+---
+kind: section
+title: "Scope (the basics)"
+order: 5
+moduleSlug: "10-functions"
+---
+
+When you create a variable inside a function, where does it live? Does it exist after the function finishes? Can it see variables from outside? The rules that answer these questions are collectively called **scope**, and getting the basics straight now will save you a lot of confusion later.
+
+## Variables inside a function are local
+
+A variable you create inside a function is **local** to that function. It exists only while the function is running, and it can't be seen from outside:
+
+```python
+def calculate():
+    result = 42
+    print(result)
+
+calculate()         # 42
+print(result)       # NameError: name 'result' is not defined
+```
+
+`result` is created when `calculate()` runs and destroyed when `calculate()` finishes. The outer `print(result)` runs in a completely different world where `result` was never defined, so Python raises a `NameError`.
+
+This is a *feature*, not an accident. Every function is its own little sandbox. You can reuse variable names like `x`, `i`, `temp`, or `total` inside many different functions without any of them stepping on each other. A bug in one function's local variables can't mysteriously corrupt another function's variables.
+
+## Parameters are local too
+
+Parameters behave exactly the same way. They are just local variables that get their initial values from the caller:
+
+```python
+def double(x):
+    x = x * 2
+    return x
+
+n = 5
+print(double(n))    # 10
+print(n)            # 5  — the outer n is untouched
+```
+
+Inside `double`, the parameter `x` is a fresh local variable. Reassigning `x = x * 2` only changes `double`'s local `x`; the outer `n` doesn't move. When the function returns `10`, we print that, but `n` out in the main program is still `5`.
+
+## Functions can read outer variables
+
+There is one asymmetry to be aware of. While variables created *inside* a function don't leak out, a function *can* read variables from the surrounding program — variables that exist at the **module level**, often called **global variables**:
+
+```python
+pi = 3.14159
+
+def area_circle(radius):
+    return pi * radius * radius   # reads the global 'pi'
+
+print(area_circle(2))    # 12.56636
+```
+
+When Python looks up the name `pi` inside `area_circle`, it first checks the function's local variables, doesn't find it, then looks at the surrounding module, and finds `pi` there. This is how built-in functions like `print` and `len` are visible inside every function you write — Python looks outward until it finds the name.
+
+## Reading globals is fine; *assigning* to them is a trap
+
+Here is where beginners trip. Reading an outer variable from inside a function is ordinary and safe. But as soon as you try to **assign** to a name inside a function, Python treats that name as a new local variable, even if a variable with the same name exists outside.
+
+```python
+count = 0
+
+def increment():
+    count = count + 1    # UnboundLocalError
+
+increment()
+```
+
+That raises `UnboundLocalError: local variable 'count' referenced before assignment`. Why? Because the assignment `count = ...` makes Python decide that `count` is a local variable inside `increment`. The right-hand side then tries to read that local `count` before it has been given a value, and the function crashes.
+
+There is a way to tell Python "I really do mean the outer one" (the `global` keyword), but for a beginner the much better rule is: **don't modify global state from inside a function**. Instead, take it as a parameter and return a new value:
+
+```python
+def increment(count):
+    return count + 1
+
+count = 0
+count = increment(count)
+count = increment(count)
+print(count)    # 2
+```
+
+Functions that only use their parameters and their own local variables are easier to read, easier to test, and much less likely to bite you with spooky action at a distance. Keep it that way.

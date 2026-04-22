@@ -1,0 +1,95 @@
+---
+kind: section
+title: "Sets: unique unordered collections"
+order: 3
+moduleSlug: "06-tuples-and-sets"
+---
+
+A **set** is Python's built-in collection for holding a group of **unique** values where the **order does not matter**. If you have ever had a list and thought "I just want the unique items" or "I want to quickly check whether something is in here," a set is the tool you want.
+
+### Creating a set
+
+A set is written with curly brackets and commas, just like you would write one out on paper in a math class:
+
+```python
+fruits = {"apple", "banana", "cherry"}
+numbers = {1, 2, 3, 4, 5}
+```
+
+The two defining features show up right away. First, the items have **no order** — if you print a set you might see them in any order, and that order may change between Python runs:
+
+```python
+print({"apple", "banana", "cherry"})
+# could print {'banana', 'cherry', 'apple'} or any other order
+```
+
+Second, **duplicates are silently dropped**. If you try to create a set with repeated items, you just get one of each:
+
+```python
+numbers = {1, 2, 2, 3, 3, 3}
+print(numbers)  # {1, 2, 3}
+```
+
+This is why sets are the natural fix for the "remove duplicates" problem. Wrapping a list in `set(...)` gives you the unique items:
+
+```python
+words = ["yes", "no", "yes", "maybe", "no", "yes"]
+unique = set(words)
+print(unique)  # {'yes', 'no', 'maybe'}
+```
+
+### The empty-set trap
+
+There is one piece of syntax you have to memorize, because it is genuinely confusing the first time. **An empty set is not written `{}`.** The symbol `{}` in Python means an empty **dictionary**, because dictionaries got to the curly-brace syntax first. To create an empty set, you must call `set()`:
+
+```python
+empty_set = set()       # correct — empty set
+empty_dict = {}         # NOT a set — this is an empty dictionary!
+
+print(type(empty_set))  # <class 'set'>
+print(type(empty_dict)) # <class 'dict'>
+```
+
+This catches almost every beginner at least once. When in doubt, use `set()` for an empty set and `{}` only for an empty dict.
+
+### Adding and removing items
+
+Sets are **mutable** — unlike tuples, you can change them after creating them. The three methods you will use most often are `.add`, `.remove`, and `.discard`:
+
+```python
+fruits = {"apple", "banana"}
+
+fruits.add("cherry")       # add one item
+print(fruits)              # {'apple', 'banana', 'cherry'}
+
+fruits.add("apple")        # already there — no effect, no error
+print(fruits)              # {'apple', 'banana', 'cherry'}
+
+fruits.remove("banana")    # remove an item
+print(fruits)              # {'apple', 'cherry'}
+
+fruits.remove("pineapple") # KeyError — "pineapple" is not in the set
+
+fruits.discard("pineapple")# no error — discard is silent if the item is missing
+print(fruits)              # {'apple', 'cherry'}
+```
+
+The difference between `.remove` and `.discard` is just about errors: `.remove` complains if the item is not there, `.discard` does not. Use whichever fits the situation — `.discard` is a good default when you are not sure the item is in the set.
+
+### Membership is fast
+
+One of the most important practical reasons to use a set is that the `in` operator is extremely fast on sets, regardless of how big the set is. For lists, checking `x in my_list` has to walk through the list looking for a match. For sets, Python uses a clever storage trick (called **hashing**) that lets it find the answer almost instantly — even on a set with a million items:
+
+```python
+huge_list = list(range(1_000_000))
+huge_set = set(huge_list)
+
+999_999 in huge_list  # slow — Python walks through the list
+999_999 in huge_set   # near-instant — Python hashes and jumps
+```
+
+If your program does a lot of "is this thing in that collection?" checks, a set is almost always the right choice.
+
+### What can go into a set?
+
+Only **immutable** values can go into a set — so numbers, strings, and tuples are fine, but lists cannot be set items because they can change. This has a matching consequence: a set cannot contain other sets (sets are mutable), but it can contain tuples. You will not run into this limit often, but when you do the error message is usually `TypeError: unhashable type`, and "the item is mutable" is almost always the reason.

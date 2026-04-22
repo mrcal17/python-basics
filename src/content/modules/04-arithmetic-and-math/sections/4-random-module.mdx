@@ -1,0 +1,65 @@
+---
+kind: section
+title: "The random module"
+order: 4
+moduleSlug: "04-arithmetic-and-math"
+---
+
+Sometimes you want Python to make a choice for you — shuffle a deck of cards, pick a winner, flip a coin, generate a test password. That is what the **random module** is for. Just like the math module, you pull it in with an `import`:
+
+```python
+import random
+```
+
+Here are the four functions that will cover almost everything you ever need.
+
+## `random.random()` — a float between 0 and 1
+
+```python
+random.random()   # 0.6394267984578837  (or any other value in [0.0, 1.0))
+random.random()   # 0.02501856844083832
+```
+
+`random.random()` returns a float that is at least `0.0` and strictly less than `1.0`. It is the raw material from which all the other random functions are built. If you need a random float in some other range, you can scale it: `random.random() * 100` gives a value in `[0.0, 100.0)`.
+
+## `random.randint(a, b)` — a whole number in a range
+
+```python
+random.randint(1, 6)   # a number from 1 to 6, inclusive of both ends
+random.randint(0, 1)   # either 0 or 1 (a coin flip)
+```
+
+Unlike most ranges in Python, `random.randint` is **inclusive on both ends**. `random.randint(1, 6)` can return any of 1, 2, 3, 4, 5, or 6. That makes it perfect for simulating dice and similar situations where the endpoints are valid answers.
+
+## `random.choice(list)` — pick one item
+
+```python
+colors = ["red", "green", "blue", "yellow"]
+random.choice(colors)   # e.g. "blue"
+```
+
+Give `random.choice` any list (or other sequence) and it returns one of its items, picked uniformly at random. It works on strings too (which are sequences of characters), so `random.choice("abcdef")` gives you a random letter.
+
+## `random.shuffle(list)` — rearrange a list
+
+```python
+deck = ["A", "2", "3", "4", "5"]
+random.shuffle(deck)
+deck   # e.g. ["3", "A", "5", "2", "4"]
+```
+
+`random.shuffle` shuffles the list **in place**, meaning it rearranges the original list rather than returning a new one. Notice the function call does not return anything useful — you look at the list afterwards to see the new order.
+
+## `random.seed(n)` — reproducible randomness
+
+Sometimes you want randomness that is *the same every time you run the program* — typically for testing, or to make an example in a tutorial behave predictably. That is what `random.seed` is for:
+
+```python
+random.seed(42)
+random.randint(1, 100)   # 82 — and every run will give 82 after this seed
+random.randint(1, 100)   # 15 — then this
+```
+
+The number you pass to `seed` can be anything you like; what matters is that the same seed produces the same sequence of "random" values. If you call `random.seed` with no argument (or do not call it at all), Python uses the current time, so every run is different.
+
+> **Note:** Python's `random` module is *not* suitable for anything security-related — passwords, cryptographic keys, session tokens. For those, use the `secrets` module instead. For learning, simulations, games, and data shuffling, `random` is exactly what you want.

@@ -1,0 +1,84 @@
+---
+kind: section
+title: "Comparison operators"
+order: 3
+moduleSlug: "08-conditionals"
+---
+
+A condition is usually a comparison — a question like "is `x` greater than 10?" or "is the name the same as what the user typed?" Python has six built-in comparison operators, and they are the same ones you learned in school, with two small twists.
+
+| Operator | Meaning                  | Example             |
+|----------|--------------------------|---------------------|
+| `==`     | equal to                 | `x == 5`            |
+| `!=`     | not equal to             | `name != "admin"`   |
+| `<`      | less than                | `age < 18`          |
+| `>`      | greater than             | `score > 90`        |
+| `<=`     | less than or equal to    | `temp <= 32`        |
+| `>=`     | greater than or equal to | `tries >= 3`        |
+
+Every comparison returns either `True` or `False`. You can try them out directly in the REPL:
+
+```python
+>>> 5 == 5
+True
+>>> 5 == 6
+False
+>>> 3 != 3
+False
+>>> 10 > 2
+True
+>>> 2.5 <= 2.5
+True
+```
+
+**The first twist: `=` versus `==`.** In Python, a single `=` means *assign a value*, while a double `==` means *compare two values*. These are very different:
+
+```python
+x = 5       # assignment: sets x to 5
+x == 5      # comparison: asks whether x equals 5 (returns True)
+```
+
+A common beginner mistake is writing `if x = 5:` when you mean `if x == 5:`. Python will catch this one with a `SyntaxError`, because `=` is not allowed inside an `if` condition. Still, train yourself early: **one equals sign for storing, two for asking.**
+
+**Comparisons work on strings too.** String equality compares the characters:
+
+```python
+>>> "hello" == "hello"
+True
+>>> "hello" == "Hello"
+False
+>>> "apple" < "banana"
+True
+```
+
+String comparisons with `<` and `>` use **alphabetical order**, but with a catch — it is actually based on each character's Unicode code point. For plain English words this lines up with the dictionary, but uppercase letters come before lowercase letters (`"Z" < "a"` is `True`), and digits come before letters. For real-world sorting of user-facing text, use `sorted()` with a key function rather than relying on raw `<`/`>`.
+
+**Chaining comparisons.** Python lets you write ranges very naturally:
+
+```python
+age = 25
+if 18 <= age <= 65:
+    print("Working age.")
+```
+
+That middle line reads almost like math: "18 less-than-or-equal-to `age` less-than-or-equal-to 65." Python evaluates this exactly the way you would expect — it checks both `18 <= age` and `age <= 65` and returns true only if both are true. Most other languages do not allow this and you have to write `18 <= age and age <= 65` manually. In Python, either form works, but the chained version is preferred for simple ranges.
+
+**The second twist: `==` versus `is`.** Python has two different "equality" operators, and the distinction is subtle but important:
+
+- `==` checks **equality of value** — do these two things represent the same thing?
+- `is` checks **identity** — are these two names pointing to the exact same object in memory?
+
+For most day-to-day comparisons you want `==`. Two separate lists that happen to have the same contents are **equal** but not **identical**:
+
+```python
+>>> a = [1, 2, 3]
+>>> b = [1, 2, 3]
+>>> a == b
+True
+>>> a is b
+False
+```
+
+They are two different lists; they just happen to contain the same values. If you wrote `b = a` instead, then `a` and `b` would point at the same list, and `a is b` would be `True`.
+
+The time you actually want `is` is when comparing to `None`. The preferred way to check whether a value is `None` is `if x is None:`, not `if x == None:`. The first form is faster, cannot be fooled by a class that customizes `==`, and is universally recommended by the Python style guide. Remember this one rule and you will get `is` right in the vast majority of cases: **use `is` for `None`, `True`, and `False`; use `==` for everything else.**

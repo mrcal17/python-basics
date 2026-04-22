@@ -1,0 +1,93 @@
+---
+kind: section
+title: "break and continue"
+order: 4
+moduleSlug: "09-loops"
+---
+
+By default, a loop runs its body once for each item, start to finish. Most of the time that is exactly what you want. But sometimes you want to **bail out early** the moment you find what you are looking for, or **skip an item** without doing the rest of the body. Python gives you two keywords for these jobs: `break` and `continue`.
+
+## break exits the loop immediately
+
+`break` means "stop looping, right now, and move on to whatever comes after the loop." It is most useful when you are searching for something:
+
+```python
+numbers = [4, 11, 2, 9, 7, 3]
+
+for n in numbers:
+    if n > 10:
+        print(f"Found one: {n}")
+        break
+    print(f"Checking {n}...")
+
+print("done")
+```
+
+Output:
+
+```
+Checking 4...
+Found one: 11
+done
+```
+
+Notice that once we hit `11`, the loop ends immediately. We never checked `2`, `9`, `7`, or `3`, even though they were still waiting in the list. `break` exits the loop right there and jumps to the line *after* the loop body. `print("done")` runs because it is outside the loop.
+
+`break` also works in `while` loops, where it is often used to escape from a loop whose condition alone is not convenient to write:
+
+```python
+while True:
+    answer = input("Type 'quit' to exit: ")
+    if answer == "quit":
+        break
+    print(f"You typed: {answer}")
+```
+
+The loop header here is `while True:`, which normally would be an infinite loop. `break` is what makes it finite: the loop runs forever *until* we explicitly break out. This is a common and readable pattern when the stopping condition is checked deep inside the body.
+
+## continue skips to the next iteration
+
+`continue` is subtler. It means "skip the rest of this iteration's body, but keep the loop going." It is useful when you want to filter out certain items without breaking the loop's flow:
+
+```python
+for n in range(1, 11):
+    if n % 2 == 0:
+        continue
+    print(n)
+```
+
+Output:
+
+```
+1
+3
+5
+7
+9
+```
+
+Here is how it reads. For each `n` from `1` to `10`, we check if `n` is even. If it is, we `continue` — skipping the `print(n)` below and going back to the top of the loop for the next `n`. If it is odd, `continue` does not fire and we fall through to `print(n)`. Net result: only the odd numbers print.
+
+You could have written the same thing with an `if` statement instead:
+
+```python
+for n in range(1, 11):
+    if n % 2 != 0:
+        print(n)
+```
+
+Both are valid. `continue` tends to shine when there are several conditions to filter on, or when the body of the loop is long — using `continue` lets you dispatch each filter at the top of the body ("not this one — skip!"), leaving the main work below without a pyramid of nested `if`s.
+
+## break only exits the nearest loop
+
+If you have loops inside loops (more on that later in this module), a `break` exits only the *innermost* loop that contains it. Everything outside that one keeps running normally. The same rule applies to `continue` — it only affects the loop it is directly inside.
+
+## Good taste with break and continue
+
+`break` and `continue` are powerful, and like any powerful tool they can be overused. A couple of guidelines:
+
+- Reach for `break` when the loop is a **search** — you are looking for something and want to stop as soon as you find it.
+- Reach for `continue` when you want to **skip** certain items without nesting a lot of `if` logic.
+- If your loop has several `break`s and `continue`s tangled together, consider rewriting it. A loop whose control flow jumps around in three places is hard to read.
+
+Used in moderation, these two keywords make loops much cleaner. Used excessively, they turn loops into spaghetti.

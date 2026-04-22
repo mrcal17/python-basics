@@ -1,0 +1,76 @@
+---
+kind: section
+title: "Your own modules"
+order: 2
+moduleSlug: "13-modules-imports"
+---
+
+There is nothing magical about `math` or `random` or any other module you've imported so far. They are just Python files. And the best news in this whole module: **any `.py` file you write is a module too.** The moment you save a file, you can import it from another file sitting next to it.
+
+Suppose you have two files in the same folder:
+
+```
+my_project/
+    helpers.py
+    main.py
+```
+
+Inside `helpers.py` you've written a couple of functions:
+
+```python
+# helpers.py
+def greet(name):
+    return f"Hello, {name}!"
+
+def shout(text):
+    return text.upper() + "!"
+
+PI = 3.14159
+```
+
+Now from `main.py` — which lives in the same folder — you can reach into `helpers.py` with exactly the same `import` syntax you've been using all along:
+
+```python
+# main.py
+import helpers
+
+print(helpers.greet("Ada"))    # Hello, Ada!
+print(helpers.shout("wow"))    # WOW!
+print(helpers.PI)              # 3.14159
+```
+
+Notice what you write: `import helpers`, not `import helpers.py`. The file is called `helpers.py`, but the **module name** is just `helpers` — the filename without the `.py` extension. Python looks for a file called `helpers.py` and loads it when you write that `import`.
+
+## How Python finds your module
+
+When you write `import helpers`, Python searches for a file called `helpers.py` in a list of places. The first place it checks is **the same folder as the script you're running**. That's why the example above works: `main.py` is being run, and `helpers.py` is right next to it.
+
+This means module imports are, by default, folder-relative. If you move `main.py` to a different folder and try to run it, `import helpers` will fail — Python will look next to the new location of `main.py` and won't find `helpers.py` there.
+
+For now, keep it simple: put your files in the same folder. Larger projects have ways to organize modules into sub-folders (called **packages**), but you don't need that yet.
+
+## `from ... import ...` with your own modules
+
+The `from` form works exactly the same way with your own files as with standard-library modules:
+
+```python
+# main.py
+from helpers import greet, shout
+
+print(greet("Ada"))     # Hello, Ada!
+print(shout("wow"))     # WOW!
+```
+
+You can also alias them, import just one name, or grab several at once — all the rules from the previous section apply.
+
+## Why bother splitting code into files?
+
+When your program is 20 lines long, one file is obviously fine. When it's 2,000 lines, one file is obviously awful. Somewhere in between, you start wanting to group related pieces together: all your date-handling functions in `dates.py`, all your file-reading functions in `io_utils.py`, all your user-interface code in `ui.py`. Then your main script imports from each of them.
+
+This is not just tidiness. Splitting code into modules makes it easier to:
+
+- **Read** — a reader can scan the imports at the top of a file and know what worlds it interacts with.
+- **Reuse** — a function in `dates.py` can be imported by five different scripts without being copy-pasted.
+- **Test** — you can test `dates.py` in isolation, without running your whole program.
+
+You won't feel the pressure until your programs get bigger, but it's worth getting comfortable with the mechanics now. Every real Python project, from a 100-line script to a library like `requests`, is a collection of modules importing each other.

@@ -1,0 +1,70 @@
+---
+kind: section
+title: "input()"
+order: 2
+moduleSlug: "11-input-output"
+---
+
+To ask the user a question and wait for an answer, Python gives you a built-in function called `input()`. It works like this: you call `input` with a prompt string, Python prints that string and then pauses the program. The person at the keyboard types something and presses Enter, and whatever they typed comes back as the return value.
+
+```python
+name = input("What's your name? ")
+print(f"Hello, {name}!")
+```
+
+If you run this script and type `Ada` then press Enter, the program prints `Hello, Ada!`. While `input()` is waiting, your program is frozen — it will not do anything else until the user presses Enter.
+
+A small style note: it is polite to end the prompt with a space so the cursor appears one character after the question mark, not glued right up against it. Notice the space at the end of `"What's your name? "` above.
+
+## The return value is **always** a string
+
+This is the one thing about `input()` that trips up every beginner at least once. No matter what the user types, the value that comes back is a **string**. Even if they type `42`, you get back the three-character string `"42"`, not the number `42`.
+
+```python
+age = input("How old are you? ")
+print(age + 1)   # TypeError: can only concatenate str (not "int") to str
+```
+
+The error message is a little cryptic the first time you see it, but the meaning is: you tried to add the number `1` to the string `"30"`, and Python refuses to guess which kind of addition you meant.
+
+## Converting input to a number
+
+The fix is to **convert** the string to the type you want, using the type-conversion functions you met in Module 2:
+
+```python
+age_text = input("How old are you? ")
+age = int(age_text)
+print(f"Next year you will be {age + 1}.")
+```
+
+Or, more compactly, do the conversion in the same line as the call:
+
+```python
+age = int(input("How old are you? "))
+print(f"Next year you will be {age + 1}.")
+```
+
+For numbers with a decimal point, use `float()` instead:
+
+```python
+price = float(input("Price: "))
+print(f"With tax: ${price * 1.08:.2f}")
+```
+
+## What if the user types something that is not a number?
+
+If you call `int("abc")`, Python raises a `ValueError` and your program crashes. For now, just assume the user types something reasonable; in a later module we will cover error handling (`try` / `except`) so you can catch bad input politely. The key thing to remember for now is the mental model:
+
+- `input(prompt)` always returns a `str`.
+- If you need a number, wrap it in `int(...)` or `float(...)`.
+
+## A complete little example
+
+```python
+name = input("What's your name? ")
+year = int(input("What year were you born? "))
+age_this_year = 2026 - year
+print(f"Hi {name}, you turn {age_this_year} this year.")
+```
+
+Run that in your own terminal and answer the two prompts. This is your first properly **interactive** Python program — it asks a question, reacts to the answer, and produces output tailored to whoever is running it.

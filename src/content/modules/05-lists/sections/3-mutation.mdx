@@ -1,0 +1,108 @@
+---
+kind: section
+title: "Modifying lists"
+order: 3
+moduleSlug: "05-lists"
+---
+
+Lists are **mutable**, which means you can change them after they are created. This section covers the main ways to do that: adding items, removing items, and replacing items.
+
+### Adding items
+
+**`.append(x)` — add one item to the end.** This is the single most common list operation:
+
+```python
+shopping = []
+shopping.append("milk")
+shopping.append("bread")
+shopping.append("eggs")
+print(shopping)   # ['milk', 'bread', 'eggs']
+```
+
+Notice that `.append` returns nothing — it modifies the list **in place**. Writing `shopping = shopping.append("milk")` is a classic beginner mistake that sets `shopping` to `None`.
+
+**`.insert(i, x)` — add an item at a specific position.** If you want the new item somewhere other than the end:
+
+```python
+shopping = ["milk", "bread", "eggs"]
+shopping.insert(0, "butter")
+print(shopping)   # ['butter', 'milk', 'bread', 'eggs']
+```
+
+The first argument is the index the new item will have after insertion; everything at that index and beyond shifts one to the right. `shopping.insert(0, x)` adds at the beginning; `shopping.insert(len(shopping), x)` is equivalent to `.append(x)`.
+
+**`.extend(other)` — add every item from another list.** If you have a whole list of new items, `.extend` adds them one by one:
+
+```python
+shopping = ["milk", "bread"]
+more = ["eggs", "butter"]
+shopping.extend(more)
+print(shopping)   # ['milk', 'bread', 'eggs', 'butter']
+```
+
+This is different from `.append(more)`, which would add the *list itself* as a single nested item, giving `['milk', 'bread', ['eggs', 'butter']]`.
+
+### Removing items
+
+**`.remove(x)` — remove the first occurrence of a value.** You give it the value, not the index:
+
+```python
+shopping = ["milk", "bread", "eggs", "bread"]
+shopping.remove("bread")
+print(shopping)   # ['milk', 'eggs', 'bread']   only the first "bread" went
+```
+
+If the value isn't in the list, `.remove` raises a `ValueError`.
+
+**`.pop()` — remove and return the last item.** Useful when you want to both take the item out *and* use it:
+
+```python
+stack = [1, 2, 3, 4]
+last = stack.pop()
+print(last)     # 4
+print(stack)    # [1, 2, 3]
+```
+
+**`.pop(i)` — remove and return the item at index `i`:**
+
+```python
+nums = [10, 20, 30, 40]
+second = nums.pop(1)
+print(second)   # 20
+print(nums)     # [10, 30, 40]
+```
+
+**`del lst[i]` — remove an item by index without returning it.** This is a Python statement (not a method). Use it when you don't need the removed value:
+
+```python
+nums = [10, 20, 30, 40]
+del nums[0]
+print(nums)     # [20, 30, 40]
+```
+
+You can also `del` a slice, which removes a range of items: `del nums[1:3]`.
+
+### Replacing items
+
+To replace an item, assign into its index:
+
+```python
+fruits = ["apple", "banana", "cherry"]
+fruits[1] = "blueberry"
+print(fruits)   # ['apple', 'blueberry', 'cherry']
+```
+
+The old value is dropped and the new one takes its place. The list stays the same length.
+
+### A quick summary table
+
+| Goal | Syntax |
+|---|---|
+| Add to end | `lst.append(x)` |
+| Add at index `i` | `lst.insert(i, x)` |
+| Add every item from another list | `lst.extend(other)` |
+| Remove first matching value | `lst.remove(x)` |
+| Remove and return last | `lst.pop()` |
+| Remove and return at index `i` | `lst.pop(i)` |
+| Remove at index `i` (no return) | `del lst[i]` |
+| Replace at index `i` | `lst[i] = new_value` |

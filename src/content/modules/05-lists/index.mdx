@@ -1,0 +1,30 @@
+---
+kind: module
+title: "Lists"
+order: 5
+---
+
+So far in this course you have worked with single values: one number, one string, one `True` or `False`. But real programs almost always need to keep track of **many** values at once — a grocery list, the scores in a game, the lines of a file, the names of the students in a class. Python's main tool for this job is the **list**.
+
+A list is an **ordered, changeable collection of items**. Let's unpack those three words, because each one matters:
+
+- **Collection** — a list holds many values inside a single variable. Instead of writing `score1`, `score2`, `score3`, you write one `scores` and put everything in it.
+- **Ordered** — the items in a list stay in the order you put them in. The first item is at position 0, the second at position 1, and so on. Order is stable; Python will not shuffle your list behind your back.
+- **Changeable** — once you have a list, you can add new items, remove old ones, or replace an item with a different value. This "changeability" has a proper name in programming: **mutable**. Lists are mutable. (Strings and numbers, which you have already met, are **immutable** — you cannot change them in place.)
+
+You create a list by writing values inside square brackets, separated by commas:
+
+```python
+fruits = ["apple", "banana", "cherry"]
+scores = [87, 92, 71, 100]
+mixed = ["hello", 42, True, 3.14]
+empty = []
+```
+
+Notice that the values in `mixed` are different types. Python is fine with that. A list is a general-purpose container — it does not care whether the items are all the same kind.
+
+Lists are the workhorse collection of Python. You will use them in nearly every program you write. Reading a file? You usually end up with a list of lines. Collecting user input? Often a list. Tracking game state, storing records, batching up work to do — lists, lists, lists. Because of how central they are, Python gives them a rich set of operations: you can index into them, slice them, loop over them, ask for their length, sort them, check whether something is in them, and a dozen more things besides. This module walks through those operations one at a time.
+
+Becoming fluent with lists is one of the biggest single jumps you can make as a beginning Python programmer. Most of the programs you want to write are really just "do something to every item in a list," dressed up in different clothes. Once this module clicks, you will suddenly find that a lot of real-world problems become writable.
+
+Use the table of contents below to work through each section in order.

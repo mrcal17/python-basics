@@ -1,0 +1,145 @@
+---
+kind: section
+title: "datetime (a deeper look)"
+order: 4
+moduleSlug: "13-modules-imports"
+---
+
+Dates and times come up in almost every program you'll ever write. A blog post has a published date. A chat message has a timestamp. A billing system has due dates. Python's `datetime` module is how you represent, compare, format, and parse these values. It's worth spending a bit more time on it than the other modules in the tour.
+
+The module is called `datetime`, and **inside it** is a class also called `datetime`. That double-naming trips everyone up at first. The line you'll see most often is:
+
+```python
+from datetime import datetime
+```
+
+Read that as "from the `datetime` module, import the `datetime` class."
+
+## Getting the current moment
+
+```python
+from datetime import datetime
+
+now = datetime.now()
+print(now)         # 2024-03-15 14:23:09.541821
+print(now.year)    # 2024
+print(now.month)   # 3
+print(now.day)     # 15
+print(now.hour)    # 14
+```
+
+`datetime.now()` returns a `datetime` object that represents *the exact moment you called it*. The object has attributes for year, month, day, hour, minute, second, and microsecond.
+
+## Building a specific date
+
+When you want a specific date, call `datetime` like a constructor:
+
+```python
+from datetime import datetime
+
+birthday = datetime(1990, 7, 4)           # year, month, day
+meeting  = datetime(2024, 12, 1, 14, 30)  # year, month, day, hour, minute
+
+print(birthday)   # 1990-07-04 00:00:00
+print(meeting)    # 2024-12-01 14:30:00
+```
+
+The arguments go in descending order of size: year, month, day, hour, minute, second. Hour onward are optional and default to `0`.
+
+## Arithmetic with `timedelta`
+
+To add or subtract time, use `timedelta` — a duration, as opposed to a moment.
+
+```python
+from datetime import datetime, timedelta
+
+now = datetime.now()
+tomorrow = now + timedelta(days=1)
+next_week = now + timedelta(weeks=1)
+in_an_hour = now + timedelta(hours=1)
+
+print(tomorrow)
+print(next_week)
+print(in_an_hour)
+```
+
+Subtracting two `datetime` objects gives you a `timedelta`:
+
+```python
+from datetime import datetime
+
+start = datetime(2024, 1, 1)
+end = datetime(2024, 12, 31)
+gap = end - start
+print(gap)         # 365 days, 0:00:00
+print(gap.days)    # 365
+```
+
+## Formatting with `strftime`
+
+When you want to turn a `datetime` into a readable string, use `strftime` ("string format time"). You pass a format string full of `%` codes, each of which is replaced with a piece of the date.
+
+```python
+from datetime import datetime
+
+now = datetime(2024, 3, 15, 14, 23)
+print(now.strftime("%Y-%m-%d"))             # 2024-03-15
+print(now.strftime("%B %d, %Y"))            # March 15, 2024
+print(now.strftime("%I:%M %p"))             # 02:23 PM
+print(now.strftime("%A, %d %B %Y"))         # Friday, 15 March 2024
+```
+
+The most common codes:
+
+- `%Y` — four-digit year (`2024`)
+- `%m` — two-digit month (`03`)
+- `%d` — two-digit day (`15`)
+- `%H` — hour, 24-hour clock (`14`)
+- `%I` — hour, 12-hour clock (`02`)
+- `%M` — minute (`23`)
+- `%S` — second (`09`)
+- `%p` — `AM` or `PM`
+- `%A` — full weekday name (`Friday`)
+- `%B` — full month name (`March`)
+
+You don't need to memorize them. Look them up when you need them.
+
+## Parsing with `strptime`
+
+The reverse operation — turning a string into a `datetime` — is `strptime` ("string parse time"). You give it the string **and** a format string that describes what the string looks like.
+
+```python
+from datetime import datetime
+
+s = "2024-03-15"
+dt = datetime.strptime(s, "%Y-%m-%d")
+print(dt)          # 2024-03-15 00:00:00
+print(dt.year)     # 2024
+
+s2 = "March 15, 2024 at 2:23 PM"
+dt2 = datetime.strptime(s2, "%B %d, %Y at %I:%M %p")
+print(dt2)         # 2024-03-15 14:23:00
+```
+
+The format string has to match the input exactly. If the string has a space where you wrote a dash, parsing fails with `ValueError`.
+
+## A quick mnemonic
+
+- `strftime` — **f**ormat a datetime into a string (you have the datetime, you want a string).
+- `strptime` — **p**arse a string into a datetime (you have a string, you want a datetime).
+
+You'll mix them up. Everybody does. Just remember: `f` = format (output), `p` = parse (input).
+
+## `date` versus `datetime`
+
+There's also a `date` class (no time of day) for when you only care about the calendar:
+
+```python
+from datetime import date
+
+today = date.today()
+print(today)        # 2024-03-15
+print(today.year)   # 2024
+```
+
+For most real-world programs, `datetime` is what you want. Use `date` only when the time-of-day genuinely has no meaning — for example, somebody's birthday.

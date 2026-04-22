@@ -1,0 +1,104 @@
+---
+kind: section
+title: "Nested lists and common gotchas"
+order: 6
+moduleSlug: "05-lists"
+---
+
+Lists can contain anything — including **other lists**. A list of lists is often called a **nested list** or a **2D list**, and it's how Python represents things like a game board, a spreadsheet, a matrix of numbers, or a table of records.
+
+### Making a 2D list
+
+Write one list, with each row being another list inside it:
+
+```python
+grid = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+]
+```
+
+You index into it with **two** sets of square brackets: the first picks a row, the second picks a cell in that row:
+
+```python
+print(grid[0])     # [1, 2, 3]   — the whole first row
+print(grid[0][2])  # 3            — row 0, column 2
+print(grid[2][0])  # 7            — row 2, column 0
+```
+
+Read `grid[0][2]` as "of the list `grid`, take item 0 (which is a list), then of *that* list take item 2."
+
+You can also loop over a nested list with nested `for` loops:
+
+```python
+for row in grid:
+    for value in row:
+        print(value, end=" ")
+    print()
+```
+
+The inner `for` walks the cells in a row; the outer `for` walks the rows.
+
+### The `[[]] * 3` trap
+
+Here is the most infamous gotcha with nested lists. Suppose you want a 3x3 grid filled with zeros. You might try:
+
+```python
+grid = [[0, 0, 0]] * 3
+print(grid)    # [[0, 0, 0], [0, 0, 0], [0, 0, 0]]   — looks right!
+```
+
+But the moment you try to change a single cell, something bizarre happens:
+
+```python
+grid[0][0] = 99
+print(grid)    # [[99, 0, 0], [99, 0, 0], [99, 0, 0]]   — all rows changed!
+```
+
+Why? Because `[[0, 0, 0]] * 3` did not create three separate rows. It created **one** inner list `[0, 0, 0]` and then built an outer list containing three references to that *same* inner list. When you change "row 0," you are changing the one and only inner list — and rows 1 and 2 are looking at that exact same list.
+
+This is the same aliasing issue from section 5, but hidden one level deeper. Remember: `lst * n` repeats the **references**, not the values. For immutable items like numbers and strings you never notice because you can't mutate them anyway — but for mutable items like lists, the shared-reference behavior bites.
+
+The safe way to make a 2D grid is to build each row separately. The cleanest way is a tiny bit of syntax called a **list comprehension**:
+
+```python
+grid = [[0, 0, 0] for _ in range(3)]
+```
+
+This creates a fresh `[0, 0, 0]` for each of the three rows. Now changing one row leaves the others alone.
+
+### List comprehensions: a preview
+
+A **list comprehension** is a compact way to build a list by describing what you want item-by-item. The general shape is:
+
+```python
+[expression for variable in iterable]
+```
+
+Three examples to give you a feel for the syntax:
+
+```python
+squares = [n * n for n in range(5)]
+print(squares)    # [0, 1, 4, 9, 16]
+
+uppercased = [word.upper() for word in ["hi", "there"]]
+print(uppercased) # ['HI', 'THERE']
+
+evens = [n for n in range(10) if n % 2 == 0]
+print(evens)      # [0, 2, 4, 6, 8]
+```
+
+Each of these could be written as a `for` loop that appends to a list. The comprehension just spells it in one line. They are used constantly in Python, and there is a whole advanced course module dedicated to them. For the beginner course, it is enough to recognize the syntax when you see it and know that `[expr for x in things]` means "build a new list by evaluating `expr` for each `x` in `things`." You can always translate one back to a `for` loop if the compact form feels confusing — they do the same work.
+
+### Other common gotchas to keep in mind
+
+A quick round-up of the most frequent beginner surprises from this whole module:
+
+- **`lst.append(x)` returns `None`.** Writing `lst = lst.append(x)` is a bug. The method modifies the list in place.
+- **`b = a` is not a copy.** Use `a.copy()` or `a[:]` if you want an independent list.
+- **Slicing is half-open.** `lst[1:4]` gives indices 1, 2, 3 — not 1, 2, 3, 4.
+- **Indices start at 0.** The first item is `lst[0]`.
+- **`lst.sort()` returns `None`; `sorted(lst)` returns a new list.** Easy to mix up.
+
+Internalize these five and most beginner-list bugs will never bite you.

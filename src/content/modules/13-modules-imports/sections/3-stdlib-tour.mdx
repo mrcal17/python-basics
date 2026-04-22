@@ -1,0 +1,113 @@
+---
+kind: section
+title: "Standard library tour"
+order: 3
+moduleSlug: "13-modules-imports"
+---
+
+Python's standard library — the set of modules that ship with Python itself — is enormous. People joke that Python comes with "batteries included," meaning you rarely need to install anything extra for common tasks. This section is a quick, tasting-menu tour of seven modules you will reach for constantly. We'll show one or two useful things from each. Most of them have dozens more features; the official docs are the full menu.
+
+## `math`
+
+Mathematical functions and constants that go beyond what the `+`, `-`, `*`, `/` operators give you.
+
+```python
+import math
+
+print(math.sqrt(16))        # 4.0
+print(math.pi)              # 3.141592653589793
+print(math.floor(3.9))      # 3
+print(math.ceil(3.1))       # 4
+```
+
+## `random`
+
+Generating random numbers and making random choices.
+
+```python
+import random
+
+print(random.randint(1, 10))           # a random integer from 1 to 10 (inclusive)
+print(random.choice(["a", "b", "c"]))  # picks one element at random
+```
+
+## `datetime`
+
+Working with dates and times. The next section dives deeper; for now:
+
+```python
+from datetime import datetime
+
+now = datetime.now()
+print(now)          # 2024-03-15 14:23:09.541821
+print(now.year)     # 2024
+```
+
+## `os`
+
+Interacting with the operating system — environment variables, the current working directory, starting subprocesses.
+
+```python
+import os
+
+print(os.getcwd())            # path to the folder you're running in
+print(os.environ.get("PATH")) # the PATH environment variable
+```
+
+## `pathlib`
+
+The modern way to work with file paths. `Path` objects know which operating system they're on, so you don't have to worry about forward slashes versus backslashes.
+
+```python
+from pathlib import Path
+
+p = Path("data") / "users.txt"
+print(p)              # data/users.txt  (or data\users.txt on Windows)
+print(p.exists())     # True or False
+print(p.suffix)       # .txt
+```
+
+The `/` operator on a `Path` joins path segments. This is much cleaner than string concatenation (`"data/" + "users.txt"`), which breaks on Windows and forgets to handle missing separators.
+
+## `json`
+
+Reading and writing JSON — the standard text format for data on the web.
+
+```python
+import json
+
+data = {"name": "Ada", "score": 95}
+text = json.dumps(data)         # convert Python -> JSON string
+print(text)                     # {"name": "Ada", "score": 95}
+
+back = json.loads(text)         # convert JSON string -> Python
+print(back["name"])             # Ada
+```
+
+Remember: `dumps` = dump to **s**tring, `loads` = load from **s**tring. (There are also `dump` and `load` — no `s` — that work with files directly.)
+
+## `collections`
+
+A few specialized container types that go beyond `list`, `tuple`, `dict`, and `set`. Two favourites:
+
+```python
+from collections import Counter, defaultdict
+
+# Counter: count occurrences in any iterable
+votes = ["yes", "no", "yes", "yes", "no"]
+print(Counter(votes))         # Counter({'yes': 3, 'no': 2})
+
+# defaultdict: a dict that auto-creates missing values
+groups = defaultdict(list)
+groups["fruit"].append("apple")    # no KeyError, no manual setup
+groups["fruit"].append("pear")
+print(groups["fruit"])             # ['apple', 'pear']
+```
+
+`Counter` and `defaultdict` replace ten-line patterns you'd otherwise write by hand. Whenever you find yourself writing `if key not in d: d[key] = []`, reach for `defaultdict(list)` instead.
+
+## The takeaway
+
+Don't memorize any of this. The point is to build a rough mental index: "I think the standard library has something for random stuff," "I think file paths are in `pathlib`." When you need a tool, a quick search will give you the exact name. Over time, you'll remember the ones you use most.
+
+Every module on this page has a detailed page in the official [Python docs](https://docs.python.org/3/library/). Bookmark it. It's the single most useful reference in the language.

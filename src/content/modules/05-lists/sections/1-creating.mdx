@@ -1,0 +1,67 @@
+---
+kind: section
+title: "Creating lists"
+order: 1
+moduleSlug: "05-lists"
+---
+
+There are three common ways to create a list in Python. Let's see each one.
+
+**1. Empty list with `[]`.** If you know you want a list but don't have any items yet, start with an empty pair of square brackets:
+
+```python
+shopping = []
+print(shopping)   # []
+print(len(shopping))  # 0
+```
+
+An empty list has no items and a length of zero. You will usually fill it up a bit later in your program with `.append()`, which you'll meet in section 3.
+
+**2. List with items listed inside.** If you already know the values, just write them inside the brackets separated by commas:
+
+```python
+numbers = [1, 2, 3, 4, 5]
+names = ["Alice", "Bob", "Charlie"]
+flags = [True, False, True]
+```
+
+The values can be of any type, and they can even be mixed:
+
+```python
+mixed = ["hello", 42, True, 3.14]
+```
+
+**3. Built from another sequence with `list(...)`.** The built-in function `list(...)` takes something iterable (a range, a string, another list, etc.) and turns it into a fresh list:
+
+```python
+digits = list(range(5))
+print(digits)   # [0, 1, 2, 3, 4]
+
+letters = list("abc")
+print(letters)  # ['a', 'b', 'c']
+```
+
+Recall that `range(5)` produces the numbers 0 through 4. Wrapping it in `list(...)` collects those numbers into an actual list object you can see and work with. This pattern — `list(range(n))` — is how you quickly make a list of consecutive integers.
+
+### The `[x] * 3` shortcut (and a warning)
+
+Python lets you repeat a list using the `*` operator, which is handy for creating a list pre-filled with the same starting value:
+
+```python
+zeros = [0] * 5
+print(zeros)   # [0, 0, 0, 0, 0]
+
+blanks = [""] * 3
+print(blanks)  # ['', '', '']
+```
+
+This is perfectly safe when the repeated item is a simple, **immutable** value like a number, string, or `True`/`False`. But there is a trap waiting for you when the repeated item is a mutable value, like another list:
+
+```python
+grid = [[]] * 3
+print(grid)        # [[], [], []]   looks fine...
+grid[0].append("x")
+print(grid)        # [['x'], ['x'], ['x']]  uh oh!
+```
+
+All three "rows" changed, because `[[]] * 3` did not create three separate empty lists — it created one empty list and put three references to the **same** list into the outer list. We'll come back to this in section 6, which is specifically about nested lists and their gotchas. For now, the rule of thumb is: `[x] * n` is safe for simple values, risky for containers.

@@ -1,0 +1,100 @@
+---
+kind: section
+title: "Common methods"
+order: 4
+moduleSlug: "07-dictionaries"
+---
+
+Dictionaries come with a handful of built-in **methods** — little functions attached to the dictionary that answer common questions. The three you will use constantly are `.keys()`, `.values()`, and `.items()`. Each one gives you back a different "view" of the dictionary's contents.
+
+### `.keys()` — just the keys
+
+The `.keys()` method gives you back every key in the dictionary:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+print(ages.keys())
+# dict_keys(['Ada', 'Linus', 'Grace'])
+```
+
+The odd-looking `dict_keys([...])` wrapper is Python's way of telling you that this is a **view object** — a live window onto the dictionary's keys rather than a brand-new list. You can loop over it, check membership with `in`, or ask for its length, just like a list:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+for name in ages.keys():
+    print(name)
+# Ada
+# Linus
+# Grace
+
+print(len(ages.keys()))    # 3
+print("Ada" in ages.keys())  # True
+```
+
+If for some reason you need a real list, you can convert it with `list(ages.keys())`. Most of the time you will not need to, because the view works fine for looping and checking.
+
+**Tip:** if you loop straight over the dictionary itself (`for name in ages`), you get the keys — so `ages.keys()` is rarely written in a `for` loop. It is handier when you want to grab them for a separate use, like `list(ages.keys())` or `sorted(ages.keys())`.
+
+### `.values()` — just the values
+
+The `.values()` method gives you back every value:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+print(ages.values())
+# dict_values([36, 54, 85])
+
+for age in ages.values():
+    print(age)
+# 36
+# 54
+# 85
+```
+
+Like `.keys()`, this is a view object. It is useful when you do not care about the labels — you just want to do something with the numbers (or strings, or whatever the values are):
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+print(sum(ages.values()))       # 175 — total of all ages
+print(max(ages.values()))       # 85
+print(min(ages.values()))       # 36
+```
+
+Notice that `sum`, `max`, and `min` do not care whether they are handed a list, a view, or a tuple — they happily work with any of them.
+
+### `.items()` — key and value together
+
+The most useful of the three is `.items()`, which gives you back **pairs** of `(key, value)`:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+print(ages.items())
+# dict_items([('Ada', 36), ('Linus', 54), ('Grace', 85)])
+```
+
+Each element is a tuple containing the key and the value side by side. This is what you use when you need both pieces at once in a loop:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+for name, age in ages.items():
+    print(f"{name} is {age} years old.")
+# Ada is 36 years old.
+# Linus is 54 years old.
+# Grace is 85 years old.
+```
+
+The line `for name, age in ages.items():` unpacks each tuple into two variables — `name` gets the key, `age` gets the value — so the loop body can use both. You will use this pattern constantly.
+
+### A note on view objects
+
+"View object" sounds fancy, but all it means is: these methods do not make a copy of the dictionary's contents. They give you a lightweight window. If the dictionary changes, the view changes with it:
+
+```python
+ages = {"Ada": 36}
+keys = ages.keys()
+print(list(keys))        # ['Ada']
+ages["Grace"] = 85
+print(list(keys))        # ['Ada', 'Grace']  — the view reflects the change!
+```
+
+For a beginner this rarely matters — you usually loop over the view once and move on. But it is worth knowing so you are not surprised later.

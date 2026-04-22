@@ -1,0 +1,400 @@
+- id: q01
+  type: mcq
+  question: "Which of the following is NOT a valid way to create a dictionary in Python?"
+  choices:
+    - "`d = {}`"
+    - "`d = {\"a\": 1, \"b\": 2}`"
+    - "`d = dict(a=1, b=2)`"
+    - "`d = [\"a\": 1, \"b\": 2]`"
+  answer: 3
+  explanation: "Square brackets `[...]` create a **list**, not a dictionary, and lists do not use `key: value` syntax. The three valid forms are an empty dict with `{}`, the braces-with-pairs form `{\"a\": 1, ...}`, and the `dict()` function with keyword arguments."
+  section: "1-creating"
+  sectionTitle: "Creating dictionaries"
+
+- id: q02
+  type: mcq
+  question: "Which of these cannot be used as a dictionary key?"
+  choices:
+    - "The string `\"hello\"`"
+    - "The number `42`"
+    - "The tuple `(1, 2)`"
+    - "The list `[1, 2]`"
+  answer: 3
+  explanation: "Dictionary keys must be **immutable**. Strings, numbers, and tuples (of immutable things) are all immutable. A list is mutable — you can append to it or change its contents — so Python refuses to use it as a key and will raise `TypeError: unhashable type: 'list'`."
+  section: "1-creating"
+  sectionTitle: "Creating dictionaries"
+
+- id: q03
+  type: mcq
+  question: "Given `d = {\"a\": 1, \"b\": 2}`, what happens when you evaluate `d[\"c\"]`?"
+  choices:
+    - "It returns `None` because the key is missing."
+    - "It returns `0` as a default."
+    - "It raises a `KeyError` because the key is not in the dictionary."
+    - "It silently adds `\"c\"` to the dictionary with value `None`."
+  answer: 2
+  explanation: "Square-bracket lookup with a missing key raises `KeyError`. It does not silently return `None`, add the key, or pick a default. If you want a safe lookup that does not crash, use `d.get(\"c\")` or check membership with `\"c\" in d` first."
+  section: "2-access"
+  sectionTitle: "Access and assignment"
+
+- id: q04
+  type: mcq
+  question: "What does `d.get(\"x\", 0)` return if `\"x\"` is not a key in `d`?"
+  choices:
+    - "`None`"
+    - "`0`"
+    - "`KeyError`"
+    - "It raises `TypeError` because `get()` only accepts one argument."
+  answer: 1
+  explanation: "The second argument to `.get()` is the **default** — the value to return if the key is missing. With `\"x\"` not in `d`, `get()` returns `0` instead of raising. Note that `get()` does not add the default to the dictionary; it just hands it back."
+  section: "3-get-in"
+  sectionTitle: "get() and in"
+
+- id: q05
+  type: mcq
+  question: "Given `ages = {\"Ada\": 36, \"Linus\": 54}`, what does `36 in ages` return?"
+  choices:
+    - "`True` — `36` is a value in the dictionary."
+    - "`False` — `in` checks keys, not values."
+    - "`KeyError`"
+    - "`TypeError`"
+  answer: 1
+  explanation: "The `in` operator on a dictionary checks **keys**, not values. `36` is a value, not a key, so `36 in ages` is `False`. To check values, use `36 in ages.values()`."
+  section: "3-get-in"
+  sectionTitle: "get() and in"
+
+- id: q06
+  type: mcq
+  question: "What does `d.items()` return for `d = {\"a\": 1, \"b\": 2}`?"
+  choices:
+    - "A list of keys: `[\"a\", \"b\"]`"
+    - "A list of values: `[1, 2]`"
+    - "A view of `(key, value)` pairs, which you can loop over with two variables: `for k, v in d.items()`."
+    - "A string representation of the dictionary."
+  answer: 2
+  explanation: "`.items()` returns a view of `(key, value)` tuples — `dict_items([('a', 1), ('b', 2)])`. The common idiom is to unpack each pair with two loop variables: `for k, v in d.items()`."
+  section: "4-methods"
+  sectionTitle: "Common methods"
+
+- id: q07
+  type: mcq
+  question: "Which of these is the idiomatic way to loop over just the keys of a dictionary `d`?"
+  choices:
+    - "`for key in d.keys():`"
+    - "`for key in d:`"
+    - "`for key in d.items():`"
+    - "`for key in list(d):`"
+  answer: 1
+  explanation: "Writing `for key in d:` is the standard idiom — looping over a dictionary directly gives you its keys. Both `for key in d.keys():` and `for key in list(d):` work and give the same result, but the shorter form is preferred by Python programmers."
+  section: "5-iteration"
+  sectionTitle: "Iterating dictionaries"
+
+- id: q08
+  type: mcq
+  question: "Since Python 3.7, in what order do you iterate over a dictionary?"
+  choices:
+    - "In alphabetical order of the keys."
+    - "In the order the keys were originally inserted."
+    - "In a random order that can change between runs."
+    - "In the order of the values, smallest first."
+  answer: 1
+  explanation: "Since Python 3.7, dictionaries are guaranteed to preserve **insertion order**. If you want a different order (like alphabetical by key), you have to ask for it explicitly, e.g. with `for key in sorted(d):`."
+  section: "5-iteration"
+  sectionTitle: "Iterating dictionaries"
+
+- id: q09
+  type: mcq
+  question: "Given `users = {\"Ada\": {\"age\": 36}}`, how do you get Ada's age?"
+  choices:
+    - "`users[\"Ada\", \"age\"]`"
+    - "`users[\"Ada\"][\"age\"]`"
+    - "`users.Ada.age`"
+    - "`users.get(\"Ada.age\")`"
+  answer: 1
+  explanation: "For a nested dictionary, chain the square-bracket lookups: `users[\"Ada\"]` returns the inner dictionary, and `[\"age\"]` then looks up that inner dictionary's key. Python does not use dot notation for dict keys — that is reserved for attribute access on objects."
+  section: "6-nested"
+  sectionTitle: "Nested dictionaries"
+
+- id: q10
+  type: mcq
+  question: "What does `len(d)` return for `d = {\"a\": 1, \"b\": 2, \"c\": 3}`?"
+  choices:
+    - "`6`, counting keys and values separately."
+    - "`3`, the number of key-value pairs."
+    - "`1`, because it is a single object."
+    - "It raises `TypeError` — `len()` does not work on dictionaries."
+  answer: 1
+  explanation: "`len(d)` counts key-value **pairs**, not individual keys and values. A dictionary with three entries has length 3, not 6."
+  section: "2-access"
+  sectionTitle: "Access and assignment"
+
+- id: q11
+  type: predict-output
+  code: |
+    d = {"a": 1, "b": 2}
+    d["c"] = 3
+    d["a"] = 10
+    print(d)
+    print(len(d))
+  accepted:
+    - "{'a': 10, 'b': 2, 'c': 3}\n3"
+    - "{'a': 10, 'b': 2, 'c': 3}\n3\n"
+  explanation: "Assigning `d[\"c\"] = 3` adds a new entry (the dictionary now has three pairs). Assigning `d[\"a\"] = 10` overwrites the existing value, so `\"a\"` still maps to something — it just maps to `10` now. Order is preserved (`\"a\"` came first, so it prints first). `len(d)` is 3."
+  section: "2-access"
+  sectionTitle: "Access and assignment"
+
+- id: q12
+  type: predict-output
+  code: |
+    ages = {"Ada": 36, "Linus": 54}
+    print(ages.get("Ada"))
+    print(ages.get("Turing"))
+    print(ages.get("Turing", 0))
+  accepted:
+    - "36\nNone\n0"
+    - "36\nNone\n0\n"
+  explanation: "`ages.get(\"Ada\")` returns `36` since the key is there. `ages.get(\"Turing\")` returns `None` because the key is missing and no default was given. `ages.get(\"Turing\", 0)` also misses, but now `0` is the default, so `0` is returned."
+  section: "3-get-in"
+  sectionTitle: "get() and in"
+
+- id: q13
+  type: predict-output
+  code: |
+    d = {"a": 1, "b": 2, "c": 3}
+    print("a" in d)
+    print(1 in d)
+    print("a" in d.values())
+    print(1 in d.values())
+  accepted:
+    - "True\nFalse\nFalse\nTrue"
+    - "True\nFalse\nFalse\nTrue\n"
+  explanation: "`\"a\" in d` checks keys and is `True`. `1 in d` also checks keys; `1` is not a key (it is a value), so `False`. `\"a\" in d.values()` checks values; `\"a\"` is not a value, so `False`. `1 in d.values()` is `True` because `1` is one of the values."
+  section: "3-get-in"
+  sectionTitle: "get() and in"
+
+- id: q14
+  type: predict-output
+  code: |
+    ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+    total = 0
+    for age in ages.values():
+        total += age
+    print(total)
+  accepted:
+    - "175"
+    - "175\n"
+  explanation: "Looping over `ages.values()` gives the three ages (36, 54, 85). Summing them yields 175. You could also write this more concisely as `print(sum(ages.values()))`."
+  section: "4-methods"
+  sectionTitle: "Common methods"
+
+- id: q15
+  type: predict-output
+  code: |
+    d = {}
+    d["third"] = 3
+    d["first"] = 1
+    d["second"] = 2
+    for k, v in d.items():
+        print(k, v)
+  accepted:
+    - "third 3\nfirst 1\nsecond 2"
+    - "third 3\nfirst 1\nsecond 2\n"
+  explanation: "Dictionaries preserve **insertion order** (since Python 3.7). The keys were added in the order `\"third\"`, `\"first\"`, `\"second\"`, so the loop prints them in that order — not alphabetical order."
+  section: "5-iteration"
+  sectionTitle: "Iterating dictionaries"
+
+- id: q16
+  type: predict-output
+  code: |
+    contacts = {
+        "Ada": {"phone": "555-0001", "email": "ada@example.com"},
+        "Linus": {"phone": "555-0002", "email": "linus@example.com"},
+    }
+    print(contacts["Ada"]["email"])
+    contacts["Ada"]["phone"] = "555-9999"
+    print(contacts["Ada"]["phone"])
+  accepted:
+    - "ada@example.com\n555-9999"
+    - "ada@example.com\n555-9999\n"
+  explanation: "`contacts[\"Ada\"][\"email\"]` chains two lookups: the outer one gets Ada's inner dictionary, the inner one gets the email. Assigning to `contacts[\"Ada\"][\"phone\"]` updates that field in Ada's record; printing it again shows the new value."
+  section: "6-nested"
+  sectionTitle: "Nested dictionaries"
+
+- id: q17
+  type: predict-output
+  code: |
+    d = {"a": 1, "b": 2, "c": 3}
+    del d["b"]
+    print(d)
+    print(len(d))
+  accepted:
+    - "{'a': 1, 'c': 3}\n2"
+    - "{'a': 1, 'c': 3}\n2\n"
+  explanation: "`del d[\"b\"]` removes the pair `\"b\": 2` from the dictionary entirely — both key and value are gone. The remaining two pairs stay in their original order, and `len(d)` is 2."
+  section: "2-access"
+  sectionTitle: "Access and assignment"
+
+- id: q18
+  type: predict-output
+  code: |
+    prices = {"apple": 1.25, "banana": 0.40}
+    prices["apple"] = prices.get("apple", 0) + 0.10
+    prices["cherry"] = prices.get("cherry", 0) + 0.10
+    print(prices)
+  accepted:
+    - "{'apple': 1.35, 'banana': 0.4, 'cherry': 0.1}"
+    - "{'apple': 1.35, 'banana': 0.4, 'cherry': 0.1}\n"
+  explanation: "`prices.get(\"apple\", 0)` returns `1.25` (key present), so apple becomes `1.35`. `prices.get(\"cherry\", 0)` returns `0` (key absent, default used), so cherry becomes `0.10` and is added as a new entry. This `.get(key, 0) + delta` pattern is the standard way to build up counts or sums."
+  section: "3-get-in"
+  sectionTitle: "get() and in"
+
+- id: q19
+  type: fix-bug
+  prompt: "`greet_all` should return a list with one greeting string per contact, showing each name and their email. Fix the bug so the tests pass."
+  starter: |
+    def greet_all(contacts):
+        lines = []
+        for contact in contacts:
+            lines.append(f"Hello {contact['name']}, your email is {contact['email']}.")
+        return lines
+  tests: |
+    def test_greets_each_contact():
+        contacts = {
+            "Ada": "ada@example.com",
+            "Linus": "linus@example.com",
+        }
+        result = greet_all(contacts)
+        assert "Hello Ada, your email is ada@example.com." in result
+        assert "Hello Linus, your email is linus@example.com." in result
+        assert len(result) == 2
+
+    def test_handles_empty_dict():
+        assert greet_all({}) == []
+  explanation: "The bug: `for contact in contacts` iterates over a dictionary, which gives you the **keys** (strings like `\"Ada\"`), not inner records with `\"name\"` and `\"email\"` fields. The dict passed in maps name directly to email — there is no `contact['name']` to fetch from a string. The fix is to use `.items()` and unpack: `for name, email in contacts.items(): lines.append(f\"Hello {name}, your email is {email}.\")`."
+  section: "5-iteration"
+  sectionTitle: "Iterating dictionaries"
+
+- id: q20
+  type: fix-bug
+  prompt: "The function `count_word` should return how many times a given word appears in `counts`, returning `0` if the word is missing. Right now it crashes on missing words. Fix it."
+  starter: |
+    def count_word(counts, word):
+        return counts[word]
+  tests: |
+    def test_returns_count_when_present():
+        assert count_word({"apple": 3, "banana": 1}, "apple") == 3
+
+    def test_returns_zero_when_missing():
+        assert count_word({"apple": 3}, "banana") == 0
+
+    def test_empty_dict_returns_zero():
+        assert count_word({}, "anything") == 0
+  explanation: "`counts[word]` raises `KeyError` when the word is not a key. The clean fix is `return counts.get(word, 0)` — `get()` with a default of `0` returns the count when the word is present and `0` when it is not, exactly what the tests expect."
+  section: "3-get-in"
+  sectionTitle: "get() and in"
+
+- id: q21
+  type: fix-bug
+  prompt: "`total_age` should return the sum of all ages stored in a dictionary that maps name to age. It currently returns the sum of the names instead. Fix it."
+  starter: |
+    def total_age(ages):
+        total = 0
+        for x in ages:
+            total += x
+        return total
+  tests: |
+    def test_basic_sum():
+        assert total_age({"Ada": 36, "Linus": 54, "Grace": 85}) == 175
+
+    def test_empty():
+        assert total_age({}) == 0
+
+    def test_single():
+        assert total_age({"Alan": 41}) == 41
+  explanation: "Looping with `for x in ages` gives you the **keys** (the names, which are strings). Trying to add strings to an `int` raises `TypeError`. You want the values — either loop `for age in ages.values(): total += age`, or write the whole thing as `return sum(ages.values())`."
+  section: "4-methods"
+  sectionTitle: "Common methods"
+
+- id: q22
+  type: fix-bug
+  prompt: "`emails_of` should return a list of all email addresses inside a nested contacts dictionary. It currently returns the names instead. Fix it."
+  starter: |
+    def emails_of(contacts):
+        result = []
+        for name in contacts:
+            result.append(name)
+        return result
+  tests: |
+    def test_returns_emails_not_names():
+        contacts = {
+            "Ada": {"email": "ada@example.com", "phone": "555-0001"},
+            "Linus": {"email": "linus@example.com", "phone": "555-0002"},
+        }
+        result = emails_of(contacts)
+        assert sorted(result) == ["ada@example.com", "linus@example.com"]
+
+    def test_empty():
+        assert emails_of({}) == []
+
+    def test_single():
+        contacts = {"Grace": {"email": "grace@example.com", "phone": "555-0003"}}
+        assert emails_of(contacts) == ["grace@example.com"]
+  explanation: "`for name in contacts` gives you the **keys** (the names), not the inner records. To get each person's email you need to reach into the inner dictionary. The clean fix uses `.items()`: `for name, record in contacts.items(): result.append(record[\"email\"])`. Or you could loop `for record in contacts.values(): result.append(record[\"email\"])` if you only need the values."
+  section: "6-nested"
+  sectionTitle: "Nested dictionaries"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor `describe_ages` to use `.items()` with tuple unpacking instead of looking up each value inside the loop. All tests must still pass."
+  starter: |
+    def describe_ages(ages):
+        lines = []
+        for name in ages:
+            lines.append(f"{name} is {ages[name]} years old.")
+        return lines
+  tests: |
+    def test_basic():
+        result = describe_ages({"Ada": 36, "Linus": 54})
+        assert result == ["Ada is 36 years old.", "Linus is 54 years old."]
+
+    def test_empty():
+        assert describe_ages({}) == []
+
+    def test_single():
+        assert describe_ages({"Grace": 85}) == ["Grace is 85 years old."]
+  explanation: "The original loop does an extra dictionary lookup on every iteration (`ages[name]`). Using `.items()` gives you both the name and the age at once: `for name, age in ages.items(): lines.append(f\"{name} is {age} years old.\")`. Same result, fewer lookups, and the intent is clearer."
+  section: "5-iteration"
+  sectionTitle: "Iterating dictionaries"
+
+- id: q24
+  type: refactor
+  prompt: "Refactor `word_counts` to use `.get(word, 0) + 1` instead of the `if/else` check. All tests must still pass."
+  starter: |
+    def word_counts(words):
+        counts = {}
+        for word in words:
+            if word in counts:
+                counts[word] = counts[word] + 1
+            else:
+                counts[word] = 1
+        return counts
+  tests: |
+    def test_basic():
+        assert word_counts(["a", "b", "a", "c", "a", "b"]) == {"a": 3, "b": 2, "c": 1}
+
+    def test_empty():
+        assert word_counts([]) == {}
+
+    def test_single():
+        assert word_counts(["x"]) == {"x": 1}
+  explanation: "The `if word in counts / else` pattern can be collapsed to one line using `.get()` with a default: `counts[word] = counts.get(word, 0) + 1`. When the word is new, `get()` returns `0` and the result is `1`; when it has been seen before, `get()` returns the current count and the result is that count plus 1. Cleaner and just as clear."
+  section: "3-get-in"
+  sectionTitle: "get() and in"
+
+- id: q25
+  type: short-answer
+  question: "Explain in your own words why Python does not let you use a list as a dictionary key, but does let you use a tuple."
+  reference: "A dictionary key must be immutable — its value and identity have to stay the same for as long as it is in the dictionary. Lists are mutable (you can append to them, change items, reorder them), so if a list were allowed as a key and you then changed it, the dictionary would not know where the entry was anymore and the lookup would break. Tuples, by contrast, cannot be changed after creation, so a tuple's identity is stable and safe to use as a key. The short version: keys must be something Python can safely remember by, and you can only remember something that does not change."
+  explanation: "A good answer should mention: (1) keys must be immutable / unchangeable; (2) lists can be modified after creation, so using one as a key would break the dictionary's ability to find the value later; (3) tuples cannot be modified, so they are safe. Bonus credit for recognizing that the technical term Python uses is **hashable**, but a beginner answer does not need that word."
+  section: "1-creating"
+  sectionTitle: "Creating dictionaries"

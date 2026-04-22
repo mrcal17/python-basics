@@ -1,0 +1,30 @@
+---
+kind: module
+title: "Variables and Types"
+order: 2
+---
+
+Every program you write is, at its core, a machine for handling **values**. A value is just a piece of data — a number like `42`, some text like `"hello"`, or an answer to a yes-or-no question like `True`. Programs read values, combine them, transform them, and spit new values back out. That's the whole job.
+
+To do anything interesting with a value, though, you usually need to give it a **name** so you can refer to it again later. A name that points to a value is called a **variable**. You can think of a variable as a sticky note you slap onto a value: write the note once, and from then on you can grab the value by asking for the name instead of retyping the value every time. In Python, making a variable looks like this:
+
+```python
+age = 25
+name = "Ada"
+is_student = True
+```
+
+Each line above does three things at once. Python creates the value on the right (`25`, `"Ada"`, `True`), creates a variable with the name on the left (`age`, `name`, `is_student`), and attaches the name to the value with the `=` sign. From this point on, wherever you write `age` in your code, Python will substitute in `25`.
+
+Values come in different kinds, which Python calls **types**. A type tells Python how to handle a value — what operations make sense for it, how much memory it needs, how to display it. You wouldn't expect to multiply the word `"hello"` by another word, and Python agrees: that's a type error. But you can multiply two numbers, or even multiply a string by a number (which repeats it). Knowing which type you're working with is the difference between code that runs and code that crashes.
+
+This module walks through the four types you'll meet in almost every Python program:
+
+- **`int`** — whole numbers like `3`, `-17`, `1000000`.
+- **`float`** — numbers with a decimal point like `3.14`, `-0.5`, `2.0`.
+- **`str`** — text, written inside quotes like `"hello"` or `'world'`.
+- **`bool`** — the truth values `True` and `False`.
+
+We'll start with variables themselves: how to create them, what you can name them, and the rules Python insists on. Then we'll look at each type in turn, what arithmetic and other operations they support, how to inspect a value's type with `type()`, and how to convert between types using functions like `int()`, `str()`, and `float()`. Finally, we'll cover the preferred way to check a value's type in real code: `isinstance()`.
+
+By the end, you'll have the vocabulary and the building blocks to start writing real Python programs. Work through the sections below in order.

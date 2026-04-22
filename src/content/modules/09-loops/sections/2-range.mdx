@@ -1,0 +1,106 @@
+---
+kind: section
+title: "range()"
+order: 2
+moduleSlug: "09-loops"
+---
+
+A very common need is to loop a fixed number of times, or to loop over a sequence of integers like 0, 1, 2, 3, 4. Writing those numbers out by hand gets tedious fast:
+
+```python
+for i in [0, 1, 2, 3, 4]:
+    print(i)
+```
+
+Python has a built-in function, **`range()`**, that produces sequences of integers for you. The loop above is usually written like this:
+
+```python
+for i in range(5):
+    print(i)
+```
+
+Output:
+
+```
+0
+1
+2
+3
+4
+```
+
+Two things are worth noticing right away. First, `range(5)` starts at `0`, not at `1`. Second, it stops *before* `5`, not at `5`. So `range(5)` gives you five numbers: `0, 1, 2, 3, 4`. This "start at zero, stop before the endpoint" style is called a **half-open range**, and it is the same convention Python uses for list indices and slicing. The nice property it has is that the number of items is exactly the argument you passed — `range(5)` is five numbers, no counting-on-your-fingers required.
+
+## Three forms of range()
+
+`range()` can take one, two, or three arguments:
+
+```python
+range(stop)
+range(start, stop)
+range(start, stop, step)
+```
+
+**One argument:** counts from `0` up to (but not including) `stop`.
+
+```python
+for i in range(4):
+    print(i)
+# prints 0, 1, 2, 3
+```
+
+**Two arguments:** counts from `start` up to (but not including) `stop`.
+
+```python
+for i in range(2, 6):
+    print(i)
+# prints 2, 3, 4, 5
+```
+
+**Three arguments:** counts from `start` up to (but not including) `stop`, going up by `step` each time.
+
+```python
+for i in range(0, 10, 2):
+    print(i)
+# prints 0, 2, 4, 6, 8
+```
+
+The `step` can be negative, which counts *down*:
+
+```python
+for i in range(10, 0, -1):
+    print(i)
+# prints 10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+```
+
+Note that when counting down, `start` must be larger than `stop`. If you write `range(0, 10, -1)`, Python produces nothing at all — no error, just an empty loop body.
+
+## range() is lazy
+
+Here is something a little surprising. If you try to print a range, you do not get a list of numbers:
+
+```python
+print(range(5))     # range(0, 5)
+```
+
+That is because `range()` does not build the list of numbers in memory up front. It builds a small **range object** that knows how to produce each number on demand, one at a time, as the loop asks for them. This is called being **lazy**.
+
+Why does that matter? Imagine you wrote `for i in range(1_000_000_000):` — a billion iterations. If `range` had to build the full list of a billion integers before the loop started, your program would chew through gigabytes of memory just to set up a loop. Because it is lazy, `range` takes only a handful of bytes no matter how large the range is; it just remembers the start, stop, and step, and computes the next number each time the loop needs one.
+
+If you actually want the numbers as a list — which is rare, but occasionally useful — you can force it by passing the range to `list()`:
+
+```python
+print(list(range(5)))        # [0, 1, 2, 3, 4]
+print(list(range(2, 6)))     # [2, 3, 4, 5]
+```
+
+## The classic "do this N times" pattern
+
+The single most common use of `range` is doing something exactly `n` times, where you do not actually care about the loop variable:
+
+```python
+for _ in range(3):
+    print("Hello!")
+```
+
+The underscore `_` is a conventional name for "I am required to name this variable, but I am not going to use its value." Python will still give you `0`, `1`, `2` — but by writing `_`, you signal to readers that you only care about the repetition, not the count.

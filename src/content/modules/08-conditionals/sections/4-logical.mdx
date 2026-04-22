@@ -1,0 +1,88 @@
+---
+kind: section
+title: "and, or, not"
+order: 4
+moduleSlug: "08-conditionals"
+---
+
+Comparison operators let you ask one question at a time. The **logical operators** let you combine those questions into bigger ones. Python has three of them, and they are spelled out as English words (not symbols like `&&` or `||` you might have seen in other languages):
+
+- **`and`** — true only when *both* sides are true
+- **`or`** — true when *at least one* side is true
+- **`not`** — flips true to false and false to true
+
+Here is each in action:
+
+```python
+>>> age = 25
+>>> logged_in = True
+>>> age >= 18 and logged_in
+True
+>>> age < 13 or age > 65
+False
+>>> not logged_in
+False
+```
+
+These words read almost like English: "age is at least 18 **and** they are logged in," "age is under 13 **or** over 65," "they are **not** logged in." That is not an accident — Python's designers picked the words specifically to make conditions easy to read out loud.
+
+**Truth tables.** If you have not seen these before, here is the complete behavior spelled out:
+
+| A       | B       | A and B | A or B  |
+|---------|---------|---------|---------|
+| `True`  | `True`  | `True`  | `True`  |
+| `True`  | `False` | `False` | `True`  |
+| `False` | `True`  | `False` | `True`  |
+| `False` | `False` | `False` | `False` |
+
+And `not` simply flips its single input: `not True` is `False`, and `not False` is `True`.
+
+**Short-circuit evaluation.** Here is an important detail about how Python actually evaluates `and` and `or`. It is lazy — it stops as soon as it knows the answer.
+
+- For `A and B`: if `A` is false, Python knows the whole thing is false no matter what `B` is. So it does not bother evaluating `B` at all.
+- For `A or B`: if `A` is true, Python knows the whole thing is true regardless of `B`. So `B` is skipped.
+
+This is called **short-circuit evaluation**, and it is more than just a speed optimization — you can rely on it to write safer code. Suppose you have a variable that might be `None`, and you want to check something about it:
+
+```python
+name = None
+if name is not None and len(name) > 0:
+    print("Name is set.")
+```
+
+If `name` is `None`, the first part (`name is not None`) is `False`, so Python short-circuits and never evaluates `len(name)`. That is exactly what you want, because `len(None)` would raise a `TypeError`. The short-circuit protects you. If you swap the order —
+
+```python
+if len(name) > 0 and name is not None:  # BUG: crashes when name is None
+    ...
+```
+
+— Python evaluates `len(name)` first, crashes, and never gets to the safety check. The rule of thumb: **put the cheapest or most protective check first**, so that expensive or risky checks only run when it is safe to do so.
+
+**Precedence — what runs first.** When you mix operators in one expression, Python follows a precedence order. For logical operators, the order from strongest (runs first) to weakest is:
+
+1. `not`
+2. `and`
+3. `or`
+
+So this expression —
+
+```python
+not a or b and c
+```
+
+— is interpreted by Python as `(not a) or (b and c)`. `not` grabs only what is immediately to its right, `and` binds tighter than `or`, and `or` is the last one to be applied. Note also that comparison operators like `==` and `<` have *higher* precedence than any logical operator, so `x > 5 and y < 10` groups as `(x > 5) and (y < 10)` — exactly what you want.
+
+**Use parentheses for clarity.** Even when the precedence rules give the right answer, the reader of your code may not be sure. When in doubt, add parentheses:
+
+```python
+# Works, but you have to think about precedence
+if age >= 18 and is_member or is_admin:
+    ...
+
+# Reads the same, but crystal clear
+if (age >= 18 and is_member) or is_admin:
+    ...
+```
+
+The two lines behave identically to Python, but the second one makes the grouping obvious to any human who reads it. The point of parentheses is not to change the behavior; it is to remove the ambiguity from the reader's mind. A good habit: if you are ever squinting at an expression trying to figure out the grouping, that is exactly the case where a set of parentheses would help.

@@ -1,0 +1,102 @@
+---
+kind: section
+title: "for loops"
+order: 1
+moduleSlug: "09-loops"
+---
+
+A **`for` loop** repeats a block of code once for each item in a collection. Here is the simplest possible example:
+
+```python
+for x in [1, 2, 3]:
+    print(x)
+```
+
+When Python runs this, it prints:
+
+```
+1
+2
+3
+```
+
+Let's break down the line `for x in [1, 2, 3]:` piece by piece.
+
+- `for` is a Python keyword that starts a for loop.
+- `x` is a variable name. Python will create this variable for you and, on each pass through the loop, point it at the next item from the collection.
+- `in` is another keyword. It connects the loop variable to the collection you are looping over.
+- `[1, 2, 3]` is the collection — in this case, a list of three numbers.
+- The **colon** `:` at the end of the line is required. It marks the end of the loop header and tells Python that an indented body comes next.
+
+The indented line underneath — `print(x)` — is the **body** of the loop. Python runs the body once for each item. On the first pass `x` is `1`, on the second pass `x` is `2`, on the third pass `x` is `3`. After the last item, the loop ends and Python continues with whatever comes after.
+
+## Indentation matters
+
+The body of the loop is whichever lines are indented underneath the header. Python uses four spaces by convention (your editor probably inserts them for you when you press Tab):
+
+```python
+for x in [1, 2, 3]:
+    print("start")
+    print(x)
+    print("end")
+
+print("done")
+```
+
+This prints `start`, the number, and `end` three times — once per item — and then prints `done` exactly once, because `print("done")` is not indented and so lives outside the loop.
+
+If you forget to indent, or indent inconsistently, Python will raise an `IndentationError`. This is the language's way of forcing you to make your block structure visually obvious.
+
+## Iterating over different collections
+
+A `for` loop works on anything that Python knows how to hand out one item at a time. Lists are the most common case, but strings work too — you get one character per iteration:
+
+```python
+for letter in "cat":
+    print(letter)
+```
+
+Output:
+
+```
+c
+a
+t
+```
+
+Tuples work the same way:
+
+```python
+point = (10, 20, 30)
+for n in point:
+    print(n)
+```
+
+And any time you want to loop a specific number of times, you reach for `range()` — which we will cover in detail in the next section:
+
+```python
+for i in range(3):
+    print("hello")
+```
+
+This prints `hello` three times.
+
+## The loop variable name
+
+The name `x` in `for x in ...` is not special. You pick the name, just like with any variable. Choose something descriptive:
+
+```python
+for name in ["Ada", "Linus", "Grace"]:
+    print(f"Hello, {name}!")
+
+for price in [9.99, 14.50, 3.25]:
+    print(price * 1.1)   # 10% markup
+```
+
+A common convention is to use `i` (for "index") when you are just counting through numbers, and a meaningful singular noun when you are iterating over a collection of things: `for item in cart`, `for word in sentence`, `for student in class_roster`.
+
+The loop variable is a regular variable. You can use it inside the body however you like — print it, do math with it, pass it to a function. Once the loop ends, the variable still exists and holds the *last* value it took on, though relying on that is usually a code smell.
+
+## Why for loops matter
+
+Before loops, everything you wanted to do to a list, you had to do by hand — one line per item. That scales terribly. With a `for` loop, one block of code handles a collection of any size, and your program automatically adapts when the data changes. This is the first time in this course your programs can scale. It will not be the last.

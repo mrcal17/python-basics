@@ -1,0 +1,53 @@
+---
+kind: section
+title: "Concatenation and repetition"
+order: 2
+moduleSlug: "03-strings"
+---
+
+Python gives you two short, convenient operators for building strings out of other strings: `+` and `*`.
+
+The `+` operator **concatenates** two strings — that is just a fancy word for "sticks them together, end to end":
+
+```python
+first = "Hello"
+second = "World"
+combined = first + " " + second
+print(combined)
+# Hello World
+```
+
+Notice that `+` does not add any spaces for you. If you want a space between `Hello` and `World`, you have to include it — that is why we wrote `first + " " + second` and not just `first + second`. The string `" "` is a perfectly normal string that happens to contain exactly one character: a space.
+
+The `*` operator **repeats** a string a given number of times:
+
+```python
+line = "-" * 20
+print(line)
+# --------------------
+
+laugh = "ha" * 3
+print(laugh)
+# hahaha
+```
+
+Reading `"-" * 20` out loud as "the string dash, times twenty" is a good way to remember what it does: Python gives you back a brand-new string made of twenty copies of `-` glued together. Repetition is handy for building dividers, padding things out, or just making simple decorative output.
+
+Now for a gotcha. Python will happily let you use `+` to join two strings, but it will refuse to use `+` to join a string and a number:
+
+```python
+age = 30
+message = "I am " + age + " years old"
+# TypeError: can only concatenate str (not "int") to str
+```
+
+The error is telling you exactly what went wrong: `+` between a string and an `int` is not something Python is willing to guess at. Should it add them like numbers (which does not make sense, since `"I am "` is not a number)? Should it treat the number as text and glue it on? Python refuses to decide for you. You have to be explicit, and the tool for that is the built-in function `str`, which **converts** almost any value into a string:
+
+```python
+age = 30
+message = "I am " + str(age) + " years old"
+print(message)
+# I am 30 years old
+```
+
+`str(age)` produces the string `"30"` — the text representation of the number 30 — and now both sides of every `+` are strings, so concatenation works. This "convert-then-concatenate" pattern is common enough that Python gives you a much nicer way to write the same thing, called f-strings, which we will meet in a later section. For now, just remember the rule: `+` between strings is fine, `+` between a string and anything else is an error, and `str(x)` is how you cross the gap deliberately.

@@ -1,0 +1,343 @@
+- id: q01
+  type: mcq
+  question: "What does `print(\"Hello, world!\")` do?"
+  choices:
+    - "It creates a new file called `Hello, world!`."
+    - "It displays the text `Hello, world!` on the screen."
+    - "It stores the text `Hello, world!` in memory for later use."
+    - "It sends the text `Hello, world!` to the printer."
+  answer: 1
+  explanation: "`print` is a built-in Python function that displays its argument on the screen (more precisely, on standard output — usually your terminal). It has nothing to do with physical printers, despite the name."
+  section: "1-hello-world"
+  sectionTitle: "Your first program"
+
+- id: q02
+  type: mcq
+  question: "You just saved a file with your Python code. Which filename tells your computer that it contains Python?"
+  choices:
+    - "`hello.txt`"
+    - "`hello.python`"
+    - "`hello.py`"
+    - "`python-hello`"
+  answer: 2
+  explanation: "Python files use the `.py` extension. This is the standard convention, recognized by the `python` command, by editors, and by operating systems."
+  section: "1-hello-world"
+  sectionTitle: "Your first program"
+
+- id: q03
+  type: mcq
+  question: "What does REPL stand for?"
+  choices:
+    - "Run, Edit, Print, Loop"
+    - "Read, Evaluate, Print, Loop"
+    - "Recursive Evaluation Programming Language"
+    - "Remote Execution Python Layer"
+  answer: 1
+  explanation: "REPL stands for Read-Eval-Print Loop. Python reads what you type, evaluates it, prints the result, and loops back to wait for more — hence the name."
+  section: "2-repl"
+  sectionTitle: "The REPL (interactive mode)"
+
+- id: q04
+  type: mcq
+  question: "How do you start Python's interactive REPL from the terminal?"
+  choices:
+    - "Type `python.exe --interactive` and press Enter."
+    - "Type `python` with no filename and press Enter."
+    - "Type `repl` and press Enter."
+    - "Double-click `python.exe` from the file explorer."
+  answer: 1
+  explanation: "Running `python` with no filename drops you into the interactive REPL. You'll see a `>>>` prompt, where you can type expressions and get immediate results."
+  section: "2-repl"
+  sectionTitle: "The REPL (interactive mode)"
+
+- id: q05
+  type: mcq
+  question: "Which character starts a single-line comment in Python?"
+  choices:
+    - "`//`"
+    - "`--`"
+    - "`#`"
+    - "`/*`"
+  answer: 2
+  explanation: "Python uses `#` for single-line comments. Everything from `#` to the end of the line is ignored by Python. The `//` and `/* */` styles belong to languages like C, Java, and JavaScript."
+  section: "3-comments"
+  sectionTitle: "Comments"
+
+- id: q06
+  type: mcq
+  question: "What does this line do?\n\n```python\nprint(\"hi\")   # greet the user\n```"
+  choices:
+    - "It prints `hi   # greet the user`."
+    - "It prints `hi` and ignores the text after `#`."
+    - "It prints `hi` and then prints `greet the user` on the next line."
+    - "It causes a syntax error because comments cannot follow code."
+  answer: 1
+  explanation: "A comment can appear after real code on the same line. Python runs the code, then ignores everything from `#` to the end of the line. So you see `hi`, and the `# greet the user` part is only there for a human reader."
+  section: "3-comments"
+  sectionTitle: "Comments"
+
+- id: q07
+  type: mcq
+  question: "Which call to `print` displays `2024-11-25`?"
+  choices:
+    - "`print(\"2024\", \"11\", \"25\")`"
+    - "`print(\"2024\", \"11\", \"25\", sep=\"-\")`"
+    - "`print(\"2024\", \"11\", \"25\", end=\"-\")`"
+    - "`print(\"2024-11-25\", sep=\"-\")`"
+  answer: 1
+  explanation: "Multiple arguments to `print` are joined by the separator, which defaults to a single space. To join them with `-` instead, you override the separator with `sep=\"-\"`. `end=` controls what goes **after** the final argument, not between arguments."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q08
+  type: mcq
+  question: "What is the default value of `end` in `print`?"
+  choices:
+    - "The empty string `\"\"`."
+    - "A single space `\" \"`."
+    - "A newline `\"\\n\"`, which is why each `print` call starts a new line."
+    - "Whatever the previous call to `print` used."
+  answer: 2
+  explanation: "By default, `print` ends its output with a newline character (`\\n`), which is why two `print` calls produce two separate lines. Passing `end=\"\"` or `end=\" \"` keeps subsequent output on the same line."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q09
+  type: mcq
+  question: "You have a file `greet.py` and you want to run it. Which command do you type in the terminal?"
+  choices:
+    - "`run greet.py`"
+    - "`python greet.py`"
+    - "`execute greet`"
+    - "`./greet`"
+  answer: 1
+  explanation: "`python greet.py` tells the Python interpreter to run the file `greet.py` from top to bottom. On some systems you may need `python3` instead of `python` — whichever `--version` showed Python 3.12 or newer."
+  section: "5-running-scripts"
+  sectionTitle: "Running scripts"
+
+- id: q10
+  type: mcq
+  question: "A traceback ends with this line:\n\n`NameError: name 'spam' is not defined`\n\nWhat is most likely the problem?"
+  choices:
+    - "Python cannot find a file called `spam`."
+    - "You tried to use a name (like a variable or function) called `spam` that Python has never been told about — often a typo."
+    - "The word `spam` is a reserved Python keyword and cannot be used."
+    - "Python is out of memory."
+  answer: 1
+  explanation: "`NameError` means Python encountered a name it does not recognize. The usual causes are a typo, forgetting to assign the variable first, or forgetting to import something. The bottom line of the traceback is the most informative part — read it first."
+  section: "5-running-scripts"
+  sectionTitle: "Running scripts"
+
+- id: q11
+  type: predict-output
+  code: |
+    print("Hello,", "world!")
+  accepted:
+    - "Hello, world!"
+    - "Hello, world!\n"
+  explanation: "Passing two arguments to `print` joins them with the default separator, which is a single space. So `\"Hello,\"` and `\"world!\"` are displayed on the same line with one space between them: `Hello, world!`."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q12
+  type: predict-output
+  code: |
+    print("a", "b", "c", sep="-")
+  accepted:
+    - "a-b-c"
+    - "a-b-c\n"
+  explanation: "`sep=\"-\"` replaces the default space with a hyphen between arguments. There are three arguments joined by two hyphens, so the output is `a-b-c`."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q13
+  type: predict-output
+  code: |
+    print("first", end=" ")
+    print("second")
+  accepted:
+    - "first second"
+    - "first second\n"
+  explanation: "The first `print` ends its output with a space instead of a newline, so the second `print` continues on the same line. The second `print` uses the default newline ending. Final output: `first second` on one line."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q14
+  type: predict-output
+  code: |
+    # this line is a comment
+    print("hello")  # and so is this
+    # print("not me")
+  accepted:
+    - "hello"
+    - "hello\n"
+  explanation: "Only the middle line actually runs. The first and third lines are entirely comments. The inline comment `# and so is this` has no effect on the `print(\"hello\")` that precedes it. So `hello` is printed exactly once."
+  section: "3-comments"
+  sectionTitle: "Comments"
+
+- id: q15
+  type: predict-output
+  code: |
+    print("Python", 3, 12, sep=".")
+  accepted:
+    - "Python.3.12"
+    - "Python.3.12\n"
+  explanation: "You can mix strings and numbers freely as `print` arguments — both are converted to their display form. With `sep=\".\"`, the three arguments `\"Python\"`, `3`, and `12` are joined by dots: `Python.3.12`."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q16
+  type: predict-output
+  code: |
+    print("row1")
+    print()
+    print("row3")
+  accepted:
+    - "row1\n\nrow3"
+    - "row1\n\nrow3\n"
+  explanation: "`print()` with no arguments prints nothing except its default ending — a newline. So you get `row1`, then a blank line, then `row3`. Calling `print()` is the idiomatic way to produce a blank line."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q17
+  type: predict-output
+  code: |
+    print("one")
+    print("two", end="")
+    print("three")
+  accepted:
+    - "one\ntwothree"
+    - "one\ntwothree\n"
+  explanation: "The first `print` ends with a newline (the default), so `two` starts on a new line. The second `print` ends with the empty string `\"\"`, so `three` is glued directly onto it with nothing between — giving `twothree` on one line."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q18
+  type: predict-output
+  code: |
+    print("a" * 3)
+    print("-" * 5)
+  accepted:
+    - "aaa\n-----"
+    - "aaa\n-----\n"
+  explanation: "Multiplying a string by an integer repeats the string that many times. `\"a\" * 3` is `\"aaa\"` and `\"-\" * 5` is `\"-----\"`. Each `print` call puts its output on its own line."
+  section: "2-repl"
+  sectionTitle: "The REPL (interactive mode)"
+
+- id: q19
+  type: fix-bug
+  prompt: "This script is supposed to print a single line `Hello, world!`, but it crashes. Fix it."
+  starter: |
+    def greet():
+        return print("Hello, world!)
+  tests: |
+    def test_greet_returns_none():
+        assert greet() is None
+    def test_greet_is_callable():
+        assert callable(greet)
+  explanation: "The string `\"Hello, world!` is missing its closing quote, which causes a `SyntaxError` before the program can run at all. The fix is to add the missing `\"`: `return print(\"Hello, world!\")`. A quick recovery habit: when the error is `SyntaxError: unterminated string literal`, the fix is always a missing or mismatched quote on the reported line."
+  section: "1-hello-world"
+  sectionTitle: "Your first program"
+
+- id: q20
+  type: fix-bug
+  prompt: "This should print `1, 2, 3`, but it prints something else. Fix the call to `print` so it works."
+  starter: |
+    def show():
+        print(1, 2, 3, end=", ")
+        return "done"
+  tests: |
+    import io, contextlib
+    def test_show_output():
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            show()
+        assert buf.getvalue() == "1, 2, 3\n"
+  explanation: "The starter uses `end=\", \"`, but `end` controls what goes **after** the final argument — that would give `1 2 3, `. The right fix is to use `sep=\", \"` to change what goes **between** the arguments, and let `end` keep its default newline. Result: `print(1, 2, 3, sep=\", \")` produces `1, 2, 3\\n`."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q21
+  type: fix-bug
+  prompt: "The author intended `greet` to print a greeting, but when the file runs, **nothing** happens. Fix it."
+  starter: |
+    def greet():
+        # print("Hello!")
+        pass
+  tests: |
+    import io, contextlib
+    def test_greet_prints_hello():
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            greet()
+        assert "Hello!" in buf.getvalue()
+  explanation: "The `print` call is commented out — Python ignores it entirely. Remove the `#` at the front of that line (and you can delete the now-pointless `pass`). The fix: uncomment `print(\"Hello!\")`. This illustrates the double-edged nature of comments — useful for notes, but easy to leave active code disabled by mistake."
+  section: "3-comments"
+  sectionTitle: "Comments"
+
+- id: q22
+  type: fix-bug
+  prompt: "This script should print `2024-11-25`, but it prints `2024 11 25` instead. Fix it without changing the three string arguments."
+  starter: |
+    def show_date():
+        print("2024", "11", "25")
+  tests: |
+    import io, contextlib
+    def test_show_date_output():
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            show_date()
+        assert buf.getvalue() == "2024-11-25\n"
+  explanation: "`print` defaults to joining arguments with a single space. To join them with a hyphen, pass the keyword argument `sep=\"-\"`: `print(\"2024\", \"11\", \"25\", sep=\"-\")`. Do not concatenate the strings by hand — `sep` is exactly the tool designed for this."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q23
+  type: refactor
+  prompt: "Rewrite `show` to use `sep` and `end` instead of three separate `print` calls with manual spacing. The output must be `a, b, c` followed by a newline."
+  starter: |
+    def show():
+        print("a", end=", ")
+        print("b", end=", ")
+        print("c")
+  tests: |
+    import io, contextlib
+    def test_show_output():
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            show()
+        assert buf.getvalue() == "a, b, c\n"
+  explanation: "One `print` call can do the whole job: `print(\"a\", \"b\", \"c\", sep=\", \")`. The default `end` is a newline, which matches the expected trailing `\\n`. This is both shorter and clearer — it says 'here are three things, separated by commas' in one place, rather than three places that have to agree."
+  section: "4-print-basics"
+  sectionTitle: "print() basics"
+
+- id: q24
+  type: refactor
+  prompt: "This function works but is unreadable. Refactor it so its intent is clear: it prints three lines `line 1`, `line 2`, `line 3`. Remove the comment spam and use a single clean approach."
+  starter: |
+    def show_lines():
+        # print line 1
+        print("line 1")
+        # now print line 2
+        print("line 2")
+        # and finally line 3
+        print("line 3")
+        # end of function
+  tests: |
+    import io, contextlib
+    def test_show_lines_output():
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            show_lines()
+        assert buf.getvalue() == "line 1\nline 2\nline 3\n"
+  explanation: "The starter is littered with comments that just repeat what the next line does — these add noise without adding information. A clean version keeps only the three `print` calls. Good comments explain **why**; comments that merely narrate the code should be deleted. Optionally, you could replace the three calls with one: `print(\"line 1\", \"line 2\", \"line 3\", sep=\"\\n\")`."
+  section: "3-comments"
+  sectionTitle: "Comments"
+
+- id: q25
+  type: short-answer
+  question: "In one or two sentences, what is the difference between the REPL and a `.py` file, and when would you use each?"
+  reference: "The REPL is Python's interactive mode — you type one line at a time, and Python immediately reads, evaluates, and prints the result; it forgets everything when you exit. A `.py` file is a saved text file containing Python code that you run all at once by typing `python yourfile.py`; the file persists, can be re-run, and can be shared. Use the REPL for quick exploration and experimentation ('what does this expression evaluate to?'). Use a `.py` file when you are writing a program you want to keep, run more than once, or share with others."
+  explanation: "A good answer covers three ideas: (1) the REPL is interactive and evaluates one line at a time, while a `.py` file is a saved program run as a whole; (2) the REPL is ephemeral — it forgets state on exit — while files persist; (3) use the REPL for exploration and a file for anything you want to save, re-run, or share. A partial answer that only says 'one is interactive' without mentioning persistence or the typical use cases is missing the 'why use which'."
+  section: "2-repl"
+  sectionTitle: "The REPL (interactive mode)"

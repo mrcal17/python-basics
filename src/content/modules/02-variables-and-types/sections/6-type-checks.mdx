@@ -1,0 +1,72 @@
+---
+kind: section
+title: "Checking types"
+order: 6
+moduleSlug: "02-variables-and-types"
+---
+
+Sometimes your code needs to ask: "is this value an integer? is it a string?" and branch accordingly. There are two ways to do this in Python, and one of them is better.
+
+## The obvious way: `type(x) == int`
+
+You already saw the `type()` function: it returns the type of a value. You can compare that type to the type you care about:
+
+```python
+x = 5
+print(type(x) == int)      # True
+print(type(x) == str)      # False
+
+y = "hello"
+print(type(y) == str)      # True
+```
+
+This works. For a lot of simple cases it's fine. But it has a subtle problem we'll see in a moment.
+
+## The preferred way: `isinstance(x, int)`
+
+Python provides a built-in function `isinstance()` that answers the same question:
+
+```python
+x = 5
+print(isinstance(x, int))     # True
+print(isinstance(x, str))     # False
+
+y = "hello"
+print(isinstance(y, str))     # True
+```
+
+`isinstance` takes two arguments: the value, and the type you want to check. It returns `True` or `False`.
+
+You can also pass a tuple of types to check against several at once — handy when "a number" means "either `int` or `float`":
+
+```python
+def double(n):
+    if isinstance(n, (int, float)):
+        return n * 2
+    raise TypeError("expected a number")
+
+print(double(3))       # 6
+print(double(3.5))     # 7.0
+```
+
+## Why `isinstance` is preferred
+
+The two approaches almost always give the same answer. The difference shows up when **inheritance** enters the picture — one type being a specialization of another. (We haven't covered inheritance yet; it's coming in a later module. For now, just trust the takeaway.)
+
+The short version: `isinstance(x, T)` is `True` if `x` is a `T` **or any subtype of `T`**. `type(x) == T` is `True` only if `x` is *exactly* `T`, never a subtype. There are cases where you genuinely want to reject subtypes, but they are rare; most of the time the `isinstance` behavior is what you want.
+
+Concretely, you might hit this even today without realizing it. In Python, `bool` is a subtype of `int` (yes, really — we noted in section 4 that `True` behaves like `1`):
+
+```python
+x = True
+print(type(x) == int)         # False — type of x is bool, not int
+print(isinstance(x, int))     # True  — bool is a kind of int
+```
+
+So `isinstance(x, int)` will accept `True` and `False` as integers. Depending on what you're doing, that might be exactly right or exactly wrong — but it matches how the rest of Python treats booleans.
+
+## The rule of thumb
+
+- Reach for **`isinstance(x, T)`** by default.
+- Use `type(x) == T` only when you *specifically* need to reject subtypes, and have a good reason.
+- Better still, write code that doesn't check types at all when it doesn't have to. Python's philosophy is "ask for what you need, handle it if it's wrong" — a style called **duck typing** that you'll meet properly in a later module. For now, when you do need a type check, make it `isinstance`.

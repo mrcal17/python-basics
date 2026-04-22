@@ -1,0 +1,19 @@
+---
+kind: module
+title: "Modules and Imports"
+order: 13
+---
+
+Here is a secret about professional programmers: they don't write everything from scratch. Most of a working Python program is code *other people* already wrote, carefully tested, and packaged up for anyone to use. Your job is usually to glue a few of those pieces together and add the sliver of logic that's unique to your problem. Writing a URL parser, a date formatter, a JSON encoder, or a random number generator from scratch is almost always the wrong move — Python probably already has one, and it's probably better than whatever you'd build in an afternoon.
+
+Those prebuilt pieces live in **modules**. A module is just a `.py` file (or a folder of them) full of useful functions, classes, and values. When you want to use what a module offers, you **import** it into your program. From that moment on, the module's contents are available for you to call, the same way you'd call your own functions.
+
+Python gives you modules from three different places:
+
+- The **standard library** — hundreds of modules that ship with Python itself. You already have them. No download, no install. Want the square root function? `import math`. Want to read a file's path? `import pathlib`. Want a random number? `import random`. These modules are tested, documented, and available on every Python installation on earth.
+- **Your own modules** — any `.py` file you write is a module. If you've got a file called `helpers.py` sitting next to the script you're running, you can `import helpers` and use everything inside it. This is how bigger programs get organized: you split your code across several files instead of cramming it into one giant one.
+- **Third-party packages** — code other developers have published to the Python Package Index (PyPI). You install these with a tool called `pip`, and then they behave just like standard-library modules. Want to make an HTTP request? `pip install requests`. Want to crunch numbers fast? `pip install numpy`. Millions of packages are one command away.
+
+This module teaches you the vocabulary and the mechanics of all three. You'll learn the different shapes of the `import` statement, how to break your own code into files, a quick tour of the standard library's greatest hits, a closer look at `datetime` (which you will reach for constantly), how to install external packages with `pip`, and the strange-looking line `if __name__ == "__main__":` that every serious Python file eventually grows.
+
+By the end, you'll know how to stop writing everything yourself and start assembling programs from parts. Work through the sections below in order.

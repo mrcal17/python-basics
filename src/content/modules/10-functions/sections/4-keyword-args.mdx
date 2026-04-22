@@ -1,0 +1,86 @@
+---
+kind: section
+title: "Keyword arguments"
+order: 4
+moduleSlug: "10-functions"
+---
+
+When you call a function like `rectangle_area(3, 4)`, Python uses **position** to match the arguments to the parameters — `3` goes to `width`, `4` goes to `height`. That works well when there are only a couple of parameters and the order is obvious. But as functions grow, positional calls get harder to read. Quick: does `draw(10, 20, 5, True, False)` mean anything to you without looking up the definition?
+
+Python offers a more readable alternative: **keyword arguments**. When you call a function, you can name each argument explicitly using the syntax `name=value`.
+
+## Basic use
+
+Here is a function with three parameters:
+
+```python
+def rectangle(width, height, filled):
+    print("width:", width)
+    print("height:", height)
+    print("filled:", filled)
+```
+
+Called with positional arguments, it looks like this:
+
+```python
+rectangle(10, 20, True)
+```
+
+Called with keyword arguments:
+
+```python
+rectangle(width=10, height=20, filled=True)
+```
+
+Same result. The keyword version is longer, but it is self-documenting: a reader doesn't need to check the definition to know what each value means.
+
+## Order doesn't matter when using keywords
+
+One of the nice things about keyword arguments is that the order in the call doesn't have to match the order in the definition. Python uses the names to match things up:
+
+```python
+rectangle(filled=True, height=20, width=10)    # same as before
+```
+
+All three calls above produce the same output. With positional arguments, the order is fixed and you have no choice. With keyword arguments, you get to pick an order that reads well.
+
+## Mixing positional and keyword arguments
+
+You are allowed to combine the two styles in a single call, but there is one rule: **all positional arguments must come before any keyword arguments.**
+
+Legal:
+
+```python
+rectangle(10, 20, filled=True)           # width and height positional, filled keyword
+rectangle(10, height=20, filled=True)    # width positional, the rest keyword
+```
+
+Illegal:
+
+```python
+rectangle(width=10, 20, True)            # SyntaxError: positional after keyword
+```
+
+You cannot have a keyword argument followed by a positional one, because once you start naming things, Python loses track of which slot each subsequent positional value belongs to.
+
+## Keyword arguments pair naturally with defaults
+
+Keyword arguments become especially useful when a function has parameters with default values. You can pick just the ones you want to override and skip the rest:
+
+```python
+def connect(host, port=5432, user="postgres", password="", timeout=30):
+    ...
+
+connect("db.example.com", user="ada", password="secret")
+```
+
+Here the caller uses the default port and the default timeout, but overrides `user` and `password`. Without keyword arguments, you'd have to pass every value up to the last one you wanted to change — and in the right order. Keyword arguments let you skip straight to the ones you care about.
+
+## When to use which
+
+A rough rule of thumb:
+
+- **Use positional arguments** when the function has one or two parameters whose meaning is obvious from context (`square(5)`, `double(x)`, `len(items)`).
+- **Use keyword arguments** when the function has several parameters, especially booleans or numbers whose meaning isn't obvious from the value alone. `create_user(name="ada", admin=True, active=False)` is much easier to read than `create_user("ada", True, False)`.
+
+You will see both styles constantly in Python code. Get comfortable reading and writing both.

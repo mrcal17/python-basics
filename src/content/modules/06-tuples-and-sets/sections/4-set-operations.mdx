@@ -1,0 +1,96 @@
+---
+kind: section
+title: "Set operations"
+order: 4
+moduleSlug: "06-tuples-and-sets"
+---
+
+One of the best things about Python sets is that the standard mathematical set operations — union, intersection, difference, and symmetric difference — are built right into the language with short operator symbols. A question that would take a loop and an `if` statement with lists often collapses to a single character with sets.
+
+We will use these two sets in the examples below:
+
+```python
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+```
+
+### Union: `|`
+
+The **union** of two sets is a new set containing every item that is in either one (or both). The operator is `|` (the vertical bar, usually above Enter on US keyboards):
+
+```python
+a | b   # {1, 2, 3, 4, 5, 6}
+```
+
+In plain English: "everything that is in `a`, or in `b`, or in both." The duplicates `3` and `4` appear only once in the result, because sets never hold duplicates.
+
+### Intersection: `&`
+
+The **intersection** of two sets is a new set containing only the items that are in **both** sets. The operator is `&`:
+
+```python
+a & b   # {3, 4}
+```
+
+In plain English: "the items that appear in `a` and also in `b`." This is one of the most useful set operations in practice — it instantly answers questions like "which users are in both groups?" or "which words appear in both documents?"
+
+### Difference: `-`
+
+The **difference** of two sets, written with the regular minus sign `-`, gives you the items that are in the first set but **not** in the second:
+
+```python
+a - b   # {1, 2}     items in a that are not in b
+b - a   # {5, 6}     items in b that are not in a
+```
+
+In plain English, `a - b` is "everything in `a`, minus anything that is also in `b`." Notice that this operation is **not symmetric**: `a - b` is different from `b - a`.
+
+### Symmetric difference: `^`
+
+The **symmetric difference**, written with the caret `^`, gives you the items that are in exactly one of the two sets — in other words, everything except the items they share:
+
+```python
+a ^ b   # {1, 2, 5, 6}
+```
+
+You can think of it as `(a | b) - (a & b)` — the union, minus the intersection. It answers questions like "which items are unique to one side or the other, ignoring what they have in common?"
+
+### A visual summary
+
+Imagining two overlapping circles (a classic Venn diagram) is often the fastest way to remember which operator does what:
+
+- `a | b` — **both whole circles**, overlap included once.
+- `a & b` — **only the overlap** in the middle.
+- `a - b` — **the left circle only, minus the overlap**.
+- `a ^ b` — **both circles, minus the overlap** (only the outer crescents).
+
+### Subset and superset tests
+
+On top of the four operators, sets come with two useful methods for asking "is this set contained inside that one?":
+
+```python
+small = {1, 2}
+big = {1, 2, 3, 4}
+
+small.issubset(big)    # True  — every item of small is in big
+big.issuperset(small)  # True  — big contains every item of small
+
+big.issubset(small)    # False — big has items small does not
+```
+
+`.issubset` means "am I a subset of the other?" and `.issuperset` means "do I contain all of the other?" These are extremely handy when you want a quick yes/no answer without building a new set.
+
+### These do not modify the originals
+
+One important thing to notice: every operation in this section returns a **new** set. The original sets `a` and `b` are untouched:
+
+```python
+a = {1, 2, 3}
+b = {3, 4, 5}
+c = a | b
+print(a)  # {1, 2, 3}  — unchanged
+print(b)  # {3, 4, 5}  — unchanged
+print(c)  # {1, 2, 3, 4, 5}
+```
+
+If you want to update a set in place (like `+=` does for numbers), sets have `|=`, `&=`, `-=`, and `^=` too — but the basic operators are what you will reach for 90% of the time.

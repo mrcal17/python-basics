@@ -1,0 +1,94 @@
+---
+kind: section
+title: "while loops"
+order: 3
+moduleSlug: "09-loops"
+---
+
+A `for` loop is perfect when you know up front what you are looping over: a list, a string, a range of numbers. But sometimes you do not know how many iterations you will need. You just know *when to stop*. For those situations, Python has a second kind of loop: the **`while` loop**.
+
+A `while` loop keeps running as long as a condition is true. Here is the simplest example:
+
+```python
+count = 0
+while count < 5:
+    print(count)
+    count = count + 1
+```
+
+Output:
+
+```
+0
+1
+2
+3
+4
+```
+
+Let's walk through exactly what happens. Before the loop starts, `count` is `0`. Python checks the condition `count < 5` — that is `True`, so it runs the body. The body prints `0` and then increments `count` to `1`. Python goes back to the top and checks the condition again: `1 < 5` is still `True`, so it runs the body again. This repeats until `count` becomes `5`, at which point `5 < 5` is `False` and the loop ends.
+
+The shape is:
+
+```python
+while <condition>:
+    <body>
+```
+
+Python checks the condition *before* each pass through the body, including the very first pass. If the condition is already false before the loop starts, the body never runs even once.
+
+## The scariest bug: the infinite loop
+
+`while` loops come with a warning label. Watch what happens if you forget to update the condition variable:
+
+```python
+count = 0
+while count < 5:
+    print(count)
+    # oops! forgot to increment count
+```
+
+Now `count` is always `0`, so `count < 5` is always `True`, and the loop runs **forever**. Your program will sit there spewing zeros until you kill it (usually with **Ctrl+C** in the terminal, or by closing the window). This is called an **infinite loop** and it is the single most common `while`-loop mistake beginners make.
+
+The rule to avoid infinite loops is simple: **every `while` loop must, on every iteration, do something that will eventually make the condition false.** In the working example above, that "something" is `count = count + 1`. In every `while` loop you write, you should be able to point to the line that makes progress toward stopping.
+
+When you do write an infinite loop by accident, notice what is happening in the terminal: output is pouring out non-stop and your prompt has not come back. That is the signature. Press **Ctrl+C** to interrupt, figure out which update you forgot, and try again.
+
+## The sentinel pattern
+
+A classic use of `while` is reading input "until the user says stop." You use a variable — called a **sentinel** because it stands guard over the loop — that controls whether you continue:
+
+```python
+answer = ""
+while answer != "quit":
+    answer = input("Enter something (or 'quit' to exit): ")
+    print(f"You said: {answer}")
+```
+
+Here the condition is `answer != "quit"`. On each iteration, the body asks the user for input and stores it back in `answer`. As soon as the user types `quit`, the condition becomes false and the loop ends. Notice that we had to initialize `answer` to some starting value (the empty string `""`) *before* the loop, so that the very first check has something to compare.
+
+A related, cleaner version uses a boolean sentinel:
+
+```python
+done = False
+while not done:
+    answer = input("Enter something (or 'quit' to exit): ")
+    if answer == "quit":
+        done = True
+    else:
+        print(f"You said: {answer}")
+```
+
+Both versions do the same thing. The boolean-flag style is sometimes clearer when the stopping condition is complicated.
+
+## When to use while vs. for
+
+A rule of thumb: if you can phrase the loop as "for each item in X," use a `for` loop. If you can only phrase it as "keep going until Y happens," use a `while` loop.
+
+- Printing every name in a list? `for`.
+- Asking the user questions until they get the password right? `while`.
+- Doing something exactly ten times? `for i in range(10)`.
+- Guessing a random number until you hit it? `while`.
+- Processing every line of a file? `for`.
+
+If you find yourself writing a `while` loop with a manual counter — initializing `i = 0`, incrementing it, checking against a length — that is a sign you really wanted a `for` loop. Use `for i in range(...)` instead; it is shorter, clearer, and cannot accidentally run forever.

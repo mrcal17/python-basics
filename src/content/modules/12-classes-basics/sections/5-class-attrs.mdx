@@ -1,0 +1,99 @@
+---
+kind: section
+title: "Class vs instance attributes"
+order: 5
+moduleSlug: "12-classes-basics"
+---
+
+So far, every attribute we have created has lived on a specific instance — each dog had its own `name`, its own `breed`. Those are called **instance attributes**, because each instance carries its own copy. They are created inside `__init__` using `self.something = ...`.
+
+There is a second kind of attribute: one that lives on the **class itself**, shared by every instance. This is called a **class attribute**, and you create it by assigning at the top level of the class body, outside any method:
+
+```python
+class Dog:
+    species = "Canis familiaris"     # class attribute — shared by all dogs
+
+    def __init__(self, name, breed):
+        self.name = name             # instance attribute
+        self.breed = breed           # instance attribute
+```
+
+Now every dog, no matter how many you create, knows its species without storing the same string a thousand times:
+
+```python
+rex = Dog("Rex", "Labrador")
+buddy = Dog("Buddy", "Poodle")
+
+print(rex.species)      # Canis familiaris
+print(buddy.species)    # Canis familiaris
+print(Dog.species)      # Canis familiaris  (you can read it off the class itself)
+```
+
+Notice that you can read `species` off any instance **or** off the class directly. Python first looks for the attribute on the instance, and if it does not find it there, it looks on the class. That is why every dog appears to "have" a `species`, even though the value is actually stored on `Dog` itself.
+
+## When should you use each?
+
+The rule of thumb:
+
+- Use an **instance attribute** when every instance needs its own value. Names, balances, ages — anything that varies from one instance to the next. Set these inside `__init__`.
+- Use a **class attribute** for values that are the same for every instance — constants, default settings, classification tags. Set these at the top of the class body.
+
+Good everyday uses of class attributes: currency symbols, tax rates that apply to every account, the name of a school every student at this school belongs to, the maximum size of a buffer. If the value genuinely does not vary per instance, putting it on the class documents that fact and saves a tiny bit of memory.
+
+## A small gotcha: mutable class attributes
+
+Class attributes are fine as long as the value is **immutable** — a number, a string, a tuple. But here is a trap that catches beginners. If you put a *mutable* value like a list on the class, every instance shares the *same* list, and mutating it on one instance mutates it for everyone:
+
+```python
+class Dog:
+    tricks = []      # BAD: mutable class attribute
+
+    def __init__(self, name):
+        self.name = name
+
+    def learn(self, trick):
+        self.tricks.append(trick)
+
+rex = Dog("Rex")
+buddy = Dog("Buddy")
+
+rex.learn("sit")
+print(buddy.tricks)    # ['sit']  (!)  Buddy did not learn anything!
+```
+
+Both dogs are looking at the same list. This is almost never what you want.
+
+The fix is to make `tricks` an **instance attribute** by setting it inside `__init__`, so each dog gets its own fresh list:
+
+```python
+class Dog:
+    def __init__(self, name):
+        self.name = name
+        self.tricks = []     # each dog gets its own list
+
+    def learn(self, trick):
+        self.tricks.append(trick)
+
+rex = Dog("Rex")
+buddy = Dog("Buddy")
+
+rex.learn("sit")
+print(buddy.tricks)    # []   (unchanged, as expected)
+```
+
+The rule to remember: **if the value is mutable and each instance should have its own, put it in `__init__`.** Class-level assignment is for shared constants only.
+
+## Assigning to a class attribute through an instance
+
+One last subtlety. When you *read* `rex.species`, Python falls back to the class if the instance does not have its own copy. But when you *assign* `rex.species = "something"`, Python creates a brand-new instance attribute on `rex` that shadows the class attribute — it does not modify the class:
+
+```python
+rex = Dog("Rex", "Labrador")
+rex.species = "Good boy"    # creates an instance attribute on rex
+
+print(rex.species)          # Good boy        (instance attribute wins)
+print(Dog.species)          # Canis familiaris (class is untouched)
+print(buddy.species)        # Canis familiaris (other dogs still see the class value)
+```
+
+This asymmetry between reading and writing is worth keeping in mind, but do not lose sleep over it — in everyday code you rarely reach for class attributes at all, and when you do it is for genuine constants that you never rewrite.

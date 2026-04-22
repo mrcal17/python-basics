@@ -1,0 +1,475 @@
+- id: q01
+  type: mcq
+  question: "You want to store a collection of student names where each name must be unique — adding the same name twice should not create a duplicate. Which built-in type is the best fit?"
+  choices:
+    - "list"
+    - "tuple"
+    - "set"
+    - "dict"
+  answer: 2
+  explanation: "A `set` is the built-in collection that guarantees uniqueness — adding a value that is already present is a no-op. Lists and tuples allow duplicates, and a dict would work but is wasteful if you do not need associated values per name."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q02
+  type: mcq
+  question: "What is the difference between `/` and `//` in Python 3?"
+  choices:
+    - "They are identical; `//` is just older syntax."
+    - "`/` always returns a float; `//` returns the floor of the division (an integer when both operands are integers)."
+    - "`//` is bitwise division; `/` is arithmetic division."
+    - "`//` raises an error on non-integer operands."
+  answer: 1
+  explanation: "`/` performs true division and always returns a `float` (so `6 / 2` is `3.0`). `//` performs floor division — it divides and rounds toward negative infinity. With two integers it returns an integer; with any float it returns a float (e.g. `7 // 2` is `3`, `7.0 // 2` is `3.0`)."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q03
+  type: mcq
+  question: "Which statement about f-strings is true?"
+  choices:
+    - "They are only available in Python 2."
+    - "They evaluate embedded expressions at runtime and produce a new string each time."
+    - "They must be defined at the top of the file."
+    - "They do not support method calls inside the braces."
+  answer: 1
+  explanation: "An f-string like `f\"Hello, {name.upper()}\"` evaluates the expression inside the braces every time the f-string is evaluated, and builds a new string. They support arbitrary expressions (including method calls and arithmetic) and have been the idiomatic string-formatting tool in Python since 3.6."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q04
+  type: mcq
+  question: "Which of these is the recommended way to open a file for reading and guarantee it gets closed, even if an error happens mid-way through?"
+  choices:
+    - "`f = open(\"data.txt\"); f.read(); f.close()`"
+    - "`with open(\"data.txt\") as f: data = f.read()`"
+    - "`f = open(\"data.txt\", auto_close=True)`"
+    - "You cannot guarantee a file closes on error in Python."
+  answer: 1
+  explanation: "The `with` statement (a *context manager*) closes the file automatically when the block exits, even if an exception is raised inside the block. The manual `open`/`close` form works when nothing goes wrong, but leaks the file handle on any error between them."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q05
+  type: mcq
+  question: "You have a list `nums = [3, 1, 4, 1, 5]`. What does `nums[-2]` return?"
+  choices:
+    - "1"
+    - "4"
+    - "5"
+    - "An IndexError, because negative indices are not allowed."
+  answer: 0
+  explanation: "Negative indices count from the end: `-1` is the last element, `-2` is the second-to-last, and so on. So `nums[-2]` is `1`. Negative indexing works on lists, tuples, strings, and any other sequence — and on slicing too (`nums[-2:]` gives the last two elements)."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q06
+  type: mcq
+  question: "What is the purpose of the `__init__` method on a class?"
+  choices:
+    - "It runs when Python starts up and imports the module."
+    - "It runs automatically when you create a new instance of the class, and sets up that instance's initial attributes."
+    - "It is an alias for `__main__`."
+    - "It prevents the class from being subclassed."
+  answer: 1
+  explanation: "`__init__` is the *initializer* — Python calls it on a fresh instance right after creating it, passing along any arguments you gave the class. It is where you set up the instance's starting attributes, typically with `self.name = value`. It is not a constructor in the C++/Java sense (the actual object allocation happens in `__new__`), but for everyday use you can treat it as 'the thing that runs when you write `Foo(...)`'."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q07
+  type: mcq
+  question: "Given `d = {\"a\": 1, \"b\": 2}`, which of these will raise `KeyError`?"
+  choices:
+    - "`d.get(\"c\")`"
+    - "`d[\"c\"]`"
+    - "`\"c\" in d`"
+    - "`d.setdefault(\"c\", 0)`"
+  answer: 1
+  explanation: "Bracket-style access `d[\"c\"]` raises `KeyError` when the key is missing. `get` returns `None` (or a default) instead. `in` returns a boolean. `setdefault` inserts the key with the given value if missing and returns the value either way. When a missing key is expected, prefer `get` or `in`."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q08
+  type: mcq
+  question: "You have a function `def greet(name, greeting=\"Hello\"):`. Which call is NOT valid?"
+  choices:
+    - "`greet(\"Ada\")`"
+    - "`greet(\"Ada\", \"Hi\")`"
+    - "`greet(name=\"Ada\", greeting=\"Hi\")`"
+    - "`greet(greeting=\"Hi\", \"Ada\")`"
+  answer: 3
+  explanation: "Python requires positional arguments to come before keyword arguments in a call. `greet(greeting=\"Hi\", \"Ada\")` puts a keyword argument before a positional one and is a `SyntaxError`. All the other calls are valid — including `greet(\"Ada\")`, which uses the default for `greeting`."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q09
+  type: mcq
+  question: "What is the right way to catch a specific error when converting user input with `int(s)`?"
+  choices:
+    - "Wrap it in `try / except ValueError`."
+    - "Wrap it in `try / except:` with no exception type."
+    - "Check `isinstance(s, int)` before converting."
+    - "Use `int(s, safe=True)`."
+  answer: 0
+  explanation: "`int(s)` raises `ValueError` when the string is not a valid integer (e.g. `int(\"abc\")`). Catching the specific exception type tells Python — and readers — exactly which failure mode you expect. A bare `except:` also catches things like `KeyboardInterrupt` and masks bugs; prefer the narrowest exception that covers the case you are handling."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q10
+  type: mcq
+  question: "Which of the following is the correct way to import the `path` object from the `pathlib` standard-library module?"
+  choices:
+    - "`import pathlib.Path`"
+    - "`from pathlib import Path`"
+    - "`include pathlib.Path`"
+    - "`import Path from pathlib`"
+  answer: 1
+  explanation: "`from pathlib import Path` binds the name `Path` locally so you can write `Path(\"file.txt\")`. The other options are either syntax errors or import the wrong thing. `import pathlib` is also valid — but then you must write `pathlib.Path(...)` everywhere."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q11
+  type: predict-output
+  code: |
+    nums = [1, 2, 3, 4, 5]
+    total = 0
+    for n in nums:
+        if n % 2 == 0:
+            continue
+        total += n
+    print(total)
+  accepted:
+    - "9"
+    - "9\n"
+  explanation: "`continue` skips the rest of the current loop iteration. For even numbers (2 and 4), the `continue` fires and `total += n` is skipped. So only the odd numbers are summed: 1 + 3 + 5 = 9."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q12
+  type: predict-output
+  code: |
+    counts = {}
+    for word in ["apple", "banana", "apple", "cherry", "banana", "apple"]:
+        counts[word] = counts.get(word, 0) + 1
+    print(counts["apple"])
+    print(counts.get("grape", 0))
+  accepted:
+    - "3\n0"
+    - "3\n0\n"
+  explanation: "The standard counting idiom: `counts.get(word, 0)` returns the current count or 0 if the word is new. `apple` appears 3 times, `banana` 2, `cherry` 1. The second line looks up `grape` which was never added; `get` returns the default `0` instead of raising."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q13
+  type: predict-output
+  code: |
+    def mystery(xs):
+        result = []
+        for x in xs:
+            if x not in result:
+                result.append(x)
+        return result
+
+    print(mystery([1, 2, 2, 3, 1, 4, 3]))
+  accepted:
+    - "[1, 2, 3, 4]"
+    - "[1, 2, 3, 4]\n"
+  explanation: "The function deduplicates a list while preserving original order. It walks the input, keeping only the first occurrence of each value. A much shorter approach would be `list(dict.fromkeys(xs))`, which relies on the fact that dict keys preserve insertion order in Python 3.7+."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q14
+  type: predict-output
+  code: |
+    s = "  Hello, World!  "
+    s = s.strip()
+    parts = s.split(", ")
+    print(parts)
+    print(parts[1].upper())
+  accepted:
+    - "['Hello', 'World!']\nWORLD!"
+    - "['Hello', 'World!']\nWORLD!\n"
+  explanation: "`strip()` removes leading and trailing whitespace, giving `\"Hello, World!\"`. `split(\", \")` splits on the literal two-character separator, producing a two-element list. `parts[1]` is `\"World!\"`, and `.upper()` produces `\"WORLD!\"`."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q15
+  type: predict-output
+  code: |
+    class Dog:
+        def __init__(self, name):
+            self.name = name
+            self.tricks = []
+
+        def learn(self, trick):
+            self.tricks.append(trick)
+
+        def __repr__(self):
+            return f"Dog({self.name!r}, tricks={self.tricks})"
+
+    d = Dog("Rex")
+    d.learn("sit")
+    d.learn("roll over")
+    print(d)
+  accepted:
+    - "Dog('Rex', tricks=['sit', 'roll over'])"
+    - "Dog('Rex', tricks=['sit', 'roll over'])\n"
+  explanation: "`print(d)` falls back to `__repr__` when `__str__` is not defined. The f-string interpolates the name with `!r` (which applies `repr`, producing the quoted form `'Rex'`) and the tricks list as-is."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q16
+  type: predict-output
+  code: |
+    def safe_divide(a, b):
+        try:
+            return a / b
+        except ZeroDivisionError:
+            return None
+
+    print(safe_divide(10, 2))
+    print(safe_divide(10, 0))
+    print(safe_divide(5, 0))
+  accepted:
+    - "5.0\nNone\nNone"
+    - "5.0\nNone\nNone\n"
+  explanation: "`10 / 2` is `5.0` (true division always returns a float). Both `safe_divide(10, 0)` and `safe_divide(5, 0)` raise `ZeroDivisionError` internally; the `except` clause catches each one and the function returns `None`, which `print` displays as the literal `None`."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q17
+  type: predict-output
+  code: |
+    numbers = [5, 2, 8, 1, 9, 3]
+    print(sorted(numbers))
+    print(numbers)
+    numbers.sort()
+    print(numbers)
+  accepted:
+    - "[1, 2, 3, 5, 8, 9]\n[5, 2, 8, 1, 9, 3]\n[1, 2, 3, 5, 8, 9]"
+    - "[1, 2, 3, 5, 8, 9]\n[5, 2, 8, 1, 9, 3]\n[1, 2, 3, 5, 8, 9]\n"
+  explanation: "Two different tools. `sorted(numbers)` returns a *new* sorted list and leaves the original untouched — which is why the second line still shows the original order. `numbers.sort()` sorts the list *in place* and returns `None`, so after it runs the original list is sorted."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q18
+  type: predict-output
+  code: |
+    def describe(items):
+        if not items:
+            return "nothing"
+        if len(items) == 1:
+            return f"one thing: {items[0]}"
+        return f"{len(items)} things, starting with {items[0]}"
+
+    print(describe([]))
+    print(describe(["apple"]))
+    print(describe(["apple", "banana", "cherry"]))
+  accepted:
+    - "nothing\none thing: apple\n3 things, starting with apple"
+    - "nothing\none thing: apple\n3 things, starting with apple\n"
+  explanation: "`not items` is `True` when the list is empty, so the first call returns `\"nothing\"`. The second hits the `len(items) == 1` branch. The third falls through to the final `return`. This is the idiomatic `if not items:` emptiness check — you do not write `if len(items) == 0:` in Python."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q19
+  type: fix-bug
+  prompt: "`avg` is supposed to return the average of a list of numbers, but it fails with a ZeroDivisionError on empty input and the wrong value otherwise. Fix it so all tests pass."
+  starter: |
+    def avg(nums):
+        total = 0
+        for n in nums:
+            total += n
+        return total / len(nums) - 1
+  tests: |
+    def test_empty_returns_zero():
+        assert avg([]) == 0
+    def test_single_value():
+        assert avg([5]) == 5
+    def test_multiple_values():
+        assert avg([1, 2, 3, 4]) == 2.5
+    def test_negative_values():
+        assert avg([-2, 2]) == 0
+  explanation: "Two bugs. First, `total / len(nums) - 1` is parsed as `(total / len(nums)) - 1` because `/` binds tighter than `-` — the stray `- 1` makes every answer off by one. Second, `len(nums)` is 0 for the empty list, so the division raises. Fix: return `0` up front when the list is empty, and remove the `- 1`. A clean version: `if not nums: return 0` followed by `return sum(nums) / len(nums)`."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q20
+  type: fix-bug
+  prompt: "The `Counter` class should count how many times `add` has been called, but the counter always reads 0. Fix the bug."
+  starter: |
+    class Counter:
+        count = 0
+
+        def add(self):
+            count = self.count + 1
+
+        def value(self):
+            return self.count
+  tests: |
+    def test_starts_at_zero():
+        c = Counter()
+        assert c.value() == 0
+    def test_add_increments():
+        c = Counter()
+        c.add()
+        assert c.value() == 1
+    def test_multiple_adds():
+        c = Counter()
+        for _ in range(5):
+            c.add()
+        assert c.value() == 5
+    def test_instances_are_independent():
+        a = Counter()
+        b = Counter()
+        a.add()
+        a.add()
+        b.add()
+        assert a.value() == 2
+        assert b.value() == 1
+  explanation: "Two related bugs. First, `count = self.count + 1` creates a local variable inside `add` — it never touches the instance attribute. It needs to be `self.count = self.count + 1` (or `self.count += 1`). Second, `count = 0` at the class level makes `count` a *class attribute* shared across instances — fine for the initial value, but it means the first read comes from the class, not the instance. Better: move the initialization into `__init__(self): self.count = 0`, so each instance gets its own counter from the start."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q21
+  type: fix-bug
+  prompt: "`read_numbers` should read a file with one integer per line and return a list of ints. It currently raises a TypeError. Fix it."
+  starter: |
+    def read_numbers(path):
+        nums = []
+        with open(path) as f:
+            for line in f:
+                nums.append(line)
+        return [n + 1 for n in nums]
+  tests: |
+    import tempfile, os
+    def _write(contents):
+        fd, p = tempfile.mkstemp(text=True)
+        with os.fdopen(fd, "w") as f:
+            f.write(contents)
+        return p
+
+    def test_returns_ints_plus_one():
+        p = _write("1\n2\n3\n")
+        assert read_numbers(p) == [2, 3, 4]
+
+    def test_empty_file_returns_empty():
+        p = _write("")
+        assert read_numbers(p) == []
+
+    def test_handles_extra_whitespace():
+        p = _write("  10  \n20\n")
+        assert read_numbers(p) == [11, 21]
+  explanation: "Each `line` from a file is a string including the trailing newline. Appending it straight to `nums` means `nums` is a list of strings, and `n + 1` on a string raises TypeError. Convert each line as you read: `nums.append(int(line.strip()))`. The `.strip()` takes care of the trailing newline and any extra whitespace; `int(...)` turns the cleaned text into an integer so the comprehension works."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q22
+  type: refactor
+  prompt: "Refactor `find_max` to use built-ins instead of a manual loop. Also refactor `all_positive` to use an idiomatic one-liner. All tests must continue to pass."
+  starter: |
+    def find_max(nums):
+        best = nums[0]
+        for n in nums:
+            if n > best:
+                best = n
+        return best
+
+    def all_positive(nums):
+        result = True
+        for n in nums:
+            if n <= 0:
+                result = False
+        return result
+  tests: |
+    def test_find_max_basic():
+        assert find_max([1, 3, 2, 5, 4]) == 5
+    def test_find_max_single():
+        assert find_max([7]) == 7
+    def test_find_max_negatives():
+        assert find_max([-10, -3, -7]) == -3
+    def test_all_positive_true():
+        assert all_positive([1, 2, 3]) is True
+    def test_all_positive_false():
+        assert all_positive([1, -2, 3]) is False
+    def test_all_positive_empty():
+        assert all_positive([]) is True
+  explanation: "Python has built-ins for exactly these patterns. `find_max(nums)` should just be `return max(nums)`. `all_positive(nums)` should be `return all(n > 0 for n in nums)` — `all` short-circuits at the first `False` and returns `True` for an empty iterable (which matches the last test). Reaching for the built-in instead of writing the loop yourself is the mark of idiomatic Python."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor `summarize` so it reads a file using `with open(...)` (the current version leaks the file handle), and so it counts words using a dictionary idiom instead of nested loops. Behaviour must stay the same and all tests must pass."
+  starter: |
+    def summarize(path):
+        f = open(path)
+        text = f.read()
+
+        words = text.split()
+        counts = {}
+        for w in words:
+            found = False
+            for key in counts:
+                if key == w:
+                    counts[key] = counts[key] + 1
+                    found = True
+            if not found:
+                counts[w] = 1
+
+        return counts
+  tests: |
+    import tempfile, os
+
+    def _write(text):
+        fd, p = tempfile.mkstemp(text=True)
+        with os.fdopen(fd, "w") as f:
+            f.write(text)
+        return p
+
+    def test_counts_words():
+        p = _write("one two two three three three")
+        assert summarize(p) == {"one": 1, "two": 2, "three": 3}
+
+    def test_empty_file():
+        p = _write("")
+        assert summarize(p) == {}
+
+    def test_single_word():
+        p = _write("hello")
+        assert summarize(p) == {"hello": 1}
+  explanation: "Two things to clean up. The `open` call leaks the file handle if anything goes wrong — wrap it in `with open(path) as f:` so it closes automatically. The nested `for key in counts:` walk inside the loop is O(N^2) and duplicates what the dict already does — replace it with the counting idiom `counts[w] = counts.get(w, 0) + 1`, or use `collections.Counter(words)`. A clean rewrite is four lines."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q24
+  type: fix-bug
+  prompt: "`unique_words` is supposed to return the set of distinct words in a string, case-insensitively (so 'The' and 'the' count as the same word). The tests fail. Fix it."
+  starter: |
+    def unique_words(text):
+        words = text.split()
+        seen = []
+        for w in words:
+            if w not in seen:
+                seen.append(w)
+        return seen
+  tests: |
+    def test_distinct_words():
+        assert unique_words("one two three") == {"one", "two", "three"}
+    def test_duplicates_removed():
+        assert unique_words("the cat sat on the mat") == {"the", "cat", "sat", "on", "mat"}
+    def test_case_insensitive():
+        assert unique_words("The the THE") == {"the"}
+    def test_empty_string():
+        assert unique_words("") == set()
+  explanation: "Two bugs. First, the function returns a `list`, but the tests expect a `set` — sets are the right tool when the point is uniqueness, and `set(words)` deduplicates in one step. Second, the case-insensitive requirement is not handled; you need to lowercase each word before adding it. A clean rewrite: `return {w.lower() for w in text.split()}` — a set comprehension does both jobs at once."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"
+
+- id: q25
+  type: short-answer
+  question: "You have just finished this course. What are the two or three most useful things you can do in the next week to keep improving — and why?"
+  reference: "Three things, roughly in priority order. (1) **Write more Python, ideally every day.** Short exercises on Exercism or Codewars (or a tiny project of your choice) build fluency far faster than reading more theory. Fluency — reaching for the right syntax without thinking — only comes from practice. (2) **Build one small, real project.** Pick something from the list in this module (to-do CLI, password generator, word counter...) and finish a working version. Real projects teach you about design decisions and debugging in a way exercises cannot. (3) **Read other people's code.** After you solve an Exercism problem, read the mentored solutions; on GitHub, read small, well-regarded Python projects. This is the fastest way to pick up idioms and taste. What you should *not* do is immediately jump into advanced topics like decorators, metaclasses, or asyncio — those are solutions to problems you have not hit yet, and trying to use them before you have the underlying problem leads to worse, not better, code."
+  explanation: "There is no single right answer; a good response picks *concrete actions* (not 'keep learning') and gives a reason for each. Strong responses emphasize practice over theory, mention small projects, and often warn against the temptation to jump straight into advanced features. Weak responses are vague ('practice more', 'read a book') or list advanced topics they are not yet ready for."
+  section: "1-what-you-know"
+  sectionTitle: "What you know now"

@@ -1,0 +1,53 @@
+---
+kind: section
+title: "The REPL (interactive mode)"
+order: 2
+moduleSlug: "01-running-python"
+---
+
+The **REPL** — which stands for **Read-Eval-Print Loop** — is an interactive version of Python where you type one line at a time and Python responds immediately. It is the fastest way to answer the question "what does this piece of code actually do?" without having to create a file, save it, and run it.
+
+**Starting the REPL.** Open your terminal and simply type `python` with no filename afterward, and press **Enter**. You should see something like this:
+
+```
+Python 3.12.4 (main, Jun  6 2024, ...) on win32
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+```
+
+That `>>>` at the bottom is called the **prompt**. It is Python's way of saying "I am ready — type something." Whatever you type next and press **Enter** on will be read, evaluated, and the result will be printed. Hence Read-Eval-Print Loop.
+
+**Try this.** At the prompt, type:
+
+```python
+2 + 2
+```
+
+...and press **Enter**. You should see:
+
+```
+4
+```
+
+Notice something subtle: you did **not** write `print(2 + 2)`. You just typed the expression `2 + 2`, and the REPL automatically showed you the value it evaluated to. This is the "print" part of Read-Eval-Print — when you are in the REPL, any expression that produces a value will have that value displayed for you, automatically. In a `.py` file this does not happen; there, you have to ask for `print` explicitly.
+
+**Try more.** The REPL is wonderful for playing around. Experiment:
+
+```python
+>>> 10 * 3
+30
+>>> "ha" * 5
+'hahahahaha'
+>>> "Hello, " + "world!"
+'Hello, world!'
+>>> len("python")
+6
+```
+
+Two quick observations. First, multiplying a string by a number repeats the string that many times — string multiplication is a real and useful thing in Python. Second, `len` is another built-in function; it returns the number of characters in a string. We will meet many more built-in functions in the modules ahead.
+
+**Leaving the REPL.** When you are done, type `exit()` and press **Enter** (the parentheses matter — `exit` without them will give you a helpful reminder rather than actually exiting). On most terminals, pressing **Ctrl+Z** and **Enter** on Windows, or **Ctrl+D** on macOS and Linux, also works.
+
+**When to use the REPL versus a `.py` file.** A good rule of thumb: use the REPL for exploring, experimenting, and answering quick questions ("is `True` capitalized?" "what does `2 ** 10` evaluate to?"). Use a `.py` file when you are writing something you want to keep, share, or run more than once. The REPL forgets everything the moment you exit it; a file remembers forever.
+
+One more point worth making now: the `>>>` prompt is something the REPL shows **you**; you never type `>>>` yourself. If you see `>>>` in course examples, it is a cue that the line is being demonstrated in the REPL. The same code in a `.py` file would be written without `>>>` at the start.

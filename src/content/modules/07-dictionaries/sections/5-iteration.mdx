@@ -1,0 +1,90 @@
+---
+kind: section
+title: "Iterating dictionaries"
+order: 5
+moduleSlug: "07-dictionaries"
+---
+
+Looping over a dictionary is one of the most common things you will do with one. Python gives you a few different patterns depending on what you want — the key alone, the value alone, or both together. You already saw these methods in the last section; this section puts them side by side and covers two practical details: the default loop, and the fact that dictionaries remember the order you put things in.
+
+### The default loop: just the keys
+
+If you write a plain `for` loop over a dictionary, Python hands you the **keys**, one at a time:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+for name in ages:
+    print(name)
+# Ada
+# Linus
+# Grace
+```
+
+Notice that you did not write `ages.keys()` here — just `ages`. Writing `for name in ages:` and `for name in ages.keys():` do exactly the same thing, and Python programmers overwhelmingly prefer the shorter form. When you want keys, loop over the dictionary directly.
+
+If you want both the key and the value inside the loop body, you can of course look up the value yourself:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+for name in ages:
+    print(f"{name} -> {ages[name]}")
+```
+
+That works, but it is not the idiomatic way — each step does an extra lookup for no reason. The cleaner option is `.items()`.
+
+### Both at once: `.items()`
+
+For loops where you need the key **and** the value, use `.items()` with two loop variables:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+for name, age in ages.items():
+    print(f"{name} is {age}.")
+```
+
+The two-variable form — `for name, age in ...` — is called **unpacking**. Each step of the loop gives you a pair, and Python automatically pulls the first element into `name` and the second into `age`. You can name the two variables anything you like; `k, v` is a common short choice, `name, age` is clearer for this example. Pick names that describe the data.
+
+### Values only: `.values()`
+
+When you do not care about the keys — maybe you just want to sum the ages, or find the maximum value — loop over `.values()`:
+
+```python
+ages = {"Ada": 36, "Linus": 54, "Grace": 85}
+total = 0
+for age in ages.values():
+    total += age
+print(total)   # 175
+```
+
+(You could also write that as `sum(ages.values())` — shorter and just as correct.)
+
+### Order is preserved
+
+Here is a question that used to trip people up: when you loop over a dictionary, what order do you get the entries in? The answer, since **Python 3.7**, is wonderfully simple: **the order you inserted them.**
+
+```python
+d = {}
+d["third"] = 3
+d["first"] = 1
+d["second"] = 2
+for k, v in d.items():
+    print(k, v)
+# third 3
+# first 1
+# second 2
+```
+
+The dictionary does not sort by key, does not sort by value, does not use any secret internal order. It just remembers, for each pair, when it was added, and hands them back in that same order. If you overwrite an existing key, the position does not change — only the value updates.
+
+Because Python 3.12 (the version this course uses) is well past 3.7, you can rely on this ordering. A small but common consequence: if you want the pairs in a *different* order — say, alphabetical by key — you have to ask for that explicitly:
+
+```python
+ages = {"Linus": 54, "Ada": 36, "Grace": 85}
+for name in sorted(ages):
+    print(name, ages[name])
+# Ada 36
+# Grace 85
+# Linus 54
+```
+
+`sorted(ages)` takes the keys, sorts them, and hands back a list. The original dictionary is unchanged.

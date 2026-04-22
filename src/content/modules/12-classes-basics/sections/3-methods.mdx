@@ -1,0 +1,112 @@
+---
+kind: section
+title: "Methods"
+order: 3
+moduleSlug: "12-classes-basics"
+---
+
+A **method** is just a function defined inside a class. It works like any other function you already know — you give it a name, parameters, a body, and optionally a `return` statement — with two small differences: it lives indented inside the `class` block, and its first parameter is always `self`.
+
+Let's add a `bark` method to our `Dog` class:
+
+```python
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+
+    def bark(self):
+        print(self.name + " says woof!")
+```
+
+To call the method, you use **dot notation** on an instance:
+
+```python
+rex = Dog("Rex", "Labrador")
+rex.bark()     # Rex says woof!
+```
+
+Two things are happening on that last line. First, `rex.bark` looks up the `bark` method in the `Dog` class. Second, the trailing `()` actually calls it. Just like with `__init__`, Python automatically passes `rex` in as the `self` argument; you do **not** write `rex.bark(rex)`.
+
+## Methods use `self` to read (and write) instance data
+
+The whole point of bundling functions inside a class is that they can reach the instance's attributes through `self`. Inside `bark`, `self.name` looks up the `name` attribute of whichever dog we called it on:
+
+```python
+rex = Dog("Rex", "Labrador")
+buddy = Dog("Buddy", "Poodle")
+
+rex.bark()     # Rex says woof!
+buddy.bark()   # Buddy says woof!
+```
+
+Same method, same single definition — but each call reads from a *different* `self`, so each dog barks with its own name. This is the real magic of methods: the code is written once, but it behaves differently depending on which instance is calling it.
+
+Methods can also **change** the data on the instance by assigning to `self.something`:
+
+```python
+class Dog:
+    def __init__(self, name, breed):
+        self.name = name
+        self.breed = breed
+        self.tricks = []
+
+    def learn(self, trick):
+        self.tricks.append(trick)
+
+    def show_tricks(self):
+        print(self.name + " knows:", self.tricks)
+
+rex = Dog("Rex", "Labrador")
+rex.learn("sit")
+rex.learn("roll over")
+rex.show_tricks()    # Rex knows: ['sit', 'roll over']
+```
+
+Here, `learn` takes an extra argument (`trick`) on top of `self`, and mutates the instance's `tricks` list. Notice how natural the call site reads: `rex.learn("sit")` says what it means.
+
+## Methods can take arguments and return values
+
+A method is still a function. It can accept extra arguments besides `self`, and it can return a value:
+
+```python
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def scaled(self, factor):
+        return Rectangle(self.width * factor, self.height * factor)
+
+r = Rectangle(3, 4)
+print(r.area())          # 12
+big = r.scaled(2)
+print(big.area())        # 48
+```
+
+`area()` takes no extra arguments and returns a number. `scaled(factor)` takes one argument and returns a *brand-new* `Rectangle` instance. This is an extremely common pattern: a method that does a calculation based on `self` and hands the result back.
+
+## Calling a method from another method
+
+A method can call other methods on the same instance through `self`. This is how you break bigger operations into smaller pieces without repeating yourself:
+
+```python
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def describe(self):
+        print("A", self.width, "x", self.height, "rectangle with area", self.area())
+
+r = Rectangle(3, 4)
+r.describe()    # A 3 x 4 rectangle with area 12
+```
+
+Inside `describe`, we call `self.area()` — no `Rectangle.area(self)`, no global function call. `self` is how one method reaches another. You will use this pattern constantly.

@@ -1,0 +1,378 @@
+- id: q01
+  type: mcq
+  question: "What does the `=` sign do in Python?"
+  choices:
+    - "It checks whether the left and right sides are equal, returning `True` or `False`."
+    - "It assigns the value on the right to the variable name on the left."
+    - "It declares a new constant that cannot be changed later."
+    - "It compares values using Python's built-in comparison rules."
+  answer: 1
+  explanation: "`=` is the assignment operator. It takes the value on the right and attaches the name on the left to it. The `==` operator (with two equals signs) is what checks equality."
+  section: "1-variables"
+  sectionTitle: "Variables and assignment"
+
+- id: q02
+  type: mcq
+  question: "Which of the following is **not** a legal Python variable name?"
+  choices:
+    - "`user_name`"
+    - "`_count`"
+    - "`2nd_place`"
+    - "`score2024`"
+  answer: 2
+  explanation: "Variable names cannot start with a digit. `2nd_place` is illegal for that reason. The others are all valid: leading underscores are fine, digits in the middle or end are fine, and underscores anywhere are fine."
+  section: "1-variables"
+  sectionTitle: "Variables and assignment"
+
+- id: q03
+  type: mcq
+  question: "What is the type of the value `3.0` in Python?"
+  choices:
+    - "`int` — the value is a whole number."
+    - "`float` — the presence of the decimal point makes it a float."
+    - "`number` — Python has a single generic number type."
+    - "`str` — numbers with decimal points are stored as strings."
+  answer: 1
+  explanation: "The decimal point is what makes something a float in Python. `3.0` is a `float` even though the fractional part is zero. To get an `int`, you'd write `3` with no decimal point."
+  section: "2-numbers"
+  sectionTitle: "Numbers: int and float"
+
+- id: q04
+  type: mcq
+  question: "What does `10 / 3` evaluate to in Python 3?"
+  choices:
+    - "`3` — integer division, the fractional part is dropped."
+    - "`3.3333333333333335` — `/` is true division and always returns a float."
+    - "`3.33` — Python rounds to two decimal places by default."
+    - "It raises a `TypeError` because `10` is not a float."
+  answer: 1
+  explanation: "In Python 3, the single `/` operator is true division and always returns a `float`, even when both sides are integers. For floor (whole-number) division, use `//` instead: `10 // 3` is `3`."
+  section: "2-numbers"
+  sectionTitle: "Numbers: int and float"
+
+- id: q05
+  type: mcq
+  question: "What is the result of `\"ab\" * 3` in Python?"
+  choices:
+    - "`'ababab'`"
+    - "`'ab ab ab'`"
+    - "`'ab3'`"
+    - "It raises a `TypeError` because strings can't be multiplied."
+  answer: 0
+  explanation: "Multiplying a string by an integer `n` repeats the string `n` times with no separator. So `\"ab\" * 3` produces `'ababab'`. No spaces are inserted between repetitions."
+  section: "3-strings-intro"
+  sectionTitle: "Strings (intro)"
+
+- id: q06
+  type: mcq
+  question: "Which comparison should you use to check whether `x` is equal to `10`?"
+  choices:
+    - "`x = 10`"
+    - "`x == 10`"
+    - "`x equals 10`"
+    - "`x ~ 10`"
+  answer: 1
+  explanation: "`==` (double equals) asks whether the two sides are equal and returns `True` or `False`. A single `=` is assignment — it would set `x` to `10` rather than checking. Python has no `equals` keyword or `~` operator for equality."
+  section: "4-booleans"
+  sectionTitle: "Booleans: True and False"
+
+- id: q07
+  type: mcq
+  question: "What does `int(\"3.14\")` return?"
+  choices:
+    - "`3` — the decimal part is dropped."
+    - "`3.14` — it returns a float."
+    - "It raises a `ValueError` because the string contains a decimal point."
+    - "`0` — invalid strings convert to zero."
+  answer: 2
+  explanation: "`int()` only accepts strings that represent whole numbers. A string like `\"3.14\"` has a decimal point, so `int()` refuses it and raises `ValueError`. To convert it you'd go through float first: `int(float(\"3.14\"))` gives `3`."
+  section: "5-type-conversion"
+  sectionTitle: "Type conversion"
+
+- id: q08
+  type: mcq
+  question: "What does `bool(\"False\")` return?"
+  choices:
+    - "`False` — the string contains the word 'False'."
+    - "`True` — `\"False\"` is a nonempty string, and all nonempty strings are truthy."
+    - "It raises `ValueError`."
+    - "`None`."
+  answer: 1
+  explanation: "`bool()` on a string only looks at whether the string is empty. An empty string `\"\"` is falsy; any nonempty string — including `\"False\"`, `\"0\"`, or a single space `\" \"` — is truthy. The English word inside is ignored."
+  section: "5-type-conversion"
+  sectionTitle: "Type conversion"
+
+- id: q09
+  type: mcq
+  question: "Why is `isinstance(x, int)` preferred over `type(x) == int`?"
+  choices:
+    - "`isinstance` is faster than `type`."
+    - "`isinstance` returns `True` for subtypes too, which is usually what you want; `type(x) == int` only matches exactly."
+    - "`type(x) == int` is deprecated and will be removed from Python."
+    - "`isinstance` works on more built-in types; `type` only works on user-defined classes."
+  answer: 1
+  explanation: "The key difference is subtype handling. `isinstance(x, int)` is `True` if `x` is an `int` or anything that inherits from `int`. `type(x) == int` is `True` only if `x` is exactly an `int`. Most of the time you want the `isinstance` behavior."
+  section: "6-type-checks"
+  sectionTitle: "Checking types"
+
+- id: q10
+  type: mcq
+  question: "What is `len(\"hello world\")`?"
+  choices:
+    - "`10` — spaces don't count."
+    - "`11` — every character counts, including the space."
+    - "`2` — it returns the number of words."
+    - "It raises a `TypeError`."
+  answer: 1
+  explanation: "`len()` on a string returns the total number of characters, and spaces are characters like any others. `\"hello world\"` has 5 + 1 + 5 = 11 characters."
+  section: "3-strings-intro"
+  sectionTitle: "Strings (intro)"
+
+- id: q11
+  type: predict-output
+  code: |
+    x = 5
+    x = x + 3
+    x = x * 2
+    print(x)
+  accepted:
+    - "16"
+    - "16\n"
+  explanation: "Each line reads the current value of `x` before writing a new one. Start: `x` is `5`. After `x = x + 3`: `x` is `8`. After `x = x * 2`: `x` is `16`."
+  section: "1-variables"
+  sectionTitle: "Variables and assignment"
+
+- id: q12
+  type: predict-output
+  code: |
+    a = 7
+    b = 2
+    print(a / b)
+    print(a // b)
+    print(a % b)
+  accepted:
+    - "3.5\n3\n1"
+    - "3.5\n3\n1\n"
+  explanation: "`/` is true division and returns a float: `7 / 2` is `3.5`. `//` is floor division, which drops the fractional part: `7 // 2` is `3`. `%` returns the remainder: `7 = 3*2 + 1`, so `7 % 2` is `1`."
+  section: "2-numbers"
+  sectionTitle: "Numbers: int and float"
+
+- id: q13
+  type: predict-output
+  code: |
+    first = "py"
+    second = "thon"
+    print(first + second)
+    print(first * 3)
+    print(len(first + second))
+  accepted:
+    - "python\npypypy\n6"
+    - "python\npypypy\n6\n"
+  explanation: "`+` concatenates: `\"py\" + \"thon\"` is `\"python\"`. `*` repeats: `\"py\" * 3` is `\"pypypy\"`. `len(\"python\")` is `6`."
+  section: "3-strings-intro"
+  sectionTitle: "Strings (intro)"
+
+- id: q14
+  type: predict-output
+  code: |
+    x = 10
+    print(x > 5)
+    print(x == 10)
+    print(x != 10)
+    print(x <= 10)
+  accepted:
+    - "True\nTrue\nFalse\nTrue"
+    - "True\nTrue\nFalse\nTrue\n"
+  explanation: "`10 > 5` is `True`. `10 == 10` is `True`. `10 != 10` is `False` (they are equal). `10 <= 10` is `True` (less-than-or-equal includes equality)."
+  section: "4-booleans"
+  sectionTitle: "Booleans: True and False"
+
+- id: q15
+  type: predict-output
+  code: |
+    print(int(3.9))
+    print(int(-3.9))
+    print(float("2"))
+    print(str(42) + "!")
+  accepted:
+    - "3\n-3\n2.0\n42!"
+    - "3\n-3\n2.0\n42!\n"
+  explanation: "`int()` on a float truncates toward zero (not toward negative infinity), so `int(3.9)` is `3` and `int(-3.9)` is `-3`. `float(\"2\")` is `2.0`. `str(42)` is `\"42\"`, and `\"42\" + \"!\"` is `\"42!\"`."
+  section: "5-type-conversion"
+  sectionTitle: "Type conversion"
+
+- id: q16
+  type: predict-output
+  code: |
+    print(bool(0))
+    print(bool(0.0))
+    print(bool(""))
+    print(bool(" "))
+    print(bool(-1))
+  accepted:
+    - "False\nFalse\nFalse\nTrue\nTrue"
+    - "False\nFalse\nFalse\nTrue\nTrue\n"
+  explanation: "Falsy values include `0`, `0.0`, and the empty string `\"\"`. A string with just a space in it, `\" \"`, is nonempty, so it's truthy. Any nonzero number — including negative numbers like `-1` — is truthy."
+  section: "5-type-conversion"
+  sectionTitle: "Type conversion"
+
+- id: q17
+  type: predict-output
+  code: |
+    x = True
+    print(type(x) == int)
+    print(isinstance(x, int))
+    print(isinstance(x, bool))
+  accepted:
+    - "False\nTrue\nTrue"
+    - "False\nTrue\nTrue\n"
+  explanation: "`type(x)` is `bool`, not `int`, so the strict equality check is `False`. But `bool` is a subtype of `int` in Python, so `isinstance(x, int)` is `True`. And of course `isinstance(x, bool)` is `True` — `x` is literally a `bool`."
+  section: "6-type-checks"
+  sectionTitle: "Checking types"
+
+- id: q18
+  type: predict-output
+  code: |
+    a = 3
+    b = 4
+    print(a ** b)
+    print(b ** a)
+    print(2 + 3 * 4)
+    print((2 + 3) * 4)
+  accepted:
+    - "81\n64\n14\n20"
+    - "81\n64\n14\n20\n"
+  explanation: "`a ** b` is `3**4` = `81`. `b ** a` is `4**3` = `64`. Without parentheses, `*` has higher precedence than `+`, so `2 + 3*4` is `2 + 12` = `14`. Parentheses force `+` first: `(2+3)*4` = `5*4` = `20`."
+  section: "2-numbers"
+  sectionTitle: "Numbers: int and float"
+
+- id: q19
+  type: fix-bug
+  prompt: "The function `greet` should return a single string combining `\"Hello, \"` and the person's name, but it crashes. Fix it so the tests pass."
+  starter: |
+    def greet(name):
+        return "Hello, " + name + "! You are " + 25 + " years old."
+  tests: |
+    def test_greet_simple():
+        assert greet("Ada") == "Hello, Ada! You are 25 years old."
+    def test_greet_empty_name():
+        assert greet("") == "Hello, ! You are 25 years old."
+    def test_greet_other_name():
+        assert greet("Bob") == "Hello, Bob! You are 25 years old."
+  explanation: "You cannot concatenate a string with an integer using `+`. The `25` needs to be converted with `str()`. Fixed: `return \"Hello, \" + name + \"! You are \" + str(25) + \" years old.\"`."
+  section: "3-strings-intro"
+  sectionTitle: "Strings (intro)"
+
+- id: q20
+  type: fix-bug
+  prompt: "The function `is_teen` should return `True` if `age` is between 13 and 19 inclusive, and `False` otherwise. It currently doesn't work. Fix it."
+  starter: |
+    def is_teen(age):
+        return age > 13 and age < 19
+  tests: |
+    def test_is_teen_13():
+        assert is_teen(13) is True
+    def test_is_teen_19():
+        assert is_teen(19) is True
+    def test_is_teen_15():
+        assert is_teen(15) is True
+    def test_is_teen_12():
+        assert is_teen(12) is False
+    def test_is_teen_20():
+        assert is_teen(20) is False
+  explanation: "The original uses strict `>` and `<`, which excludes the endpoints 13 and 19. The problem says 'inclusive', so use `>=` and `<=`. Fixed: `return age >= 13 and age <= 19`."
+  section: "4-booleans"
+  sectionTitle: "Booleans: True and False"
+
+- id: q21
+  type: fix-bug
+  prompt: "The function `parse_price` should take a string like `\"19.99\"` and return it as a float. It's raising a `ValueError` on valid inputs."
+  starter: |
+    def parse_price(s):
+        return int(s)
+  tests: |
+    def test_parse_price_simple():
+        assert parse_price("19.99") == 19.99
+    def test_parse_price_whole():
+        assert parse_price("5") == 5.0
+    def test_parse_price_zero():
+        assert parse_price("0.0") == 0.0
+    def test_parse_price_returns_float():
+        assert isinstance(parse_price("19.99"), float)
+  explanation: "`int()` rejects strings with a decimal point (like `\"19.99\"`), raising `ValueError`. The correct constructor is `float()`. Fixed: `return float(s)`."
+  section: "5-type-conversion"
+  sectionTitle: "Type conversion"
+
+- id: q22
+  type: fix-bug
+  prompt: "The function `is_number` should return `True` for `int` and `float` values and `False` for anything else. It's using the wrong check and fails on some inputs."
+  starter: |
+    def is_number(x):
+        return type(x) == int or type(x) == float
+  tests: |
+    def test_is_number_int():
+        assert is_number(5) is True
+    def test_is_number_float():
+        assert is_number(3.14) is True
+    def test_is_number_string():
+        assert is_number("5") is False
+    def test_is_number_bool_is_number():
+        # In Python, bool is a subtype of int, so True should count as a number
+        assert is_number(True) is True
+  explanation: "`type(x) == int` rejects `bool` values because `type(True)` is `bool`, not `int`. Since `bool` is a subtype of `int`, `isinstance(True, int)` is `True`. Fix by using `isinstance`: `return isinstance(x, (int, float))`."
+  section: "6-type-checks"
+  sectionTitle: "Checking types"
+
+- id: q23
+  type: refactor
+  prompt: "This code works but uses bad variable names and reassigns through unnecessary temporaries. Refactor it into something a human can read. All tests must still pass. Keep the function name `compute_total`."
+  starter: |
+    def compute_total(a, b, c):
+        x = a
+        y = b
+        z = c
+        t = x * y
+        t2 = t + z
+        return t2
+  tests: |
+    def test_basic():
+        assert compute_total(10, 3, 5) == 35
+    def test_zero_quantity():
+        assert compute_total(10, 0, 5) == 5
+    def test_zero_tax():
+        assert compute_total(10, 3, 0) == 30
+    def test_all_zero():
+        assert compute_total(0, 0, 0) == 0
+  explanation: "Good refactoring: give the parameters meaningful names and drop the temporaries. For example: `def compute_total(price, quantity, tax): return price * quantity + tax`. Python's operator precedence means the parentheses aren't needed. The logic is unchanged, but the code now tells you what it means."
+  section: "1-variables"
+  sectionTitle: "Variables and assignment"
+
+- id: q24
+  type: refactor
+  prompt: "This function checks whether `age` is an adult and returns the appropriate label. Refactor it to store the comparison in a well-named boolean variable rather than checking inline, and use that variable in the `if` statement. Keep the function name `label_for_age`."
+  starter: |
+    def label_for_age(age):
+        if age >= 18:
+            return "adult"
+        else:
+            return "minor"
+  tests: |
+    def test_adult_18():
+        assert label_for_age(18) == "adult"
+    def test_adult_25():
+        assert label_for_age(25) == "adult"
+    def test_minor_17():
+        assert label_for_age(17) == "minor"
+    def test_minor_0():
+        assert label_for_age(0) == "minor"
+  explanation: "A clean refactor: `def label_for_age(age):\\n    is_adult = age >= 18\\n    if is_adult:\\n        return \"adult\"\\n    else:\\n        return \"minor\"`. Storing the comparison result in a boolean with a descriptive name (`is_adult`) makes the `if` line read like plain English. This is a small change but it pays off as conditions grow."
+  section: "4-booleans"
+  sectionTitle: "Booleans: True and False"
+
+- id: q25
+  type: short-answer
+  question: "Explain the difference between the `=` operator and the `==` operator in Python, and why confusing them is a common beginner bug. Give an example of a situation where writing one when you meant the other causes trouble."
+  reference: "`=` is the assignment operator: it takes the value on the right and binds the name on the left to that value. It does not return a boolean and cannot be used to ask a question. `==` is the equality comparison operator: it checks whether the two sides are equal and evaluates to `True` or `False`. Confusing them is common because many fields of math use `=` to mean equality. The typical bug is inside an `if` statement — writing `if x = 5:` instead of `if x == 5:`. In Python 3, this is a `SyntaxError` (assignment is a statement, not an expression, in that position), which is actually helpful because the error is caught immediately. The reverse mistake — writing `x == 5` at the top level when you meant to assign — just silently computes a boolean and throws it away, leaving `x` unchanged, which can be harder to spot."
+  explanation: "Key points the answer should cover: (1) `=` assigns, `==` compares; (2) `=` does not produce a value you can test, `==` produces `True` or `False`; (3) a concrete bug example, ideally an `if` condition where the two are confused. Extra credit for noting that Python 3 catches `if x = 5:` as a `SyntaxError`, so the more dangerous version is writing `x == 5` when you meant `x = 5` — the line runs but does nothing."
+  section: "1-variables"
+  sectionTitle: "Variables and assignment"

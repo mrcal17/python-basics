@@ -1,0 +1,89 @@
+---
+kind: section
+title: "Arguments and defaults"
+order: 3
+moduleSlug: "10-functions"
+---
+
+So far our functions have had simple parameter lists: one or two slots, filled by calling the function with the right number of values. Python gives you more flexibility than that. You can have functions with many parameters, parameters with **default values**, and parameters that are optional. This section covers the basics.
+
+## Positional arguments
+
+When you call a function with plain values, Python matches them to parameters **by position** — first value to first parameter, second to second, and so on. These are called **positional arguments**.
+
+```python
+def rectangle_area(width, height):
+    return width * height
+
+print(rectangle_area(3, 4))     # 12
+print(rectangle_area(4, 3))     # 12
+```
+
+Both calls give 12, but notice that the order matters: the first argument is assigned to `width`, the second to `height`. In this case the math is symmetric so we don't notice, but with a function like `divide(numerator, denominator)`, the order changes the answer completely.
+
+If you pass the wrong number of arguments, Python raises a `TypeError`:
+
+```python
+rectangle_area(3)          # TypeError: missing 1 required positional argument: 'height'
+rectangle_area(3, 4, 5)    # TypeError: takes 2 positional arguments but 3 were given
+```
+
+## Default values
+
+Sometimes a function has a parameter that usually has the same value, and you want to let the caller skip it. You can give a parameter a **default value** by writing `name=value` in the parameter list:
+
+```python
+def greet(name, greeting="Hello"):
+    return greeting + ", " + name + "!"
+
+print(greet("Ada"))                      # Hello, Ada!
+print(greet("Ada", "Good morning"))      # Good morning, Ada!
+```
+
+If the caller provides a value for `greeting`, that value is used. If not, the default `"Hello"` is used. Parameters with defaults are effectively **optional** — the caller can choose to pass them or not.
+
+One rule: parameters with defaults must come *after* parameters without defaults in the definition. This is legal:
+
+```python
+def f(x, y=10):
+    ...
+```
+
+This is not:
+
+```python
+def f(x=10, y):     # SyntaxError: non-default argument follows default argument
+    ...
+```
+
+The reason is simple: if you allowed `def f(x=10, y):` and then called `f(5)`, Python wouldn't know whether `5` meant "use `5` for `x`" or "skip `x`, use `5` for `y`." Putting defaults at the end removes the ambiguity.
+
+## Defaults are evaluated once (the mutable-default gotcha)
+
+One last thing, and we will only mention it in passing here because it deserves a full treatment in the advanced course: Python evaluates default values **only once**, when the function is defined, not each time the function is called. For simple defaults like numbers, strings, or `True`/`False`, this makes no difference and you can forget about it. But if you ever use a *mutable* default like a list or a dictionary, the same list gets shared across every call, which can produce bizarre bugs:
+
+```python
+def append_to(value, target=[]):      # BAD: list is created once, shared forever
+    target.append(value)
+    return target
+
+print(append_to(1))    # [1]
+print(append_to(2))    # [1, 2]  -- surprise!
+print(append_to(3))    # [1, 2, 3]
+```
+
+The idiomatic fix is to use `None` as a **sentinel** — a placeholder that means "no value provided" — and create a fresh list inside the function when needed:
+
+```python
+def append_to(value, target=None):
+    if target is None:
+        target = []
+    target.append(value)
+    return target
+
+print(append_to(1))    # [1]
+print(append_to(2))    # [2]  -- fresh list each call
+print(append_to(3))    # [3]
+```
+
+For now, just remember the rule of thumb: **never use a mutable object (a list, a dict, a set) as a default value.** Use `None` and check for it inside. You will see the full picture in the advanced course.

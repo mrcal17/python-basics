@@ -1,0 +1,98 @@
+---
+kind: section
+title: "Multiple except clauses"
+order: 4
+moduleSlug: "14-errors-exceptions"
+---
+
+Often a block of code can go wrong in more than one way, and you want to respond differently to each. For that, Python lets you stack several `except` clauses onto one `try`.
+
+```python
+def read_age(s):
+    try:
+        n = int(s)
+        return 100 // n
+    except ValueError:
+        return "not a number"
+    except ZeroDivisionError:
+        return "age cannot be zero"
+```
+
+Python tries the exceptions in order, top to bottom, and runs the **first one that matches**. So if `int(s)` raises `ValueError`, the first `except` runs and the second is ignored. If `int(s)` succeeds but `n` is `0`, `100 // n` raises `ZeroDivisionError`, which does not match the first `except` but does match the second. Exactly one `except` block runs per exception — never two.
+
+### Multiple types in one clause
+
+If several exceptions should be handled the same way, you can put them together in a tuple:
+
+```python
+try:
+    value = registry[key]
+except (KeyError, IndexError):
+    value = None
+```
+
+This reads "if a `KeyError` *or* an `IndexError` happens, set `value` to `None`." This is cleaner than writing two separate `except` blocks that both do the same thing.
+
+### Why bare `except:` is a trap
+
+Python lets you write `except:` with no exception type at all. It looks convenient — "catch any error whatsoever" — but it is almost always the wrong thing to do.
+
+```python
+# BAD — please do not do this
+try:
+    do_something()
+except:
+    print("something went wrong")
+```
+
+The reason is that a bare `except` catches **every** exception, including ones that are not really "errors" at all. In particular:
+
+- `KeyboardInterrupt` — raised when the user presses Ctrl+C to stop the program. If your bare `except` swallows this, the user cannot cancel your program the normal way.
+- `SystemExit` — raised by `sys.exit()` to end the program cleanly. A bare `except` will also eat that.
+- `MemoryError`, `GeneratorExit`, and other internal signals Python uses for bookkeeping.
+
+The practical effect is that your "defensive" `except:` makes the program *harder* to control and *harder* to debug, because now no error can escape — including the ones that should. Instead, catch the specific exception type you expected, or, if you truly must catch everything a program might reasonably raise, use `except Exception:`:
+
+```python
+try:
+    do_something()
+except Exception as e:
+    print("something went wrong:", e)
+```
+
+`Exception` is the common ancestor of all the "ordinary" errors (`ValueError`, `TypeError`, `KeyError`, and so on) but *not* of `KeyboardInterrupt` or `SystemExit`. So `except Exception:` still lets the user press Ctrl+C to kill the program. If you are going to be broad, be broad this way, not with a bare `except`.
+
+### Order matters: specific before general
+
+If you mix specific and general handlers, put the specific ones first:
+
+```python
+try:
+    value = do_something()
+except ValueError:
+    print("bad value")
+except Exception as e:
+    print("some other failure:", e)
+```
+
+Because Python picks the **first matching** clause, reversing these two would mean `Exception` always matches first and `ValueError` would never run — since `ValueError` is itself a kind of `Exception`. As a rule of thumb: narrow down, do not widen up. In most small programs you will only catch specific types and will not need a catch-all at all.
+
+### A recap in one picture
+
+```python
+try:
+    risky()                         # code that might fail
+except ValueError:                  # handle this specifically
+    ...
+except (KeyError, IndexError):      # handle these two the same way
+    ...
+except Exception as e:              # broad last-resort (use sparingly)
+    ...
+```
+
+- One `try`, many `except`s.
+- First match wins.
+- Specific first, broad last.
+- Never use a bare `except:`.
+
+With this, you can write a block of code that politely handles three or four different anticipated failures and still lets unexpected bugs crash loudly so you can see them. In the final section we look at the other direction: *raising* exceptions from your own code.

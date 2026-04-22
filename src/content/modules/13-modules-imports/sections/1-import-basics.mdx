@@ -1,0 +1,79 @@
+---
+kind: section
+title: "import"
+order: 1
+moduleSlug: "13-modules-imports"
+---
+
+The `import` statement is how you bring a module's contents into your program. In its simplest form, it looks like this:
+
+```python
+import math
+```
+
+That single line tells Python: "find the module named `math` and make it available to me." After running it, you have a new name in your program — `math` — that you can use to reach anything the module provides. You access what's inside with a dot:
+
+```python
+import math
+
+print(math.sqrt(4))    # 2.0
+print(math.pi)         # 3.141592653589793
+print(math.floor(3.7)) # 3
+```
+
+The pattern is always the same: `module_name.thing_inside`. Read the dot as "look inside." `math.sqrt` means "the `sqrt` function that lives inside the `math` module."
+
+You only need to `import` a module once per file. Most Python programs put all their imports at the very top of the file, above everything else, so a reader can see at a glance what outside code the program depends on.
+
+## `from ... import ...`
+
+Sometimes you want just one specific thing from a module, and you don't want to type the module name every time. The `from ... import ...` form pulls a specific name straight into your program:
+
+```python
+from math import sqrt
+
+print(sqrt(4))    # 2.0 — no `math.` prefix
+print(sqrt(25))   # 5.0
+```
+
+Now `sqrt` is its own name, as if you'd defined the function yourself. This reads nicely when you're going to use one function a lot. You can grab several things at once, separated by commas:
+
+```python
+from math import sqrt, pi, floor
+
+print(sqrt(pi))    # 1.7724538509055159
+print(floor(3.7))  # 3
+```
+
+There's a third form, `from math import *`, which grabs *everything* the module exposes. Don't use it. It clutters your program with names you didn't ask for, and it makes it impossible for a reader to tell where any given function came from. Always list what you want explicitly.
+
+## Aliasing with `as`
+
+You can rename a module as you import it using `as`. This is common when a module's name is long, or when the community has agreed on a standard nickname:
+
+```python
+import numpy as np
+
+arr = np.array([1, 2, 3])
+```
+
+After `import numpy as np`, the name `numpy` doesn't exist in your program — only `np` does. You'll see `import numpy as np`, `import pandas as pd`, and `import matplotlib.pyplot as plt` so often in real code that they're practically reflexes. Don't invent your own aliases for well-known libraries; stick with the community conventions.
+
+You can also alias a single imported name:
+
+```python
+from math import sqrt as square_root
+
+print(square_root(9))   # 3.0
+```
+
+That's rarely useful, but it's there when two imports would otherwise collide (for example, if two modules both export something called `parse`).
+
+## Which form should I use?
+
+- `import math`, then `math.sqrt(...)` — the clearest for a reader. They can see exactly where `sqrt` came from. Prefer this in most cases.
+- `from math import sqrt`, then `sqrt(...)` — fine when you're using one or two names heavily and the meaning is obvious.
+- `import numpy as np` — use when the community has a standard alias, or when the full name is cumbersome.
+- `from math import *` — don't.
+
+Once you've imported a module, everything it contains is yours to use. The next section shows how to write your own.

@@ -1,0 +1,48 @@
+---
+kind: section
+title: "Strings are immutable"
+order: 6
+moduleSlug: "03-strings"
+---
+
+Here is one of the most important facts about strings in Python, and one that catches a lot of beginners by surprise: **strings are immutable**. "Immutable" is a word that just means "cannot be changed." Once a string exists, the characters inside it are fixed forever. You cannot reach in and swap one character out for another.
+
+If you try, Python stops you:
+
+```python
+s = "hello"
+s[0] = "X"
+# TypeError: 'str' object does not support item assignment
+```
+
+The error is blunt on purpose. Python is telling you: "strings do not allow this." Indexing lets you *read* a character out of a string (`s[0]` gives you `"h"`), but it does not let you write a new character into an existing string. There is no way to make `s[0] = "X"` work — not by phrasing it differently, not by using a method, not ever.
+
+At this point a lot of beginners ask a reasonable question: "But I clearly need to change strings sometimes! What am I supposed to do?" The answer is that you do not change a string in place — you **build a new one** and give it the same variable name as before. In Python this pattern shows up everywhere with immutable values:
+
+```python
+s = "hello"
+s = "X" + s[1:]
+print(s)
+# Xello
+```
+
+Let us walk through that second line carefully. `s[1:]` is a slice that gives you everything from index 1 to the end of the original string — that is the string `"ello"`. Then `"X" + s[1:]` concatenates `"X"` and `"ello"` to produce a brand-new string `"Xello"`. Finally, `s = ...` reassigns the name `s` to point at this new string. The original `"hello"` was never touched; it has simply been *thrown away* because no variable refers to it any more.
+
+This is the mental model you want: a variable in Python is a **name** that points to a value. Saying `s = "X" + s[1:]` does not modify the thing `s` used to point at — it points `s` at something new.
+
+Every string method you saw in the previous section behaves the same way. `.upper()` does not change the string it was called on; it returns a brand-new string:
+
+```python
+name = "alice"
+name.upper()        # returns "ALICE" but this line discards it!
+print(name)
+# alice
+
+name = name.upper() # to keep the change, reassign
+print(name)
+# ALICE
+```
+
+This is such a common mistake that it is worth saying twice: **calling a string method alone does nothing useful.** You have to assign the result somewhere, usually back to the same variable.
+
+Why does Python work this way? Immutability makes strings safer, faster, and usable as keys in dictionaries and members of sets (a fact you will care about in later modules). The trade-off is this small shift in mindset: you do not edit strings, you replace them. Get used to writing `s = s.strip()` instead of trying to strip `s` in place, and you will be in good shape for the rest of the course.

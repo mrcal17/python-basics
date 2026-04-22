@@ -1,0 +1,30 @@
+---
+kind: module
+title: "Errors and Exceptions"
+order: 14
+---
+
+Programs go wrong. The user types a word when your code expected a number. A file you wanted to open does not exist. A list index is one past the end. A dictionary key is missing. Whenever Python meets a situation it cannot carry on from, it raises an **exception** — a special kind of value that describes what went wrong and, if nothing catches it, stops the program with a **traceback**.
+
+Up to now you have probably treated tracebacks as a scary wall of red text that means "something is broken." In this module we flip that around. A traceback is just a report, written in a regular format, and once you know how to read it, it is one of the fastest debugging tools you have. Even better, Python lets you *catch* exceptions when you expect them and deal with them calmly — showing a nice message, asking the user to try again, falling back to a default — instead of letting your program crash.
+
+Here is the shape of what you are about to learn. When something goes wrong, Python *raises* an exception. You can *catch* that exception with a `try` / `except` block and decide what to do next. You can also *raise* exceptions yourself when your own code detects something wrong — for example, a function that receives a negative number when it needed a positive one. Every exception has a **type** (like `ValueError` or `IndexError`) and a **message** (like `"invalid literal for int()"`). The type tells you what kind of problem it is; the message tells you the specifics.
+
+```python
+try:
+    n = int(input("Enter a number: "))
+except ValueError:
+    print("That was not a valid number.")
+```
+
+This module is the beginner's tour. We will cover:
+
+- **Reading tracebacks** — the structure Python prints when a program crashes, and what to look for first.
+- **Common error types** — the short list of exception types you will meet in your first hundred bugs, with one-line examples of each.
+- **`try` and `except`** — the basic syntax for catching an exception and continuing.
+- **Multiple `except` clauses** — handling different problems differently, and why the tempting shortcut `except:` by itself is a trap.
+- **Raising exceptions** — how to signal an error yourself with `raise`, and the rule of thumb for when to raise versus returning a signal value like `None`.
+
+That is all you need to write small programs that fail gracefully. Python's exception system has many more features — custom exception classes, exception chaining, `finally` blocks, `else` on `try` — but you do not need them yet. Get these basics right and you will already write code that is dramatically more reliable than beginners typically do.
+
+Use the table of contents below to work through each section in order.

@@ -1,0 +1,104 @@
+---
+kind: section
+title: "Reading files"
+order: 3
+moduleSlug: "11-input-output"
+---
+
+A **file** on your computer's disk is ultimately just a sequence of characters (or bytes) that has been given a name and saved somewhere. To work with a file in Python, you **open** it, which gives you back a file object. You read data out of that object using its methods, and then you close it when you are done. This section covers the three main ways to read a file; the next two sections cover writing and closing.
+
+## Opening a file
+
+The built-in function is `open()`. The simplest call takes a path as a string:
+
+```python
+f = open("notes.txt")
+```
+
+This opens the file at the path `"notes.txt"` (relative to whatever directory your program is running in) for **reading**. The variable `f` now holds a file object. If the file does not exist, `open()` raises `FileNotFoundError`.
+
+Once you have the file object, you can read from it. The simplest method is `.read()`, which slurps the entire contents of the file into one big string:
+
+```python
+f = open("notes.txt")
+content = f.read()
+print(content)
+f.close()
+```
+
+That `f.close()` at the end is important — we will come back to it shortly. For now, notice the pattern: open, read, close.
+
+## The preferred idiom: `with`
+
+The code above works, but Python programmers almost never write it that way. Instead we use a **`with` statement**, which automatically closes the file when the block ends, even if something goes wrong inside:
+
+```python
+with open("notes.txt") as f:
+    content = f.read()
+print(content)
+```
+
+Read that as: "open `notes.txt` as `f`, and within the indented block, `f` is available." When the block ends, Python closes the file for you. This is the idiom you should use almost every time — it is shorter, safer, and the whole Python community recognises it on sight. We will cover the details of why `with` matters in section 5.
+
+## `.readlines()` — get a list of lines
+
+Sometimes you want the file split up into lines rather than one big string. The `.readlines()` method returns a list where each element is one line of the file:
+
+```python
+with open("notes.txt") as f:
+    lines = f.readlines()
+
+print(len(lines))       # how many lines
+print(lines[0])         # the first line
+```
+
+There is one small thing to know: each line in the list **includes the trailing newline character** `"\n"` (except possibly the very last line, if the file does not end with a newline). So if `notes.txt` contains:
+
+```
+hello
+world
+```
+
+then `lines` is `["hello\n", "world\n"]`, not `["hello", "world"]`. When you want to work with the content of each line, you will usually want to strip that newline with the string method `.rstrip()`:
+
+```python
+with open("notes.txt") as f:
+    lines = f.readlines()
+
+for line in lines:
+    clean = line.rstrip("\n")
+    print(f"got: {clean}")
+```
+
+## Iterating line by line — the memory-friendly way
+
+`.readlines()` loads the whole file into memory as a list. That is fine for small files, but if the file is huge (say, a multi-gigabyte log), you want to process it **one line at a time** instead. File objects are iterable, which means you can loop over them directly:
+
+```python
+with open("notes.txt") as f:
+    for line in f:
+        print(line.rstrip("\n"))
+```
+
+Each iteration gives you the next line as a string (again, including the trailing `"\n"`). Python only holds one line in memory at a time, which scales to any file size.
+
+## A summary of the three reading styles
+
+Given the same file, these three patterns all do something useful:
+
+```python
+# 1. Read everything as one big string.
+with open("notes.txt") as f:
+    content = f.read()
+
+# 2. Read everything as a list of lines.
+with open("notes.txt") as f:
+    lines = f.readlines()
+
+# 3. Iterate one line at a time (best for large files).
+with open("notes.txt") as f:
+    for line in f:
+        ...
+```
+
+Pick whichever one matches the shape of your problem. For most small scripts, the first two are perfectly fine. For anything that might be large, reach for the third.

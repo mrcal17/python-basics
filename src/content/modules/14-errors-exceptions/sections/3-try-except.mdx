@@ -1,0 +1,93 @@
+---
+kind: section
+title: "try and except"
+order: 3
+moduleSlug: "14-errors-exceptions"
+---
+
+When you *expect* that a piece of code might fail — asking the user for a number, opening a file, dividing — you can wrap it in a `try` block and attach an `except` block that runs only if something goes wrong. Here is the basic shape:
+
+```python
+try:
+    n = int(input("Enter a number: "))
+    print("You entered", n)
+except ValueError:
+    print("That was not a valid number.")
+```
+
+Read it out loud: "**Try** this code. **Except** if a `ValueError` happens — in which case, do that instead." If the user types `42`, the `except` block never runs and the program carries on. If the user types `hello`, `int()` raises `ValueError`, Python jumps out of the `try` block and into the `except` block, runs the friendly message, and *continues* past the whole construct. No crash, no traceback.
+
+### The two blocks
+
+A `try` / `except` has exactly two parts you need right now:
+
+- **The `try:` block** holds the code that might fail. Everything you put in here is "protected" — if any exception is raised, execution jumps to the `except`.
+- **The `except SomeException:` block** holds the code that runs *only* if a matching exception was raised in the `try` block.
+
+If no exception happens, the `except` block is skipped entirely. If an exception happens but its type does not match what you caught, the exception keeps propagating (and will crash your program if nothing else catches it). **That is a feature, not a bug**: you only want to handle errors you anticipated and know how to recover from.
+
+### Catching a specific exception type
+
+Always name the exception type you are catching. It is the difference between "I was expecting this specific thing to go wrong" and "silence every possible failure." The specific version tells future-you (and readers) exactly what you thought could happen.
+
+```python
+def safe_int(s):
+    try:
+        return int(s)
+    except ValueError:
+        return None
+
+print(safe_int("42"))     # 42
+print(safe_int("hello"))  # None
+```
+
+If `int(s)` succeeds, its result is returned. If it raises `ValueError`, we return `None` instead. Notice that other kinds of errors — say, calling `safe_int(None)`, which would raise `TypeError` — are *not* caught by this `except` and would still crash. That is correct: we said we were prepared for bad string contents, not for totally wrong argument types.
+
+### Getting the exception object with `as`
+
+Sometimes you want to look at the exception itself — for its message, or to log it somewhere. You use the `as` clause to give the exception a name inside the `except` block:
+
+```python
+try:
+    n = int("hello")
+except ValueError as e:
+    print("Could not convert:", e)
+```
+
+This prints:
+
+```
+Could not convert: invalid literal for int() with base 10: 'hello'
+```
+
+The variable `e` is bound to the exception object. You can call `str(e)` on it (or just put it in an f-string) to get the message. You can also check `type(e).__name__` to get the type name as a string, although you usually already know the type — it is what you wrote in the `except`.
+
+### The `as` variable is scoped to the `except` block
+
+This is a small but surprising gotcha. After the `except` block finishes, the variable you created with `as` is **deleted**. You cannot use it later in the function.
+
+```python
+try:
+    n = int("hello")
+except ValueError as e:
+    print("oops:", e)
+
+print(e)   # NameError: name 'e' is not defined
+```
+
+If you need to refer to the error message later, copy it out into another variable first:
+
+```python
+try:
+    n = int("hello")
+except ValueError as e:
+    err_msg = str(e)
+
+print(err_msg)   # fine — err_msg was created outside the except scope
+```
+
+Most of the time this does not matter — you just deal with the error inside the `except` block and move on. But when it bites, it is baffling if you do not know about it.
+
+### A quick mental model
+
+Think of `try` / `except` as a safety net stretched under a bit of code. If the code walks the tightrope successfully, the net is never used. If it falls, it lands in the net (the `except` block) instead of on the floor (a crash). The more specific the `except`, the smaller and more targeted the net — and that is usually what you want. Next section: what happens when you need more than one net for different kinds of falls.

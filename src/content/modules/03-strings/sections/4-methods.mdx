@@ -1,0 +1,79 @@
+---
+kind: section
+title: "Common string methods"
+order: 4
+moduleSlug: "03-strings"
+---
+
+Every string in Python comes with a collection of small built-in functions attached to it, called **methods**. You call a method on a string by writing the string (or its variable), then a dot `.`, then the method name with parentheses — for example `"hello".upper()`. Methods often take **arguments** inside the parentheses, and they always return a *new* string (or sometimes a list, or a boolean). The original string is never changed — we will come back to that important fact in the last section of this module.
+
+Here are the handful of string methods you will reach for almost every day.
+
+`.upper()` and `.lower()` return a new string with all the letters converted to upper case or lower case:
+
+```python
+print("Hello".upper())
+# HELLO
+print("Hello".lower())
+# hello
+```
+
+`.strip()` returns a new string with whitespace (spaces, tabs, newlines) removed from the beginning and the end, but not from the middle. This is extremely useful when you are reading text from a file or from user input, where trailing newlines and stray spaces often sneak in:
+
+```python
+print("   hello   ".strip())
+# hello
+```
+
+`.replace(old, new)` returns a new string in which every occurrence of `old` has been replaced with `new`:
+
+```python
+print("I like cats".replace("cats", "dogs"))
+# I like dogs
+```
+
+`.split(sep)` breaks a string into a **list** of smaller strings, cutting the original wherever it finds the **separator** `sep`:
+
+```python
+print("a,b,c".split(","))
+# ['a', 'b', 'c']
+```
+
+If you call `.split()` with no argument at all, it splits on runs of any whitespace, which is usually what you want for breaking a sentence into words:
+
+```python
+print("one  two\tthree".split())
+# ['one', 'two', 'three']
+```
+
+The mirror image of split is `.join`. It is called *on the separator* and takes a list of strings to glue together:
+
+```python
+words = ["one", "two", "three"]
+print(" ".join(words))
+# one two three
+print("-".join(words))
+# one-two-three
+```
+
+Read `" ".join(words)` as "join the words, putting a space between each one." It looks backwards at first — why is the method on the separator and not on the list? — but you get used to it, and it is the standard Python pattern for assembling text from a list.
+
+`.startswith(prefix)` and `.endswith(suffix)` return `True` or `False` depending on whether the string begins or ends with the given piece of text:
+
+```python
+print("report.pdf".endswith(".pdf"))
+# True
+print("https://example.com".startswith("https://"))
+# True
+```
+
+Finally, `.find(sub)` searches the string for a given **substring** and returns the index of the first match, or `-1` if the substring is not present:
+
+```python
+print("hello world".find("world"))
+# 6
+print("hello world".find("xyz"))
+# -1
+```
+
+These nine methods will carry you an enormous distance. You can chain them together on one line — for example `"  Hello World  ".strip().lower().replace(" ", "-")` — because each method returns a string that the next method can be called on in turn.

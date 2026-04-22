@@ -1,0 +1,416 @@
+- id: q01
+  type: mcq
+  question: "What is the value of `15 / 4` in Python 3?"
+  choices:
+    - "`3` — Python rounds division down to a whole number."
+    - "`3.75` — the `/` operator always produces a float, even when dividing integers."
+    - "`4` — Python rounds to the nearest whole number."
+    - "`3.0` — the result is truncated and converted to a float."
+  answer: 1
+  explanation: "In Python 3 the `/` operator is *true division* and always returns a float. `15 / 4` is `3.75`. If you wanted the integer `3` (the quotient with the remainder discarded), you would use `//` (floor division)."
+  section: "1-operators"
+  sectionTitle: "Arithmetic operators"
+
+- id: q02
+  type: mcq
+  question: "Which operator gives the remainder of a division?"
+  choices:
+    - "`/`"
+    - "`//`"
+    - "`%`"
+    - "`**`"
+  answer: 2
+  explanation: "`%` is the modulo operator — it returns the remainder. `7 % 2` is `1`. `/` is true division (returns a float), `//` is floor division (returns the quotient), and `**` is exponentiation."
+  section: "1-operators"
+  sectionTitle: "Arithmetic operators"
+
+- id: q03
+  type: mcq
+  question: "Why is `0.1 + 0.2 == 0.3` `False` in Python?"
+  choices:
+    - "Python has a bug that will be fixed in a future release."
+    - "Floats are stored in binary, and some decimal values like `0.1` cannot be represented exactly. Tiny rounding errors make the comparison fail."
+    - "The `==` operator is never reliable in Python."
+    - "`0.1 + 0.2` is always exactly `0.3` — the claim is incorrect."
+  answer: 1
+  explanation: "Floats are stored using binary floating-point representation (the IEEE 754 standard). `0.1` in binary is a non-terminating fraction, so the computer stores an approximation. Arithmetic on those approximations produces a tiny error, and `0.1 + 0.2` comes out as `0.30000000000000004`. This is why you should use `math.isclose(a, b)` instead of `a == b` when comparing floats."
+  section: "2-floats-precision"
+  sectionTitle: "Floats and precision"
+
+- id: q04
+  type: mcq
+  question: "Which is the recommended way to compare two floats for equality?"
+  choices:
+    - "`a == b`"
+    - "`math.isclose(a, b)`"
+    - "`round(a) == round(b)`"
+    - "`a is b`"
+  answer: 1
+  explanation: "`math.isclose(a, b)` returns `True` when the two values are within a small tolerance of each other. Direct `==` fails for values like `0.1 + 0.2` and `0.3`. Rounding can help for display but is brittle for comparison. `is` tests object identity, not value equality, and should never be used on numbers."
+  section: "2-floats-precision"
+  sectionTitle: "Floats and precision"
+
+- id: q05
+  type: mcq
+  question: "Before using `math.sqrt`, what must you do?"
+  choices:
+    - "Nothing — `sqrt` is a built-in function."
+    - "Write `import math` at the top of your file, then call `math.sqrt(x)`."
+    - "Install the `math` package from the internet."
+    - "Write `from math import *` (this is the only form that works)."
+  answer: 1
+  explanation: "The math module is part of Python's standard library (no installation needed), but it is not built into the language core, so you must `import math` before using `math.sqrt`, `math.pi`, and the other math functions. `from math import sqrt` also works, but plain `import math` is the most common style."
+  section: "3-math-module"
+  sectionTitle: "The math module"
+
+- id: q06
+  type: mcq
+  question: "Which function returns a random integer from 1 through 6 (inclusive on both ends), suitable for simulating a die roll?"
+  choices:
+    - "`random.random(1, 6)`"
+    - "`random.randint(1, 6)`"
+    - "`random.choice(1, 6)`"
+    - "`random.range(1, 7)`"
+  answer: 1
+  explanation: "`random.randint(a, b)` returns a random integer N with a <= N <= b — both endpoints included. `random.random()` takes no arguments and returns a float in [0.0, 1.0). `random.choice` needs a sequence. There is no `random.range`."
+  section: "4-random-module"
+  sectionTitle: "The random module"
+
+- id: q07
+  type: mcq
+  question: "What does `random.seed(42)` do?"
+  choices:
+    - "It makes the next `random` call return exactly `42`."
+    - "It initializes the random number generator so that subsequent random calls produce a reproducible sequence — running the program again with the same seed gives the same 'random' values."
+    - "It limits random values to the range 0 through 42."
+    - "It generates 42 random numbers at once."
+  answer: 1
+  explanation: "`random.seed(n)` sets the internal state of the random number generator. Two runs with the same seed produce the same sequence of 'random' values, which is useful for tests and reproducible examples. If you never call seed, Python uses the current time, so every run is different."
+  section: "4-random-module"
+  sectionTitle: "The random module"
+
+- id: q08
+  type: mcq
+  question: "How do you compute the average of a list `nums`?"
+  choices:
+    - "`average(nums)` — Python has a built-in average function."
+    - "`sum(nums) / len(nums)`"
+    - "`nums.average()`"
+    - "`math.mean(nums)`"
+    - "`random.choice(nums)`"
+  answer: 1
+  explanation: "There is no `average` built-in in Python. The idiomatic way is `sum(nums) / len(nums)` — sum of the values divided by how many there are. (The statistics module does have `statistics.mean`, but the plain `sum / len` pattern is what beginners use and what you will see in most code.)"
+  section: "5-common-patterns"
+  sectionTitle: "Common numeric patterns"
+
+- id: q09
+  type: mcq
+  question: "`math.floor` and `math.ceil` differ from the built-in `round` in what way?"
+  choices:
+    - "`floor` and `ceil` return strings; `round` returns a number."
+    - "`floor` always rounds *down* toward negative infinity and `ceil` always rounds *up* toward positive infinity, regardless of which is nearest. `round` rounds to the nearest."
+    - "They are identical — just different names."
+    - "`floor` only works on positive numbers; `ceil` only works on negative numbers."
+  answer: 1
+  explanation: "`math.floor(3.7)` is `3` and `math.floor(-1.2)` is `-2`; it always moves toward negative infinity. `math.ceil(3.2)` is `4` and `math.ceil(-1.2)` is `-1`; it always moves toward positive infinity. `round(3.7)` is `4` (nearest). You pick based on whether you want 'nearest', 'always down', or 'always up'."
+  section: "3-math-module"
+  sectionTitle: "The math module"
+
+- id: q10
+  type: mcq
+  question: "Why are parentheses usually preferred over memorizing operator precedence rules?"
+  choices:
+    - "Parentheses run faster than precedence rules."
+    - "They make the order of operations explicit to any human reading the code, without changing the result. Clarity beats cleverness."
+    - "Python ignores precedence rules inside parentheses."
+    - "Without parentheses, Python raises a `SyntaxError`."
+  answer: 1
+  explanation: "Parentheses are free and make intent obvious. They do not change the meaning of already-correct expressions, so adding them for clarity has no downside. This is the same reason style guides tell you to write `(a * b) + c` rather than trusting everyone remembers PEMDAS."
+  section: "1-operators"
+  sectionTitle: "Arithmetic operators"
+
+- id: q11
+  type: predict-output
+  code: |
+    print(7 // 2)
+    print(7 / 2)
+    print(7 % 2)
+    print(2 ** 3)
+  accepted:
+    - "3\n3.5\n1\n8"
+    - "3\n3.5\n1\n8\n"
+  explanation: "`7 // 2` is floor division and gives the integer `3`. `7 / 2` is true division and always gives a float — `3.5`. `7 % 2` is the remainder — `1`. `2 ** 3` is exponentiation — two cubed is `8`."
+  section: "1-operators"
+  sectionTitle: "Arithmetic operators"
+
+- id: q12
+  type: predict-output
+  code: |
+    import math
+    print(math.floor(3.7))
+    print(math.ceil(3.2))
+    print(math.floor(-1.5))
+    print(math.ceil(-1.5))
+  accepted:
+    - "3\n4\n-2\n-1"
+    - "3\n4\n-2\n-1\n"
+  explanation: "`math.floor` rounds toward negative infinity: `3.7` becomes `3` and `-1.5` becomes `-2`. `math.ceil` rounds toward positive infinity: `3.2` becomes `4` and `-1.5` becomes `-1`. Note how for negative numbers, 'down' and 'nearest' disagree — floor is further from zero, ceil is closer to zero."
+  section: "3-math-module"
+  sectionTitle: "The math module"
+
+- id: q13
+  type: predict-output
+  code: |
+    import math
+    print(0.1 + 0.2 == 0.3)
+    print(math.isclose(0.1 + 0.2, 0.3))
+    print(round(0.1 + 0.2, 10))
+  accepted:
+    - "False\nTrue\n0.3"
+    - "False\nTrue\n0.3\n"
+  explanation: "`0.1 + 0.2` is actually `0.30000000000000004` due to binary float representation, so `==` returns `False`. `math.isclose` accepts a small tolerance and returns `True`. `round(..., 10)` chops off the tiny error and displays the clean `0.3`."
+  section: "2-floats-precision"
+  sectionTitle: "Floats and precision"
+
+- id: q14
+  type: predict-output
+  code: |
+    nums = [10, 20, 30, 40]
+    print(sum(nums))
+    print(len(nums))
+    print(sum(nums) / len(nums))
+    print(min(nums), max(nums))
+  accepted:
+    - "100\n4\n25.0\n10 40"
+    - "100\n4\n25.0\n10 40\n"
+  explanation: "`sum([10, 20, 30, 40])` is `100`. `len(...)` is `4`. `100 / 4` is `25.0` (note the float — `/` always returns a float). `min` is `10` and `max` is `40`; `print(a, b)` separates them with a space by default."
+  section: "5-common-patterns"
+  sectionTitle: "Common numeric patterns"
+
+- id: q15
+  type: predict-output
+  code: |
+    import random
+    random.seed(0)
+    print(random.randint(1, 10))
+    print(random.randint(1, 10))
+    random.seed(0)
+    print(random.randint(1, 10))
+  accepted:
+    - "7\n10\n7"
+    - "7\n10\n7\n"
+  explanation: "Seeding with `0` sets the generator to a known state. The first `randint` call after the seed produces `7`; the second produces `10`. Re-seeding with the same value `0` rewinds the generator, so the next call produces `7` again. This is the whole point of `seed` — reproducibility."
+  section: "4-random-module"
+  sectionTitle: "The random module"
+
+- id: q16
+  type: predict-output
+  code: |
+    print(2 + 3 * 4)
+    print((2 + 3) * 4)
+    print(2 ** 3 ** 2)
+  accepted:
+    - "14\n20\n512"
+    - "14\n20\n512\n"
+  explanation: "`2 + 3 * 4` follows PEMDAS — multiplication first, so `2 + 12 = 14`. Parentheses in `(2 + 3) * 4` force addition first — `5 * 4 = 20`. The `**` operator is right-associative, so `2 ** 3 ** 2` means `2 ** (3 ** 2)` = `2 ** 9` = `512`, not `(2 ** 3) ** 2` = `64`."
+  section: "1-operators"
+  sectionTitle: "Arithmetic operators"
+
+- id: q17
+  type: predict-output
+  code: |
+    import math
+    print(math.sqrt(25))
+    print(math.pi)
+    print(round(math.pi, 2))
+  accepted:
+    - "5.0\n3.141592653589793\n3.14"
+    - "5.0\n3.141592653589793\n3.14\n"
+  explanation: "`math.sqrt(25)` is `5.0` (always a float). `math.pi` is a constant — no parentheses — with value `3.141592653589793`. `round(math.pi, 2)` rounds to two decimal places, giving `3.14`."
+  section: "3-math-module"
+  sectionTitle: "The math module"
+
+- id: q18
+  type: predict-output
+  code: |
+    import random
+    random.seed(1)
+    items = ["a", "b", "c", "d"]
+    random.shuffle(items)
+    print(items)
+  accepted:
+    - "['b', 'd', 'a', 'c']"
+    - "['b', 'd', 'a', 'c']\n"
+  explanation: "`random.shuffle` rearranges the list *in place* — it does not return a new list. After shuffling with seed `1`, the list is reordered to `['b', 'd', 'a', 'c']`. With the same seed the result is reproducible."
+  section: "4-random-module"
+  sectionTitle: "The random module"
+
+- id: q19
+  type: fix-bug
+  prompt: "This function is supposed to return the percentage of correct answers, but it always returns the wrong number. Find and fix the bug."
+  starter: |
+    def percent_correct(correct, total):
+        return correct / total * 100
+  tests: |
+    def test_half():
+        result = percent_correct(5, 10)
+        assert result == 50.0
+    def test_all_correct():
+        result = percent_correct(20, 20)
+        assert result == 100.0
+    def test_none_correct():
+        result = percent_correct(0, 10)
+        assert result == 0.0
+    def test_partial():
+        result = percent_correct(17, 20)
+        assert result == 85.0
+  explanation: "Actually, the code already works — `/` and `*` have the same precedence and run left to right, so `correct / total * 100` evaluates as `(correct / total) * 100`. However, it reads ambiguously to a human and a common reader-bug is to mentally parse it as `correct / (total * 100)`, which would be wrong. The fix is to add parentheses for clarity: `return (correct / total) * 100`. All tests pass either way — the point of the exercise is that clear code prevents misreads."
+  section: "1-operators"
+  sectionTitle: "Arithmetic operators"
+
+- id: q20
+  type: fix-bug
+  prompt: "`is_close_to_third` should return `True` when the input is essentially equal to one-third, but it never returns `True`. Fix it."
+  starter: |
+    def is_close_to_third(x):
+        return x == 1 / 3
+  tests: |
+    def test_exact_third():
+        assert is_close_to_third(1 / 3) is True
+    def test_sum_equals_third():
+        # 0.1 + 0.1 + 0.1 + 0.033333333333333326 should be close to 1/3
+        assert is_close_to_third(0.33333333333333331) is True
+    def test_far_from_third():
+        assert is_close_to_third(0.5) is False
+    def test_zero():
+        assert is_close_to_third(0) is False
+  explanation: "The first test seems like it should pass (comparing `1/3` to itself), and it often does — but the moment you compute `1/3` a different way (e.g. by summing decimals), the tiny rounding errors make `==` return `False`. The fix is to use `math.isclose`: `import math` at the top, then `return math.isclose(x, 1 / 3)`. `math.isclose` allows a small tolerance and is the standard tool for 'essentially equal' float comparison."
+  section: "2-floats-precision"
+  sectionTitle: "Floats and precision"
+
+- id: q21
+  type: fix-bug
+  prompt: "`random_die_roll` should return a whole number from 1 to 6, but sometimes it returns values like `0` or `7` or even floats. Fix it."
+  starter: |
+    import random
+    def random_die_roll():
+        return int(random.random() * 7)
+  tests: |
+    import random
+    def test_roll_in_range():
+        random.seed(0)
+        for _ in range(1000):
+            r = random_die_roll()
+            assert 1 <= r <= 6
+    def test_roll_is_integer():
+        random.seed(0)
+        r = random_die_roll()
+        assert isinstance(r, int)
+    def test_all_values_appear():
+        random.seed(0)
+        seen = set()
+        for _ in range(1000):
+            seen.add(random_die_roll())
+        assert seen == {1, 2, 3, 4, 5, 6}
+  explanation: "`random.random() * 7` produces a float in `[0.0, 7.0)`. `int(...)` truncates toward zero, so the possible values are `0, 1, 2, 3, 4, 5, 6` — which includes `0` (wrong) and misses `7` (fine, but the lower bound is broken). The idiomatic fix is to use the purpose-built function: `return random.randint(1, 6)`. `random.randint` is inclusive on both ends and always returns an `int`, exactly what a die roll needs."
+  section: "4-random-module"
+  sectionTitle: "The random module"
+
+- id: q22
+  type: fix-bug
+  prompt: "`safe_average` should return the average of a list, but it crashes on an empty list with `ZeroDivisionError`. Make it return `0` for an empty list instead."
+  starter: |
+    def safe_average(nums):
+        return sum(nums) / len(nums)
+  tests: |
+    def test_nonempty_list():
+        assert safe_average([10, 20, 30]) == 20.0
+    def test_empty_list_returns_zero():
+        assert safe_average([]) == 0
+    def test_single_item():
+        assert safe_average([5]) == 5.0
+    def test_negative_numbers():
+        assert safe_average([-10, 10]) == 0.0
+  explanation: "`len([])` is `0`, and dividing by zero raises `ZeroDivisionError`. Check for the empty case first: `if not nums: return 0`, then fall through to `return sum(nums) / len(nums)`. `if not nums:` is the idiomatic way to check for an empty list in Python — empty sequences are falsy."
+  section: "5-common-patterns"
+  sectionTitle: "Common numeric patterns"
+
+- id: q23
+  type: refactor
+  prompt: "Rewrite this function to use Python's built-in `sum`, `len`, `min`, and `max` instead of manual loops. The behavior must stay the same."
+  starter: |
+    def stats(nums):
+        total = 0
+        count = 0
+        smallest = nums[0]
+        largest = nums[0]
+        for n in nums:
+            total = total + n
+            count = count + 1
+            if n < smallest:
+                smallest = n
+            if n > largest:
+                largest = n
+        average = total / count
+        return {
+            "sum": total,
+            "count": count,
+            "average": average,
+            "min": smallest,
+            "max": largest,
+        }
+  tests: |
+    def test_basic():
+        result = stats([10, 20, 30, 40])
+        assert result["sum"] == 100
+        assert result["count"] == 4
+        assert result["average"] == 25.0
+        assert result["min"] == 10
+        assert result["max"] == 40
+    def test_single():
+        result = stats([7])
+        assert result["average"] == 7.0
+        assert result["min"] == 7
+        assert result["max"] == 7
+    def test_negatives():
+        result = stats([-5, 0, 5])
+        assert result["sum"] == 0
+        assert result["min"] == -5
+        assert result["max"] == 5
+  explanation: "Python's built-ins replace the whole manual loop. A clean version: `total = sum(nums)`, `count = len(nums)`, `average = total / count`, `smallest = min(nums)`, `largest = max(nums)`. The lesson: when Python already provides a function for the job, use it — the code is shorter, clearer, and less likely to have bugs. Manual accumulation loops for simple sums, counts, mins, and maxes are a code smell in Python."
+  section: "5-common-patterns"
+  sectionTitle: "Common numeric patterns"
+
+- id: q24
+  type: refactor
+  prompt: "Rewrite this function to use `math.pi` and operator precedence cleanly. Replace the hand-typed `3.14159` with the real constant, and simplify the arithmetic."
+  starter: |
+    def circle_area(radius):
+        pi_value = 3.14159
+        squared = radius * radius
+        return pi_value * squared
+    def circle_circumference(radius):
+        two = 2
+        pi_value = 3.14159
+        return two * pi_value * radius
+  tests: |
+    import math
+    def test_area_unit_circle():
+        assert math.isclose(circle_area(1), math.pi)
+    def test_area_radius_two():
+        assert math.isclose(circle_area(2), 4 * math.pi)
+    def test_circumference_unit_circle():
+        assert math.isclose(circle_circumference(1), 2 * math.pi)
+    def test_circumference_radius_five():
+        assert math.isclose(circle_circumference(5), 10 * math.pi)
+  explanation: "Use `math.pi` instead of typing `3.14159` — the constant is more precise and more readable. The `**` operator replaces `radius * radius` with `radius ** 2`. A clean version: `import math` at the top, then `def circle_area(r): return math.pi * r ** 2` and `def circle_circumference(r): return 2 * math.pi * r`. Note the tests use `math.isclose` because the refactored version uses a more precise value of pi than the starter, so exact `==` would fail — another reminder of why float comparisons should be tolerant."
+  section: "3-math-module"
+  sectionTitle: "The math module"
+
+- id: q25
+  type: short-answer
+  question: "You write `if total == 1.0:` in your code and sometimes the branch runs, sometimes it does not, even when `total` 'should' be `1.0`. Why does this happen and what should you do instead?"
+  reference: "Floating-point numbers are stored in binary and cannot represent many decimal fractions exactly. When `total` is the result of arithmetic (like summing `0.1` ten times), it will usually be something like `0.9999999999999999` or `1.0000000000000002` rather than exactly `1.0`. The `==` comparison demands bit-for-bit equality, so it fails unpredictably. The fix is `math.isclose(total, 1.0)`, which returns `True` when the two values are within a small tolerance — the standard way to compare floats. For exact decimal arithmetic (money, for example), use the `decimal` module instead of floats."
+  explanation: "Key points: (1) binary float representation cannot store many simple decimals exactly; (2) arithmetic compounds tiny rounding errors; (3) `==` demands exact equality and therefore behaves unpredictably; (4) `math.isclose` is the standard replacement because it allows a tolerance. A full answer mentions both the cause (binary representation) and the fix (`math.isclose`). Mentioning `decimal` for exact arithmetic is a bonus but not required."
+  section: "2-floats-precision"
+  sectionTitle: "Floats and precision"

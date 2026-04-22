@@ -1,0 +1,119 @@
+---
+kind: section
+title: "When to use tuple vs list vs set"
+order: 5
+moduleSlug: "06-tuples-and-sets"
+---
+
+You now know three collection types that can hold a group of values: **list**, **tuple**, and **set**. Each of them has a distinct personality, and picking the right one for the job is a skill that makes your code clearer and often faster. This section is a decision guide you can come back to whenever you are not sure.
+
+### The three questions to ask
+
+When you need to store a group of values, ask yourself these three questions in order:
+
+1. **Does the order matter?**
+2. **Will the group change after you build it?**
+3. **Should duplicates be allowed?**
+
+Your answers point you at one of the three collections:
+
+| Order matters? | Changeable? | Duplicates allowed? | Use        |
+| -------------- | ----------- | ------------------- | ---------- |
+| Yes            | Yes         | Yes                 | **list**   |
+| Yes            | No          | Yes                 | **tuple**  |
+| No             | Yes         | No                  | **set**    |
+
+### Use a list when you need an ordered, changeable sequence
+
+Lists are the default "bunch of things" collection, and the one you will reach for most often. Use a list when:
+
+- the order you insert items in is meaningful (a to-do list, a sequence of events, a row of pixels),
+- you expect to add, remove, or update items over time,
+- duplicates are meaningful or at least harmless.
+
+```python
+# ordered, grows over time, duplicates fine
+tasks = []
+tasks.append("write report")
+tasks.append("email client")
+tasks.append("write report")   # maybe a second pass — fine!
+```
+
+### Use a tuple when the group is a fixed record
+
+Tuples are for groups of values that belong together and will not change. A common way to think about them: **a tuple is like a row in a table**, where each position has a specific meaning. Use a tuple when:
+
+- the positions have meaning (a `(latitude, longitude)` pair, an `(x, y)` point, a `(name, age)` record),
+- the group will not change after it is built,
+- you want to return "several things" from a function in one line,
+- you want to use the group as a dictionary key or put it into a set (lists cannot do either, because lists are changeable).
+
+```python
+# fixed-shape record — always (x, y)
+origin = (0, 0)
+point = (3, 4)
+
+# tuple used as a dict key — a list would not work here
+distances = {(0, 0): 0, (3, 4): 5}
+```
+
+The "fixed record" feeling is the thing to remember. If you find yourself always writing `my_list[0]` for "the name" and `my_list[1]` for "the age," a tuple is usually a better fit than a list.
+
+### Use a set when you care about uniqueness and fast membership
+
+Sets are for collections where the question "is this in here?" matters more than "what order is it in?" Use a set when:
+
+- you want to throw away duplicates automatically,
+- the order of items does not matter,
+- you do lots of `in` checks and want them to stay fast as the collection grows,
+- you want to use union, intersection, or difference operations to compare groups.
+
+```python
+# track which user IDs have logged in today
+logged_in = set()
+logged_in.add(42)
+logged_in.add(17)
+logged_in.add(42)   # no effect — already in the set
+
+if 42 in logged_in: # near-instant check
+    print("user 42 is active")
+```
+
+### Quick before-and-after examples
+
+Sometimes the easiest way to pick is to look at the same problem in two forms:
+
+```python
+# Bad: using a list when you want uniqueness
+seen = []
+for name in names:
+    if name not in seen:   # slow and verbose
+        seen.append(name)
+
+# Good: using a set
+seen = set(names)          # one line, instant deduplication
+```
+
+```python
+# Bad: using a list for a fixed record
+person = ["Ada", 36]       # is this a list of one person, or several names?
+
+# Good: using a tuple
+person = ("Ada", 36)       # clearly one record with two fields
+name, age = person         # and you can unpack it cleanly
+```
+
+### Converting between them
+
+Finally, you can convert between all three types at will. The built-in names `list`, `tuple`, and `set` each act as a converter:
+
+```python
+list((1, 2, 3))       # [1, 2, 3]     tuple -> list
+tuple([1, 2, 3])      # (1, 2, 3)     list  -> tuple
+set([1, 2, 2, 3])     # {1, 2, 3}     list  -> set  (duplicates dropped)
+list({1, 2, 3})       # [1, 2, 3]     set   -> list (order not guaranteed!)
+```
+
+A common pattern you will see in real code is `list(set(my_list))` — use the set to deduplicate, then turn it back into a list so you can index into it. Just remember that the result's order is not guaranteed to match the original.
+
+With these three collections plus the dictionary you already know, you can comfortably model almost any everyday data shape. The rest of the course will build on them.

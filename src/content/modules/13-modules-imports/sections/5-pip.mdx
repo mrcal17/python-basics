@@ -1,0 +1,68 @@
+---
+kind: section
+title: "pip and external packages"
+order: 5
+moduleSlug: "13-modules-imports"
+---
+
+The standard library is big, but it can't cover everything. What if you want to make an HTTP request, scrape a web page, crunch a million numbers fast, train a neural network, or talk to a database? For those, you reach beyond the standard library into the enormous world of **third-party packages** that other people have written and shared.
+
+The tool for installing those packages is called `pip`. It ships with Python.
+
+## Installing a package
+
+You run `pip` from your terminal, not from inside Python:
+
+```
+pip install requests
+```
+
+That command goes out to [PyPI (the Python Package Index)](https://pypi.org/), downloads the `requests` library, and installs it into your Python. The next time you start Python, you can use it:
+
+```python
+import requests
+
+response = requests.get("https://api.github.com")
+print(response.status_code)    # 200
+print(response.json())         # a Python dict
+```
+
+Once `requests` is installed, it behaves exactly like a standard-library module. The `import` syntax is identical. The only difference is that somebody had to run `pip install` first.
+
+A few more popular packages, so the idea sticks:
+
+```
+pip install numpy        # fast numerical arrays
+pip install pandas       # spreadsheet-like data manipulation
+pip install pillow       # image reading and writing
+pip install flask        # build a web server
+pip install beautifulsoup4   # parse HTML
+```
+
+There are hundreds of thousands of packages on PyPI. When you need to do something Python doesn't already do, your first move is to search for an existing package, not to start building one.
+
+## A few other pip commands
+
+```
+pip list                 # show everything currently installed
+pip show requests        # details about a specific package
+pip uninstall requests   # remove a package
+pip install --upgrade requests   # update to the latest version
+```
+
+## A word of caution: virtual environments
+
+Here's a problem that will eventually bite you. Suppose project A needs `requests` version 2.0, and project B needs `requests` version 3.0. If you `pip install requests` into one global Python, only one version can exist at a time, and both projects can't have what they need.
+
+The solution is a **virtual environment** — a private, per-project Python installation where you can install whatever versions of whatever packages you want, without affecting anything else. You make one for each project. When you're done with the project, you throw it away. Nothing global changes.
+
+You do *not* need to learn virtual environments to finish this course. Installing packages globally with `pip install` is fine while you're learning. But the moment you start working on two serious projects at once, or start collaborating with other people, you'll want them. You'll meet them properly in the advanced Python course under the "Packaging" module. For now, just file away the words **virtual environment** and know they exist.
+
+The short version of best practice, for future reference:
+
+1. Create a virtual environment for each project.
+2. Activate it before working on that project.
+3. `pip install` the packages that project needs.
+4. Record those packages in a file so collaborators can reproduce your environment.
+
+One last thing: when you install a package with `pip`, it becomes available *to the Python that ran pip*. If you have multiple Python installations on your machine — say, one you installed yourself and one that came with the OS — this can get confusing. If `pip install` seems to "work" but `import` still fails, you're probably running two different Pythons. When in doubt, run `python -m pip install requests` instead of `pip install requests`; that explicitly uses whichever Python you typed on the left.

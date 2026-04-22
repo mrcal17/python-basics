@@ -1,0 +1,110 @@
+---
+kind: section
+title: "Writing files"
+order: 4
+moduleSlug: "11-input-output"
+---
+
+Writing to a file looks a lot like reading from one. You call `open()`, but you pass a second argument telling Python you want to **write**. Then you call `.write()` on the file object with the string you want to save.
+
+## Basic writing
+
+The second argument to `open()` is called the **mode**. The most common modes are:
+
+- `"r"` — read (the default; you have been using this implicitly).
+- `"w"` — write, truncating the file first (start fresh).
+- `"a"` — append, adding to whatever is already there.
+
+Here is a minimal write:
+
+```python
+with open("greeting.txt", "w") as f:
+    f.write("hello\n")
+```
+
+After that runs, there is a file called `greeting.txt` in your current directory containing exactly the five characters `h`, `e`, `l`, `l`, `o`, followed by a newline. The `with` statement takes care of closing the file so the bytes are actually flushed to disk.
+
+Three things to notice:
+
+1. You wrote `"w"` as the second argument to switch into write mode.
+2. `.write()` does **not** automatically add a newline at the end the way `print()` does. If you want one, you include it in the string yourself (`"\n"`).
+3. If `greeting.txt` already existed, opening it with `"w"` **threw away its old contents** before writing. This is what "truncate" means.
+
+## `"w"` truncates, `"a"` appends
+
+The difference between write mode and append mode is what happens to existing data:
+
+```python
+# Run this twice in a row. The file ends up with one line: "second".
+with open("log.txt", "w") as f:
+    f.write("first\n")
+
+with open("log.txt", "w") as f:
+    f.write("second\n")
+```
+
+Versus:
+
+```python
+# Run this twice in a row. The file ends up with two lines: "first", "first".
+with open("log.txt", "a") as f:
+    f.write("first\n")
+```
+
+Use `"w"` when you want to produce a file from scratch every run (a report, say). Use `"a"` when you want to add new entries without disturbing the old ones (a log).
+
+## Writing several lines
+
+`.write()` accepts one string at a time. If you have several lines, you have two options. The straightforward one is just to call `.write()` in a loop, building each line yourself:
+
+```python
+fruits = ["apple", "banana", "cherry"]
+with open("fruits.txt", "w") as f:
+    for fruit in fruits:
+        f.write(fruit + "\n")
+```
+
+The shortcut is a method called `.writelines()`, which takes a list (or any iterable) of strings and writes them all in order. Note the name is a little misleading: **it does not add newlines for you**. You still have to include `"\n"` at the end of each string yourself.
+
+```python
+fruits = ["apple\n", "banana\n", "cherry\n"]
+with open("fruits.txt", "w") as f:
+    f.writelines(fruits)
+```
+
+Both snippets produce the same file. Use whichever reads more naturally for your code.
+
+## Writing numbers and other non-strings
+
+`.write()` accepts strings only. If you try to pass a number or a list, you get a `TypeError`:
+
+```python
+with open("bad.txt", "w") as f:
+    f.write(42)   # TypeError: write() argument must be str, not int
+```
+
+The fix is to convert first, most conveniently with an f-string:
+
+```python
+score = 42
+with open("score.txt", "w") as f:
+    f.write(f"{score}\n")
+```
+
+f-strings are the easiest way to build up whatever display text you want, and then `.write()` it into the file.
+
+## A complete little example
+
+Combine reading and writing and you get a pattern that shows up in real code all the time — read a file, transform the lines, write the result to a new file:
+
+```python
+with open("input.txt") as f:
+    lines = f.readlines()
+
+upper_lines = [line.upper() for line in lines]
+
+with open("output.txt", "w") as f:
+    f.writelines(upper_lines)
+```
+
+Three steps: read, transform, write. You will use this shape of code many times.

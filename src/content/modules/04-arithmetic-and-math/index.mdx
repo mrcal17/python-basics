@@ -1,0 +1,19 @@
+---
+kind: module
+title: "Arithmetic and Math"
+order: 4
+---
+
+One of the very first things you can do with Python is use it as a calculator. Open a Python REPL, type `2 + 2`, press **Enter**, and Python answers back with `4`. That little interaction is the foundation for everything numeric you will ever write — from adding up a shopping list to training a neural network. At the bottom, it is all the same idea: you give Python numbers and operators, Python gives you answers.
+
+In this module we will learn the tools Python gives you for working with numbers. There are three groups of them, and together they cover almost every numeric problem a beginner will ever need to solve.
+
+The first group is the **arithmetic operators** — the plain symbols like `+`, `-`, `*`, and `/`. These are built into the language itself, so you do not need to import anything to use them. We will also meet a few less obvious ones: `//` for integer division (which throws away the remainder), `%` for the remainder by itself (called the **modulo** operator), and `**` for exponents (so `2 ** 3` is "two to the power of three"). We will also look at **operator precedence** — the rules Python uses to decide which operation happens first when several appear in the same expression — and see why a well-placed pair of parentheses is usually clearer than relying on the rules.
+
+The second group is the **math module**. A **module** in Python is a collection of related tools that you have to explicitly ask for before you can use them. You ask by writing `import math` at the top of your file. Once you have done that, you get access to things like `math.sqrt` (square root), `math.pi` (the famous constant), `math.floor` and `math.ceil` (rounding down and up), and the trigonometric functions `math.sin`, `math.cos`, and `math.tan`. These are the functions you would reach for if you were writing code that measured distances, angles, or anything that needed more than plain arithmetic.
+
+The third group is the **random module**, imported with `import random`. Randomness sounds exotic, but it comes up constantly: shuffling a deck of cards, picking a random example from a dataset, simulating a coin flip, generating a test password. Python gives you a few small functions — `random.random`, `random.randint`, `random.choice`, `random.shuffle` — that between them cover the vast majority of everyday uses.
+
+Along the way we will also bump into an important gotcha: **floating-point numbers** (numbers with a decimal point) do not always behave the way primary-school arithmetic suggests. We will see why, and learn the small toolkit for working around it.
+
+Use the table of contents below to work through each section in order.

@@ -1,0 +1,105 @@
+---
+kind: section
+title: "Type conversion"
+order: 5
+moduleSlug: "02-variables-and-types"
+---
+
+Often a value is the right *information* but the wrong *type*. You've read a number from the user, but it came in as a string. Or you want to print a number next to some text, and you need the number to become a string so you can stick them together. You do this with the **type constructors**: `int()`, `float()`, `str()`, and `bool()`. Each one takes a value and tries to return that value as the corresponding type.
+
+## `str()` — convert to string
+
+`str()` turns anything into its string form. It pretty much always succeeds:
+
+```python
+print(str(42))        # '42'
+print(str(3.14))      # '3.14'
+print(str(True))      # 'True'
+```
+
+This is most useful when you want to concatenate a number with text:
+
+```python
+age = 25
+msg = "I am " + str(age) + " years old"
+print(msg)    # I am 25 years old
+```
+
+Without the `str(age)`, you'd get a `TypeError` because Python won't concatenate a string and an `int`.
+
+## `int()` — convert to integer
+
+`int()` turns a value into an integer. It works on:
+
+- Other numbers: `int(3.7)` is `3` (it chops off the decimal — does **not** round).
+- Strings that contain a valid whole number: `int("5")` is `5`.
+- Booleans: `int(True)` is `1`, `int(False)` is `0`.
+
+```python
+print(int(3.7))       # 3  — truncates toward zero
+print(int(-3.7))      # -3 — also truncates toward zero
+print(int("42"))      # 42
+print(int("  42 "))   # 42 — leading/trailing spaces are fine
+```
+
+It **fails** (raises `ValueError`) on a string that isn't a valid whole number:
+
+```python
+# int("3.14")    # ValueError — the string has a decimal point
+# int("hello")   # ValueError — not a number at all
+# int("")        # ValueError — empty string
+```
+
+If you need to convert the string `"3.14"` to an integer, go through `float` first: `int(float("3.14"))` gives you `3`.
+
+## `float()` — convert to float
+
+`float()` turns a value into a floating-point number. It works on:
+
+- Integers: `float(5)` is `5.0`.
+- Strings that look like numbers: `float("3.14")` is `3.14`, `float("42")` is `42.0`.
+- Booleans: `float(True)` is `1.0`.
+
+```python
+print(float(5))           # 5.0
+print(float("3.14"))      # 3.14
+print(float("1e3"))       # 1000.0 — scientific notation is accepted
+```
+
+It **fails** on strings that aren't valid numbers: `float("hello")` raises `ValueError`.
+
+## `bool()` — convert to boolean
+
+`bool()` converts a value to `True` or `False`. This one is different from the others — it never fails, because **every** value in Python has a truth meaning. The rules are simple:
+
+These values are **falsy** (convert to `False`):
+
+- The number `0` (and `0.0`)
+- The empty string `""`
+- `None` (a special "no value" marker you'll meet later)
+- Empty containers (empty lists, dicts, etc. — coming up later)
+
+**Everything else** is truthy (converts to `True`):
+
+```python
+print(bool(0))           # False
+print(bool(0.0))         # False
+print(bool(""))          # False
+print(bool(1))           # True
+print(bool(-5))          # True  — any nonzero number is True
+print(bool("hello"))     # True
+print(bool("False"))     # True  — nonempty string! The word inside doesn't matter.
+```
+
+That last one catches people out. `bool("False")` is `True`, because `"False"` is a nonempty string. If you have the text `"False"` and want to get the boolean `False` from it, you have to check for the string yourself — there's no automatic conversion that reads the English word.
+
+## Summary of when each fails
+
+| Constructor | Fails when                                         |
+|-------------|----------------------------------------------------|
+| `str(x)`    | Essentially never — anything can become a string.  |
+| `int(x)`    | String isn't a valid whole number, e.g. `"3.14"` or `"hi"`. |
+| `float(x)`  | String isn't a valid number, e.g. `"hi"`.          |
+| `bool(x)`   | Never — every value has a truth value.             |
+
+Type conversion is one of the most common things you'll do, especially when reading input from files or users. Reach for these four functions whenever the *information* is right but the *type* is wrong.

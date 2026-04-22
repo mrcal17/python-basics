@@ -1,0 +1,89 @@
+---
+kind: section
+title: "Common numeric patterns"
+order: 5
+moduleSlug: "04-arithmetic-and-math"
+---
+
+You now know the operators, the math module, and the random module. In this final section we put them together with a few built-in functions to handle the small numeric chores that come up in almost every program you will ever write.
+
+## Percentages
+
+A percentage is just a fraction multiplied by 100. The pattern is always the same: divide the part by the whole, then multiply by 100.
+
+```python
+answered_correctly = 17
+total_questions = 20
+percent_score = (answered_correctly / total_questions) * 100
+# 85.0
+```
+
+If you want to *apply* a percentage to a number — say, a 15% tax — turn the percent into a fraction first:
+
+```python
+price = 40
+tax_rate = 0.15          # 15%
+total = price + price * tax_rate
+# 46.0
+```
+
+Notice the parentheses were not strictly required because `*` binds tighter than `+`, but spelling the intent out with `price + (price * tax_rate)` is often clearer.
+
+## Averages (the mean)
+
+The average of a list of numbers is their sum divided by how many there are. Python gives you both ingredients as built-in functions.
+
+```python
+scores = [80, 92, 75, 88, 95]
+average = sum(scores) / len(scores)
+# 86.0
+```
+
+`sum(scores)` adds up all the items in the list. `len(scores)` tells you how many items there are. Divide and you have the average. This pattern is so common that it is worth burning into muscle memory: **sum over length**.
+
+> **Note:** Be careful with empty lists. `sum([]) / len([])` raises `ZeroDivisionError` because you cannot divide by zero. In real code you would check for this before computing: `if not scores: ...`.
+
+## Minimum and maximum
+
+The built-in functions `min` and `max` do exactly what their names suggest:
+
+```python
+temperatures = [68, 72, 64, 75, 70]
+min(temperatures)   # 64
+max(temperatures)   # 75
+```
+
+They also work on individual arguments rather than a list, which is handy for picking between a couple of values:
+
+```python
+min(10, 20)         # 10
+max(x, 0)           # useful: "clamp x so it is never negative"
+```
+
+`max(x, 0)` in particular is a classic idiom — it is read as "x or zero, whichever is bigger", which is one way to prevent a negative value from sneaking through.
+
+## Putting it together
+
+Most real numeric code is a combination of a handful of these patterns. Here is a tiny example that uses almost everything from the module — operators, the math module, the random module, and `sum`/`len`:
+
+```python
+import math
+import random
+
+# Simulate rolling a six-sided die 100 times and analyze the results.
+random.seed(0)                                 # reproducible
+rolls = [random.randint(1, 6) for _ in range(100)]
+
+total = sum(rolls)                             # sum of all rolls
+average = total / len(rolls)                   # the mean
+highest = max(rolls)                           # the largest roll
+lowest = min(rolls)                            # the smallest
+spread = highest - lowest                      # range of values seen
+root_mean = math.sqrt(sum(r ** 2 for r in rolls) / len(rolls))
+
+print(f"average: {round(average, 2)}")
+print(f"spread:  {spread}")
+print(f"rms:     {round(root_mean, 2)}")
+```
+
+You are not expected to understand the `[random.randint(1, 6) for _ in range(100)]` syntax yet — that is a list comprehension, which you will meet in a later module. But notice how naturally all the numeric tools fit together: `sum`, `len`, `max`, `min`, operators, `math.sqrt`, and `round`. These are the vocabulary you will use in nearly every numeric program you ever write.

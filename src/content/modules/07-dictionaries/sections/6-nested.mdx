@@ -1,0 +1,98 @@
+---
+kind: section
+title: "Nested dictionaries"
+order: 6
+moduleSlug: "07-dictionaries"
+---
+
+Up to now the dictionaries you have seen have all had simple values — numbers or strings. But a value in a dictionary can be *anything*, including another dictionary. When you put a dict inside a dict, you get a **nested dictionary**, and this is the main way Python programmers represent structured records like users, settings, or anything else with more than one piece of information per entry.
+
+### A first example
+
+Suppose you are storing a small contacts app, and each person has both a phone number and an email. One good way is to make each person's name the key, and make the value a small dictionary describing that person:
+
+```python
+contacts = {
+    "Ada": {"phone": "555-0001", "email": "ada@example.com"},
+    "Linus": {"phone": "555-0002", "email": "linus@example.com"},
+}
+```
+
+Read it like this: `contacts` is a dictionary with two entries. The value for `"Ada"` is itself a dictionary, with the keys `"phone"` and `"email"`. Same shape for `"Linus"`.
+
+This is often called a **dict of dicts** or a **nested dict**, and it is an extremely common pattern. Whenever you have "a bunch of records, each with named fields," this is the first shape to reach for.
+
+### Reaching into the inside
+
+To pull a value out of a nested dictionary, you chain the square brackets left to right. Each `[...]` does one level of lookup:
+
+```python
+contacts = {
+    "Ada": {"phone": "555-0001", "email": "ada@example.com"},
+    "Linus": {"phone": "555-0002", "email": "linus@example.com"},
+}
+
+print(contacts["Ada"]["email"])     # ada@example.com
+print(contacts["Linus"]["phone"])   # 555-0002
+```
+
+Read `contacts["Ada"]["email"]` left to right: "in `contacts`, look up `Ada`; in the dictionary you got back, look up `email`." Each step is a normal dictionary lookup; Python just feeds the result of the first one into the second.
+
+You can do this with any number of levels — `config["database"]["credentials"]["password"]` is a perfectly reasonable expression in real code — as long as every step leads to another dictionary (or something else you can index).
+
+### Updating and adding inside
+
+Assignment also chains the same way. To change one field of one record, reach in and assign:
+
+```python
+contacts["Ada"]["phone"] = "555-9999"
+print(contacts["Ada"])
+# {'phone': '555-9999', 'email': 'ada@example.com'}
+```
+
+Adding a new person is just an assignment at the outer level, with the inner dictionary as the value:
+
+```python
+contacts["Grace"] = {"phone": "555-0003", "email": "grace@example.com"}
+```
+
+And you can add a brand-new field to an existing record the same way:
+
+```python
+contacts["Ada"]["birthday"] = "1815-12-10"
+```
+
+### Watch out for missing keys
+
+The same `KeyError` rule you learned in section 2 still applies — and it applies at every level. If you ask for `contacts["Turing"]["email"]` but `"Turing"` is not in `contacts`, Python raises `KeyError: 'Turing'` before it ever gets a chance to look up `"email"`. Similarly, if `"Ada"` is there but her record has no `"email"` key, the *second* lookup is what fails.
+
+For quick safety, `.get()` helps at each level — but it gets ugly fast when chained, so beginners often write a plain `if` check:
+
+```python
+if "Ada" in contacts and "email" in contacts["Ada"]:
+    print(contacts["Ada"]["email"])
+```
+
+Later on you will learn slicker ways to handle this, but the simple check above is fine and very clear.
+
+### Building up a record one field at a time
+
+Nested dictionaries really shine when you are building a record piece by piece. Here is a config being assembled:
+
+```python
+config = {}
+config["app"] = {}
+config["app"]["name"] = "My Tool"
+config["app"]["version"] = "1.0"
+config["database"] = {"host": "localhost", "port": 5432}
+
+print(config)
+# {
+#   'app': {'name': 'My Tool', 'version': '1.0'},
+#   'database': {'host': 'localhost', 'port': 5432},
+# }
+```
+
+Notice the one gotcha: you have to create the inner dictionary *before* you can assign into it. Writing `config["app"]["name"] = "My Tool"` without the earlier `config["app"] = {}` would raise `KeyError: 'app'`, because Python tries to fetch `config["app"]` first and finds nothing there. The quick fix is the one shown above: assign the empty inner dict first, then fill it in.
+
+With this tool — dictionaries inside dictionaries — you can represent almost any structured data you will encounter. Later modules will introduce more specialized shapes (like classes), but a whole lot of real Python code is, underneath, just nested dicts.

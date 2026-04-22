@@ -1,0 +1,97 @@
+---
+kind: section
+title: "Raising exceptions"
+order: 5
+moduleSlug: "14-errors-exceptions"
+---
+
+So far you have been on the receiving end of exceptions — catching the ones that built-in functions and operators throw at you. But you can also raise exceptions yourself, and for functions you write that can be misused, you very often should.
+
+The keyword is `raise`:
+
+```python
+def square_root(x):
+    if x < 0:
+        raise ValueError("cannot take sqrt of a negative number")
+    return x ** 0.5
+```
+
+If someone calls `square_root(-4)`, Python stops at the `raise` line, creates a `ValueError` with the message you provided, and starts looking up the call stack for an `except` clause that can handle it. If nothing handles it, the program crashes with a traceback — the same behaviour you see from a built-in error.
+
+### The shape of a `raise`
+
+The usual form is `raise <ExceptionType>(<message>)`. You name the exception class (`ValueError`, `TypeError`, `RuntimeError`, ...) and you call it like a constructor, passing in a human-readable message as a string.
+
+```python
+raise ValueError("bad input")
+raise TypeError("expected int, got str")
+raise RuntimeError("database connection lost")
+```
+
+The message is what will appear after the colon in the traceback. **Make it useful.** A message like `"invalid"` tells the reader nothing; a message like `"age must be non-negative, got -4"` tells them exactly what happened and with what value. Good error messages are a kindness to your future self.
+
+### Pick the right exception type
+
+Beginners sometimes reach for `Exception` as a catch-all — `raise Exception("bad input")`. Try not to. Using a specific type lets callers write a targeted `except` that handles *this* kind of problem and not others. The usual beginner-friendly choices:
+
+- **`ValueError`** — the argument is the right type but the value is not valid. ("age must be non-negative")
+- **`TypeError`** — the argument is the wrong type altogether. ("expected int, got str")
+- **`KeyError`** — a key you expected is missing from a mapping.
+- **`IndexError`** — an index is out of range for a sequence.
+- **`FileNotFoundError`** — a file the code needed does not exist.
+- **`RuntimeError`** — something went wrong at runtime that none of the above fits.
+
+You will meet more over time, and you can define your own later, but this handful covers most situations you will write yourself.
+
+### `raise` vs. returning a sentinel
+
+When a function detects something wrong, it has two options:
+
+1. **Raise an exception.**
+2. **Return a special "nothing to return" value** (a *sentinel*), most often `None`.
+
+Which one is right? The rule of thumb is:
+
+- **Raise an exception for genuinely exceptional conditions** — situations that mean the function cannot fulfil its contract at all. "You asked me to compute the square root of a negative number, and that is not a thing I do." "You asked me to read a file that does not exist." The caller almost certainly wants to know, handle it, or crash.
+- **Return a sentinel when the absence of a result is a normal, expected case** — a case the caller will want to ask about routinely, not a failure.
+
+A classic example of the second category is `dict.get(key)`, which returns `None` when the key is missing. Missing keys are such a common, non-alarming situation that raising an exception for every one would be annoying. In contrast, `dict[key]` raises `KeyError`, because direct indexing is a claim that the key is there.
+
+When you design your own function, ask yourself: *is there any chance this "nothing" case will happen in normal use?* If yes, return a sentinel (and document it). If it means the caller gave you something nonsensical, raise.
+
+```python
+def find_user(users, name):
+    # Missing users are a normal, routine case.
+    for u in users:
+        if u["name"] == name:
+            return u
+    return None
+
+def divide(a, b):
+    # Zero divisor is not "nothing to return" — it's a violation of the contract.
+    if b == 0:
+        raise ValueError("cannot divide by zero")
+    return a / b
+```
+
+### A small warning about silent failures
+
+Raising exceptions is loud and visible. Returning `None` on an error is quiet — and that quietness bites if the caller forgets to check. A function that returns `None` on failure and `None` on success-with-no-value is especially dangerous, because the caller cannot tell the two cases apart. When in doubt, prefer raising. The point of Python's exception system is that errors should not be easy to ignore by accident.
+
+### Re-raising
+
+Occasionally you want to catch an exception, do some cleanup or logging, and then let it continue to propagate. A bare `raise` inside an `except` re-raises the same exception:
+
+```python
+try:
+    process(data)
+except ValueError:
+    print("processing failed; re-raising")
+    raise
+```
+
+You will not need this often as a beginner, but it is worth knowing it exists: the pattern is "I want to react to this error but not suppress it."
+
+### Wrapping up
+
+You now have the full round trip: reading tracebacks, recognising common error types, catching exceptions with `try` / `except`, handling several kinds differently, and raising your own when your code detects a problem it cannot handle. That is a minimum viable exception vocabulary — enough to write small programs that handle user input, files, and bad data without crashing at the first hiccup. Your capstone puts all of these into one small module.

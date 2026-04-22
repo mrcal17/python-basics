@@ -1,0 +1,102 @@
+---
+kind: section
+title: "if __name__ == '__main__':"
+order: 6
+moduleSlug: "13-modules-imports"
+---
+
+Open any real Python file in the wild and you'll often see this line at the bottom:
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+It looks strange. Double underscores, a string compared to a variable you didn't define, a function call inside an `if`. This section explains what it's doing and why it's everywhere.
+
+## The two ways a file can be run
+
+A Python file can be used in two completely different ways:
+
+1. **Run directly** as a script: `python my_file.py`
+2. **Imported** by another file: `import my_file`
+
+Both of these end up executing every top-level line in the file. That's usually what you want for function and class definitions — they need to run so the names get created. But it's rarely what you want for the *main logic* of a script. If you import a module, you don't want its main logic to blast off the moment you import it. You just want to access its functions.
+
+So Python needs a way to let the file know **which of the two situations it's in**. That's what `__name__` is for.
+
+## The `__name__` variable
+
+Every Python module has a special built-in variable called `__name__` (two underscores on each side). Its value depends on how the file was loaded:
+
+- If the file was run directly (`python my_file.py`), then inside `my_file.py`, `__name__` equals the string `"__main__"`.
+- If the file was imported by another file (`import my_file`), then inside `my_file.py`, `__name__` equals `"my_file"` — the module's name.
+
+So the check `if __name__ == "__main__":` is really asking one question: **"Am I the file that was run, or was I imported?"**
+
+Inside that `if` block, you put the code you want to execute *only when the file is run directly*, not when it's imported.
+
+## A worked example
+
+Suppose you write a small utility module:
+
+```python
+# greeter.py
+
+def greet(name):
+    return f"Hello, {name}!"
+
+def greet_everyone(names):
+    for n in names:
+        print(greet(n))
+
+# Main logic — demo when run directly:
+if __name__ == "__main__":
+    greet_everyone(["Ada", "Grace", "Linus"])
+```
+
+Now look at what happens in each of the two scenarios:
+
+**Scenario A: you run the file directly.**
+
+```
+python greeter.py
+```
+
+Python loads the file, defines `greet` and `greet_everyone`, then reaches the `if`. Because the file was run directly, `__name__` is `"__main__"`, the condition is true, and the demo runs. You see the three greetings printed.
+
+**Scenario B: another file imports it.**
+
+```python
+# main.py
+import greeter
+
+print(greeter.greet("Turing"))
+```
+
+When `main.py` imports `greeter`, Python loads `greeter.py`, defines `greet` and `greet_everyone`, and reaches the `if`. This time `__name__` is `"greeter"` (not `"__main__"`), so the condition is false and the demo does **not** run. Only `greet("Turing")` runs, exactly as `main.py` requested. Clean separation.
+
+## Why it matters
+
+Without this guard, you'd be forced to choose: either a file is a script *or* a file is a library, but not both. With the guard, one file can serve both purposes. This is why mature Python files almost always have it.
+
+A common pattern is to move all the "run the program" logic into a function called `main()`, and then put only that one call inside the guard:
+
+```python
+def main():
+    # everything the script does goes here
+    ...
+
+if __name__ == "__main__":
+    main()
+```
+
+This keeps the top level of your file clean — just definitions and the guard — and makes it trivial to also call `main()` from elsewhere (for example, from a test file) if you ever need to.
+
+## The takeaway
+
+- `__name__` is `"__main__"` when the file was run directly, and the file's module name otherwise.
+- `if __name__ == "__main__":` is the standard way to let a file behave as both a library (when imported) and a script (when run).
+- Don't put real work at the top level of a module; put it inside the guard (or inside a `main()` function the guard calls).
+
+You'll see this pattern in virtually every Python project. Now you know what it's doing.

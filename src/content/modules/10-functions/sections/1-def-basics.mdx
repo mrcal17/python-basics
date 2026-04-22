@@ -1,0 +1,60 @@
+---
+kind: section
+title: "Defining functions"
+order: 1
+moduleSlug: "10-functions"
+---
+
+To define a function in Python, you use the keyword `def`, followed by the name you want to give the function, a pair of parentheses, and a colon. Everything the function does then goes on the lines below, **indented** one level in:
+
+```python
+def greet(name):
+    message = "Hello, " + name + "!"
+    print(message)
+```
+
+Let's walk through each piece.
+
+- `def` is the keyword that tells Python, "I am about to define a function." You write this any time you create a new function.
+- `greet` is the **name** of the function. Naming rules are the same as for variables: letters, digits, and underscores, no digit at the start, no keywords. By convention, function names use `snake_case`.
+- `(name)` is the **parameter list**. A **parameter** is a variable that receives an input value when the function is called. `greet` has one parameter, called `name`. If the function needed several inputs, you would separate them with commas: `def greet(first_name, last_name):`.
+- The colon `:` at the end of the `def` line is required. It says "the body of the function starts next."
+- The two indented lines below are the **body** of the function. This is the code that will run every time the function is called. The body must be indented (four spaces is the standard), and every line of the body must be indented the same amount. As soon as you stop indenting, you are back outside the function.
+
+Defining the function does not *run* it. It just tells Python "here is a thing called `greet`; remember it." To actually run the code inside, you **call** the function by writing its name followed by parentheses, with the values you want to pass in:
+
+```python
+def greet(name):
+    message = "Hello, " + name + "!"
+    print(message)
+
+greet("Ada")      # prints: Hello, Ada!
+greet("Linus")    # prints: Hello, Linus!
+```
+
+Each time you call `greet`, the parameter `name` is assigned the value you passed in, and the body runs once from top to bottom.
+
+## Parameters vs arguments
+
+These two words get used almost interchangeably, but they technically mean different things, and it is worth knowing the distinction:
+
+- A **parameter** is the variable listed in the function *definition*: `def greet(name):`. Here, `name` is a parameter.
+- An **argument** is the actual value passed in when you *call* the function: `greet("Ada")`. Here, `"Ada"` is the argument.
+
+So parameters are the slots, arguments are what you put in the slots. Most people will use either word without fuss, but the tidy version is: you *define* a function with parameters, and you *call* a function with arguments.
+
+## Returning a value
+
+Printing something is fine, but usually a function's job is to **compute** something and hand it back to whoever called it. That is what `return` does:
+
+```python
+def double(x):
+    return x * 2
+
+result = double(5)
+print(result)     # 10
+```
+
+The line `return x * 2` does two things: it computes the value `x * 2`, and it sends that value back out as the **result** of the function call. In the line `result = double(5)`, Python runs `double` with `x = 5`, the function returns `10`, and that `10` becomes the value assigned to `result`.
+
+We will go deeper on `return` in the next section — it's worth its own treatment.

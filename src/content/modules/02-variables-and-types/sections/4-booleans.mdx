@@ -1,0 +1,83 @@
+---
+kind: section
+title: "Booleans: True and False"
+order: 4
+moduleSlug: "02-variables-and-types"
+---
+
+A **boolean** (type `bool`) is a value that can be one of exactly two things: `True` or `False`. That's it. Booleans are how Python answers yes-or-no questions, and they're what power `if` statements, `while` loops, and any other branching in your code.
+
+You write them with capital T and F:
+
+```python
+is_raining = True
+is_sunny = False
+print(type(is_raining))   # <class 'bool'>
+```
+
+The lowercase versions `true` and `false` are **not** booleans in Python — they'll raise a `NameError`. Only `True` and `False` work.
+
+## Where booleans come from
+
+You'll occasionally write booleans by hand, like `is_ready = True`, but far more often you'll **compute** them using **comparison operators**. A comparison is a question whose answer is `True` or `False`:
+
+```python
+x = 10
+print(x > 5)      # True   — is x greater than 5?
+print(x == 10)    # True   — is x equal to 10?
+print(x < 0)      # False  — is x less than 0?
+```
+
+Here are the six comparison operators you'll use constantly:
+
+| Operator | Meaning                  | Example        |
+|----------|--------------------------|----------------|
+| `==`     | equal to                 | `x == 5`       |
+| `!=`     | not equal to             | `x != 0`       |
+| `<`      | less than                | `x < 100`      |
+| `>`      | greater than             | `x > 0`        |
+| `<=`     | less than or equal to    | `x <= 10`      |
+| `>=`     | greater than or equal to | `x >= 18`      |
+
+Two things to notice immediately:
+
+1. **`==` has two equals signs.** One equals sign (`=`) is assignment ("set `x` to `5`"). Two equals signs (`==`) is a question ("is `x` equal to `5`?"). Swapping these is one of the most common beginner mistakes. Say it out loud if you have to: single equals *sets*, double equals *asks*.
+
+2. **`!=` means "not equal."** The `!` is read as "not."
+
+## Comparisons aren't just for numbers
+
+Comparison operators also work on strings. `==` and `!=` check whether two strings have exactly the same characters in the same order:
+
+```python
+print("hello" == "hello")    # True
+print("hello" == "Hello")    # False — case matters
+print("cat" != "dog")        # True
+```
+
+The ordering operators (`<`, `>`, `<=`, `>=`) on strings compare alphabetically (technically, by the numeric code of each character — uppercase letters come before lowercase in that ordering):
+
+```python
+print("apple" < "banana")    # True
+print("Zebra" < "apple")     # True — uppercase Z has a smaller code than lowercase a
+```
+
+## Using booleans
+
+Booleans are useful because they flow straight into `if` statements:
+
+```python
+age = 20
+is_adult = age >= 18
+
+if is_adult:
+    print("You can vote.")
+else:
+    print("Not yet.")
+```
+
+You can also store a comparison's result in a variable, like `is_adult` above, and reuse it. That's often clearer than writing the full comparison inline two or three times.
+
+## A small trap
+
+Because `True` and `False` are special values in Python, they're actually implemented as a kind of number: internally, `True` is `1` and `False` is `0`. This means `True + True` is `2`, which is weird but technically legal. You won't run into this often, but don't be startled if you see it.

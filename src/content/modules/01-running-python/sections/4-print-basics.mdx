@@ -1,0 +1,85 @@
+---
+kind: section
+title: "print() basics"
+order: 4
+moduleSlug: "01-running-python"
+---
+
+You have already met `print` — it is the function that puts text on the screen. In this section we look a little closer, because `print` is slightly more flexible than a first glance suggests, and those extra features are useful right from the start.
+
+**Multiple arguments.** When you call a function, the things you put between the parentheses are called **arguments**. You can give `print` more than one argument, separated by commas, and it will display them all on the same line with a space between each:
+
+```python
+print("Hello,", "world!")
+```
+
+This prints:
+
+```
+Hello, world!
+```
+
+Notice that `print` inserted a space between the two strings automatically. You did not write the space; `print` put it there for you. You can pass as many arguments as you like:
+
+```python
+print("one", "two", "three", "four")
+# one two three four
+```
+
+(That second line, starting with `#`, is a comment showing what the line above prints — a useful convention you will see often.)
+
+**Printing numbers and strings together.** Arguments to `print` do not have to all be strings. You can mix strings and numbers freely:
+
+```python
+age = 30
+print("I am", age, "years old.")
+# I am 30 years old.
+```
+
+Here `age` is a **variable** — a name that refers to a value, in this case the number `30`. We will cover variables properly in the next module; for now, just notice that `print` happily accepts both the string `"I am"` and the number `30` as arguments, and displays them side by side.
+
+**Changing the separator with `sep=`.** The space that `print` inserts between arguments is called the **separator**, and you can change it. You pass a **keyword argument** — an argument of the form `name=value` — called `sep`:
+
+```python
+print("2024", "11", "25", sep="-")
+# 2024-11-25
+
+print("a", "b", "c", sep=", ")
+# a, b, c
+
+print("no", "spaces", sep="")
+# nospaces
+```
+
+The `sep` argument can be any string, including the empty string `""`, which removes the separator entirely.
+
+**Changing the ending with `end=`.** Every call to `print` also adds a newline at the end by default, which is why two calls to `print` end up on two different lines:
+
+```python
+print("first")
+print("second")
+# first
+# second
+```
+
+The thing that ends the line — a **newline character** — is what `print` tacks on for you. You can change it by passing another keyword argument, `end=`:
+
+```python
+print("first", end=" ")
+print("second")
+# first second
+```
+
+Now the two calls end up on the **same** line, separated by the space we asked for. If you pass `end=""` you get no separator at all, and the next `print` will run immediately after.
+
+**Try this yourself.** In the REPL or in a `.py` file, experiment:
+
+```python
+print("Python", 3, 12, sep=".")
+print("progress", end="... ")
+print("done!")
+```
+
+Guess what each line prints before running it, then run it and check. Mismatches between your guess and the actual output are where learning happens — take a moment to understand every surprise.
+
+**A small note on numbers vs. strings.** `print` treats numbers and strings a little differently when you look closely. A string prints without quotation marks around it (`print("hi")` shows `hi`, not `"hi"`), and a number prints the way you would write it by hand (`print(3.14)` shows `3.14`). The REPL, by contrast, shows quotation marks around strings to make it obvious what type of value you are looking at. This difference is worth remembering: `print` is for **display**, the REPL is for **inspection**.

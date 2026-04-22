@@ -1,0 +1,65 @@
+---
+kind: section
+title: "f-strings (formatted strings)"
+order: 5
+moduleSlug: "03-strings"
+---
+
+In an earlier section we saw that you cannot use `+` to glue a string onto a number, and that the clean-but-clunky way to do it was to wrap the number in `str(...)`:
+
+```python
+name = "Alice"
+age = 30
+message = "Hi " + name + ", you are " + str(age) + " years old."
+```
+
+That works, but it is noisy and easy to get wrong. Python gives you a much nicer way to paste values into a string, called an **f-string** — short for "formatted string literal." You mark a string as an f-string by writing a small `f` immediately in front of the opening quote. Inside the string, anything wrapped in curly braces `{ ... }` is treated as *Python code*: it is evaluated, converted to text, and dropped into the result at that spot.
+
+```python
+name = "Alice"
+age = 30
+message = f"Hi {name}, you are {age} years old."
+print(message)
+# Hi Alice, you are 30 years old.
+```
+
+This is almost always what you want. The string you read in the source code looks very close to the sentence that ends up on the screen, which makes it easy to write *and* easy to read later. Notice that you did not have to call `str()` on `age` — f-strings do the conversion for you automatically.
+
+What goes inside the braces is any Python expression, not just a variable name. You can do arithmetic, call functions, look up items in a list, whatever you need:
+
+```python
+a = 5
+b = 7
+print(f"{a} plus {b} is {a + b}.")
+# 5 plus 7 is 12.
+```
+
+```python
+name = "alice"
+print(f"Your name in capitals is {name.upper()}.")
+# Your name in capitals is ALICE.
+```
+
+If you ever need a literal curly brace in the output, double it up: `{{` produces a single `{`, and `}}` produces a single `}`.
+
+F-strings also support **format specifications** — a little mini-language written after a colon inside the braces — for controlling how the value is displayed. You will not need this often when starting out, but two cases are worth seeing once:
+
+```python
+price = 3.14159
+print(f"Price: {price:.2f}")
+# Price: 3.14
+```
+
+The `:.2f` part says "format this number as a floating-point value, showing exactly two digits after the decimal point." The `f` means "float" and the `.2` means "two digits after the decimal." Similarly, you can fix the total *width* of a field, which is helpful for lining columns up:
+
+```python
+for word in ["cat", "hippopotamus", "ox"]:
+    print(f"{word:>15} : {len(word)}")
+#             cat : 3
+#    hippopotamus : 12
+#              ox : 2
+```
+
+The `:>15` part means "right-align this value in a field that is 15 characters wide." There is a whole mini-language of format specifiers for padding, alignment, precision, thousands separators, hex formatting, and more, but it is worth looking up on a case-by-case basis rather than trying to memorise all of it up front.
+
+The main thing to take away: **for almost any situation where you want to paste values into text, an f-string is the right tool.** It replaces long chains of `+` and `str(...)` with something much clearer.

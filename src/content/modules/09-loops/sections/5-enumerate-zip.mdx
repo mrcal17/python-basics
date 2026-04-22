@@ -1,0 +1,138 @@
+---
+kind: section
+title: "enumerate and zip"
+order: 5
+moduleSlug: "09-loops"
+---
+
+Two looping patterns come up so often that Python ships built-in helpers for them: getting both the index *and* the value of each item (`enumerate`), and looping over two lists in parallel (`zip`). Learn these and a lot of beginner for-loop code suddenly looks much shorter.
+
+## enumerate: index and value together
+
+You will often want to know *where* you are in a list — the index — as well as what the current item is. The clumsy way to do this is to loop over indices and manually look each item up:
+
+```python
+names = ["Ada", "Linus", "Grace"]
+
+for i in range(len(names)):
+    print(i, names[i])
+```
+
+That works, but it reads badly. Python has a cleaner way: **`enumerate`**. Wrap your collection in `enumerate(...)`, and the loop gives you a pair — index and value — on each pass:
+
+```python
+names = ["Ada", "Linus", "Grace"]
+
+for i, name in enumerate(names):
+    print(i, name)
+```
+
+Output:
+
+```
+0 Ada
+1 Linus
+2 Grace
+```
+
+Two variables before the `in`? Yes. When the loop produces a pair, Python lets you unpack the pair into two names at once. The first name gets the index; the second gets the value. You can call them whatever you want — `i, name` is just convention for "index and thing."
+
+Indexes from `enumerate` start at `0` by default. If you need them to start somewhere else — like numbering a menu from `1` — pass a second argument:
+
+```python
+items = ["coffee", "tea", "juice"]
+
+for number, drink in enumerate(items, start=1):
+    print(f"{number}. {drink}")
+```
+
+Output:
+
+```
+1. coffee
+2. tea
+3. juice
+```
+
+## zip: looping over two collections in parallel
+
+Suppose you have two lists of the same length — say, a list of names and a list of scores — and you want to pair them up. Without help, you would end up indexing one from the other:
+
+```python
+names = ["Ada", "Linus", "Grace"]
+scores = [95, 88, 91]
+
+for i in range(len(names)):
+    print(f"{names[i]}: {scores[i]}")
+```
+
+That works, but again, there is a cleaner way. **`zip`** takes two (or more) collections and gives you one item from each, paired together, on every iteration:
+
+```python
+names = ["Ada", "Linus", "Grace"]
+scores = [95, 88, 91]
+
+for name, score in zip(names, scores):
+    print(f"{name}: {score}")
+```
+
+Output:
+
+```
+Ada: 95
+Linus: 88
+Grace: 91
+```
+
+`zip` can take more than two arguments; three inputs give you triples, four give you quadruples, and so on:
+
+```python
+names = ["Ada", "Linus", "Grace"]
+ages = [36, 54, 85]
+roles = ["engineer", "engineer", "admiral"]
+
+for name, age, role in zip(names, ages, roles):
+    print(f"{name} ({age}): {role}")
+```
+
+## What if the lists are different lengths?
+
+`zip` stops when the **shortest** input runs out. Any extra items in the longer list are silently ignored:
+
+```python
+letters = ["a", "b", "c", "d"]
+numbers = [1, 2]
+
+for letter, number in zip(letters, numbers):
+    print(letter, number)
+```
+
+Output:
+
+```
+a 1
+b 2
+```
+
+This is sometimes exactly what you want — but it is also a classic source of hard-to-spot bugs, where you accidentally drop data because one list was longer than you realized. If you need Python to complain instead, pass `strict=True`:
+
+```python
+for letter, number in zip(letters, numbers, strict=True):
+    print(letter, number)
+```
+
+With `strict=True`, Python raises a `ValueError` if the inputs have different lengths. Use it whenever you *expect* the inputs to match — it turns a silent bug into a loud one.
+
+## Combining enumerate and zip
+
+Nothing stops you from using both in the same loop, by wrapping one inside the other:
+
+```python
+names = ["Ada", "Linus", "Grace"]
+scores = [95, 88, 91]
+
+for i, (name, score) in enumerate(zip(names, scores), start=1):
+    print(f"{i}. {name}: {score}")
+```
+
+The extra parentheses around `(name, score)` matter: they tell Python that those two names together are unpacking the pair that `zip` produced, while `i` is the index that `enumerate` is contributing.

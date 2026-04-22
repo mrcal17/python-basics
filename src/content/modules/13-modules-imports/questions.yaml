@@ -1,0 +1,419 @@
+- id: q01
+  type: mcq
+  question: "You write `import math`. How do you call the square-root function?"
+  choices:
+    - "`sqrt(4)`"
+    - "`math.sqrt(4)`"
+    - "`math[sqrt](4)`"
+    - "`import.math.sqrt(4)`"
+  answer: 1
+  explanation: "With plain `import math`, the module becomes available under the name `math`, and you reach into it with a dot: `math.sqrt(4)`. Writing just `sqrt(4)` would fail because no bare name `sqrt` was created — only the name `math` was."
+  section: "1-import-basics"
+  sectionTitle: "import"
+
+- id: q02
+  type: mcq
+  question: "What does `from math import sqrt` do?"
+  choices:
+    - "Imports the whole `math` module under the alias `sqrt`."
+    - "Imports only the name `sqrt` from `math` into the current file, so you can call it as `sqrt(...)` without the `math.` prefix."
+    - "Makes `sqrt` available only inside a `with` block."
+    - "Raises an error because you must use `import math` first."
+  answer: 1
+  explanation: "The `from module import name` form pulls a single name straight into your program. After `from math import sqrt`, calling `sqrt(4)` works directly — but the name `math` is not added to your program, so `math.pi` would raise a `NameError`."
+  section: "1-import-basics"
+  sectionTitle: "import"
+
+- id: q03
+  type: mcq
+  question: "What does `import numpy as np` do?"
+  choices:
+    - "Imports `numpy` and makes it available under the alias `np`."
+    - "Imports a module called `np` that is a shortcut for `numpy`."
+    - "Imports only the `np` submodule of `numpy`."
+    - "Asks pip to install `numpy` before importing."
+  answer: 0
+  explanation: "`import X as Y` imports module `X` but binds it to the name `Y` in your file. After `import numpy as np`, the name `numpy` does not exist in your program — only `np` does. This is a community convention for long or frequently-used module names."
+  section: "1-import-basics"
+  sectionTitle: "import"
+
+- id: q04
+  type: mcq
+  question: "You have a file `helpers.py` next to your script `main.py`. How do you import it from `main.py`?"
+  choices:
+    - "`import helpers.py`"
+    - "`import helpers`"
+    - "`include helpers`"
+    - "`from . import helpers.py`"
+  answer: 1
+  explanation: "The module name is the filename without the `.py` extension. You write `import helpers`, not `import helpers.py`. Python looks for `helpers.py` in the same folder as the script being run."
+  section: "2-your-own-modules"
+  sectionTitle: "Your own modules"
+
+- id: q05
+  type: mcq
+  question: "Which standard-library module would you reach for to work with file paths in a way that works on both Windows and macOS/Linux?"
+  choices:
+    - "`os`"
+    - "`json`"
+    - "`pathlib`"
+    - "`collections`"
+  answer: 2
+  explanation: "`pathlib` is the modern way to handle file paths. A `Path` object knows about forward vs. backward slashes automatically, and you can join segments with the `/` operator: `Path('data') / 'users.txt'`. `os` can also manipulate paths but is older and more error-prone."
+  section: "3-stdlib-tour"
+  sectionTitle: "Standard library tour"
+
+- id: q06
+  type: mcq
+  question: "Which function parses a JSON string into a Python object?"
+  choices:
+    - "`json.dump(s)`"
+    - "`json.loads(s)`"
+    - "`json.parse(s)`"
+    - "`json.read(s)`"
+  answer: 1
+  explanation: "`json.loads` is \"load from string\" — it takes a JSON string and returns a Python value. `json.dumps` does the reverse (Python to JSON string). `json.dump` and `json.load` (no `s`) work with file objects instead of strings. There is no `json.parse` in Python."
+  section: "3-stdlib-tour"
+  sectionTitle: "Standard library tour"
+
+- id: q07
+  type: mcq
+  question: "You have a `datetime` object and want to turn it into the string `\"2024-03-15\"`. Which method do you call?"
+  choices:
+    - "`dt.strptime(\"%Y-%m-%d\")`"
+    - "`dt.strftime(\"%Y-%m-%d\")`"
+    - "`dt.format(\"%Y-%m-%d\")`"
+    - "`str(dt, \"%Y-%m-%d\")`"
+  answer: 1
+  explanation: "`strftime` is \"format a datetime into a string.\" You already have the datetime and want text out, so it's `strftime`. `strptime` is the reverse (parse a string into a datetime). Mnemonic: `f` for format (output), `p` for parse (input)."
+  section: "4-datetime"
+  sectionTitle: "datetime (a deeper look)"
+
+- id: q08
+  type: mcq
+  question: "What does `timedelta(days=7)` represent?"
+  choices:
+    - "The specific date seven days from now."
+    - "A duration of seven days, which you can add to or subtract from a `datetime`."
+    - "The integer `7`."
+    - "A `datetime` with only the day field set."
+  answer: 1
+  explanation: "A `timedelta` is a duration — an amount of time, not a moment. You combine it with a `datetime` (e.g. `now + timedelta(days=7)`) to get another `datetime`. Subtracting two `datetime` objects also gives you a `timedelta`."
+  section: "4-datetime"
+  sectionTitle: "datetime (a deeper look)"
+
+- id: q09
+  type: mcq
+  question: "What does `pip install requests` do?"
+  choices:
+    - "Downloads the `requests` package from PyPI and installs it into your Python, making it importable."
+    - "Creates a new file called `requests.py` in your current folder."
+    - "Imports `requests` into the current Python session."
+    - "Adds `requests` to the standard library."
+  answer: 0
+  explanation: "`pip` is Python's package installer. It fetches the named package from PyPI (the Python Package Index) and installs it so that `import requests` works. You run `pip` from the terminal, not from inside Python, and you only need to install once — not every time you run your script."
+  section: "5-pip"
+  sectionTitle: "pip and external packages"
+
+- id: q10
+  type: mcq
+  question: "What does the line `if __name__ == \"__main__\":` do?"
+  choices:
+    - "It's a Python idiom that has no real effect."
+    - "It runs the block below only when the file is executed directly, not when it's imported by another file."
+    - "It defines a function called `main`."
+    - "It ensures the file can be imported but not executed."
+  answer: 1
+  explanation: "`__name__` is `\"__main__\"` when a file is run directly (`python my_file.py`), and equals the module's own name when the file is imported. Guarding the main logic with this `if` lets a single file act both as a usable library (import doesn't trigger the logic) and as a runnable script (direct execution does)."
+  section: "6-if-main"
+  sectionTitle: "if __name__ == '__main__':"
+
+- id: q11
+  type: predict-output
+  code: |
+    import math
+
+    print(math.sqrt(25))
+    print(math.floor(3.9))
+    print(math.ceil(3.1))
+  accepted:
+    - "5.0\n3\n4"
+    - "5.0\n3\n4\n"
+  explanation: "`math.sqrt(25)` returns `5.0` (always a float). `math.floor(3.9)` rounds down to `3`. `math.ceil(3.1)` rounds up to `4`. Both `floor` and `ceil` return integers."
+  section: "3-stdlib-tour"
+  sectionTitle: "Standard library tour"
+
+- id: q12
+  type: predict-output
+  code: |
+    from math import pi, sqrt
+
+    print(sqrt(4))
+    print(round(pi, 2))
+  accepted:
+    - "2.0\n3.14"
+    - "2.0\n3.14\n"
+  explanation: "`from math import pi, sqrt` pulls both names in directly, so you can write `sqrt(4)` and `pi` without a `math.` prefix. `sqrt(4)` is `2.0`, and `round(pi, 2)` rounds `3.141592...` to two decimal places, giving `3.14`."
+  section: "1-import-basics"
+  sectionTitle: "import"
+
+- id: q13
+  type: predict-output
+  code: |
+    from datetime import datetime, timedelta
+
+    d = datetime(2024, 1, 1)
+    later = d + timedelta(days=10)
+    print(later.year)
+    print(later.month)
+    print(later.day)
+  accepted:
+    - "2024\n1\n11"
+    - "2024\n1\n11\n"
+  explanation: "Starting from January 1, 2024 and adding a `timedelta` of 10 days gives January 11, 2024. `timedelta` correctly handles month and year rollover, but here we stay within January."
+  section: "4-datetime"
+  sectionTitle: "datetime (a deeper look)"
+
+- id: q14
+  type: predict-output
+  code: |
+    from datetime import datetime
+
+    dt = datetime(2024, 3, 15, 9, 5)
+    print(dt.strftime("%Y-%m-%d"))
+    print(dt.strftime("%H:%M"))
+  accepted:
+    - "2024-03-15\n09:05"
+    - "2024-03-15\n09:05\n"
+  explanation: "`%Y` is the four-digit year, `%m` is the zero-padded month, `%d` is the zero-padded day. `%H` is the hour on a 24-hour clock (also zero-padded), and `%M` is the zero-padded minute. So the outputs are `2024-03-15` and `09:05`."
+  section: "4-datetime"
+  sectionTitle: "datetime (a deeper look)"
+
+- id: q15
+  type: predict-output
+  code: |
+    import json
+
+    data = {"name": "Ada", "age": 30}
+    text = json.dumps(data)
+    back = json.loads(text)
+    print(type(text).__name__)
+    print(back["name"])
+    print(back["age"] + 1)
+  accepted:
+    - "str\nAda\n31"
+    - "str\nAda\n31\n"
+  explanation: "`json.dumps` converts the dict into a JSON string (`type(text).__name__` is `'str'`). `json.loads` converts the string back into a dict. `back[\"name\"]` is `\"Ada\"`, and `back[\"age\"]` is still the integer `30`, so adding `1` gives `31`."
+  section: "3-stdlib-tour"
+  sectionTitle: "Standard library tour"
+
+- id: q16
+  type: predict-output
+  code: |
+    from collections import Counter
+
+    words = ["apple", "pear", "apple", "banana", "pear", "apple"]
+    c = Counter(words)
+    print(c["apple"])
+    print(c["banana"])
+    print(c["grape"])
+  accepted:
+    - "3\n1\n0"
+    - "3\n1\n0\n"
+  explanation: "`Counter` tallies occurrences: `apple` appears 3 times, `banana` appears once. A missing key on a `Counter` returns `0` instead of raising `KeyError` — one of the nicer conveniences over a plain dict."
+  section: "3-stdlib-tour"
+  sectionTitle: "Standard library tour"
+
+- id: q17
+  type: predict-output
+  code: |
+    # File run directly as: python this_file.py
+    def main():
+        print("running main")
+
+    print("top level")
+    if __name__ == "__main__":
+        main()
+  accepted:
+    - "top level\nrunning main"
+    - "top level\nrunning main\n"
+  explanation: "When the file is run directly, every top-level statement executes in order. `print(\"top level\")` runs first. Then the `if` checks `__name__`, which is `\"__main__\"` because the file was run directly, so the condition is true and `main()` runs, printing `running main`."
+  section: "6-if-main"
+  sectionTitle: "if __name__ == '__main__':"
+
+- id: q18
+  type: predict-output
+  code: |
+    from pathlib import Path
+
+    p = Path("data") / "users" / "ada.txt"
+    print(p.name)
+    print(p.suffix)
+    print(p.stem)
+  accepted:
+    - "ada.txt\n.txt\nada"
+    - "ada.txt\n.txt\nada\n"
+  explanation: "A `Path` has attributes for its parts: `.name` is the final segment (`ada.txt`), `.suffix` is the file extension including the dot (`.txt`), and `.stem` is the filename without the extension (`ada`). The `/` operator on a `Path` joins segments."
+  section: "3-stdlib-tour"
+  sectionTitle: "Standard library tour"
+
+- id: q19
+  type: fix-bug
+  prompt: "The script should print the square root of 9, but it crashes on import. Fix it."
+  starter: |
+    import math.sqrt
+
+    def main():
+        print(math.sqrt(9))
+
+    if __name__ == "__main__":
+        main()
+  tests: |
+    def test_sqrt_nine():
+        from starter import main
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            main()
+        assert buf.getvalue().strip() == "3.0"
+  explanation: "`import math.sqrt` is invalid because `math.sqrt` is a function, not a module — you can only `import` a module (or submodule). The fix is either `import math` (then call `math.sqrt(9)` — already done in the code) or `from math import sqrt` (and then call `sqrt(9)`). Simplest fix: change the first line to `import math`."
+  section: "1-import-basics"
+  sectionTitle: "import"
+
+- id: q20
+  type: fix-bug
+  prompt: "This script tries to format a date but crashes. Fix the import."
+  starter: |
+    import datetime
+
+    def main():
+        dt = datetime(2024, 3, 15)
+        print(dt.strftime("%Y-%m-%d"))
+
+    if __name__ == "__main__":
+        main()
+  tests: |
+    def test_format():
+        from starter import main
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            main()
+        assert buf.getvalue().strip() == "2024-03-15"
+  explanation: "The module is called `datetime`, and inside it there is a class also called `datetime`. With `import datetime`, the name `datetime` refers to the module, and you would need `datetime.datetime(2024, 3, 15)`. The cleaner fix is `from datetime import datetime` — now the name `datetime` refers to the class, and `datetime(2024, 3, 15)` works."
+  section: "4-datetime"
+  sectionTitle: "datetime (a deeper look)"
+
+- id: q21
+  type: fix-bug
+  prompt: "The script should parse the string `\"2024-03-15\"` into a `datetime`. Fix it."
+  starter: |
+    from datetime import datetime
+
+    def main():
+        dt = datetime.strftime("2024-03-15", "%Y-%m-%d")
+        print(dt.year)
+
+    if __name__ == "__main__":
+        main()
+  tests: |
+    def test_year():
+        from starter import main
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            main()
+        assert buf.getvalue().strip() == "2024"
+  explanation: "The code calls `strftime` (format a datetime into a string), but we're trying to do the reverse: parse a string into a datetime. The correct method is `strptime`. Replace `strftime` with `strptime` and the call becomes `datetime.strptime(\"2024-03-15\", \"%Y-%m-%d\")`. Mnemonic: `p` for parse (input), `f` for format (output)."
+  section: "4-datetime"
+  sectionTitle: "datetime (a deeper look)"
+
+- id: q22
+  type: fix-bug
+  prompt: "The `main()` function is supposed to run only when this file is executed directly, but it currently runs even when the file is imported. Fix it."
+  starter: |
+    def main():
+        print("Hello from main!")
+
+    main()
+  tests: |
+    def test_not_run_on_import():
+        import io, contextlib, importlib, sys
+        sys.modules.pop("starter", None)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            import starter  # importing should NOT print "Hello from main!"
+        assert "Hello from main!" not in buf.getvalue()
+    def test_main_still_callable():
+        from starter import main
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            main()
+        assert buf.getvalue().strip() == "Hello from main!"
+  explanation: "Calling `main()` at the top level means it runs both when the file is executed directly *and* when it is imported. Wrap the call in `if __name__ == \"__main__\": main()`. That way, `__name__` is `\"__main__\"` only when the file is run directly, and the call is skipped on import."
+  section: "6-if-main"
+  sectionTitle: "if __name__ == '__main__':"
+
+- id: q23
+  type: refactor
+  prompt: "Refactor this script to use proper imports. Replace the star import with explicit imports of only the names used (`sqrt` and `pi`). Do not change the function's behavior."
+  starter: |
+    from math import *
+
+    def circle_info(radius):
+        return {
+            "area": pi * radius * radius,
+            "diagonal": sqrt(2) * radius,
+        }
+  tests: |
+    def test_area_zero():
+        assert circle_info(0)["area"] == 0
+    def test_area_one():
+        from math import pi as _pi
+        assert circle_info(1)["area"] == _pi
+    def test_diagonal_one():
+        from math import sqrt as _sqrt
+        assert circle_info(1)["diagonal"] == _sqrt(2)
+    def test_no_star_import():
+        import inspect, starter
+        source = inspect.getsource(starter)
+        assert "import *" not in source
+  explanation: "`from math import *` pulls every public name out of `math` into the current file, which pollutes the namespace and makes it hard to tell where names came from. Replace it with `from math import sqrt, pi` — that imports exactly the two names the function uses, and nothing else. (Even better in a real project would be `import math` and then `math.sqrt` / `math.pi`, but either explicit form is a massive improvement over `*`.)"
+  section: "1-import-basics"
+  sectionTitle: "import"
+
+- id: q24
+  type: refactor
+  prompt: "This script mixes library code (a helper function) with main-script code (a demo run) at the top level. Refactor so the demo only runs when the file is executed directly, not when it is imported. Keep `add` importable and behaving the same."
+  starter: |
+    def add(a, b):
+        return a + b
+
+    # Demo — runs unconditionally, including on import
+    print("adding 2 + 3:")
+    print(add(2, 3))
+  tests: |
+    def test_add_still_works():
+        from starter import add
+        assert add(2, 3) == 5
+        assert add(-1, 1) == 0
+    def test_demo_not_run_on_import():
+        import io, contextlib, sys
+        sys.modules.pop("starter", None)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            import starter
+        assert "adding 2 + 3" not in buf.getvalue()
+  explanation: "Move the demo code into a function (e.g. `main()`), and call it only from inside an `if __name__ == \"__main__\":` guard. The resulting file is usable as both a library (`from starter import add`) and a script (`python starter.py`). This is the standard Python pattern — once you see it, you'll see it everywhere."
+  section: "6-if-main"
+  sectionTitle: "if __name__ == '__main__':"
+
+- id: q25
+  type: short-answer
+  prompt: "Explain in one or two sentences what happens when Python executes the line `from math import sqrt`. Mention both what becomes available in your program and what does *not* become available."
+  accepted:
+    - "Only the name `sqrt` is added to your program, so you can call `sqrt(...)` directly, but the name `math` is not added, so `math.pi` would raise a NameError."
+  explanation: "`from module import name` does two things: it locates and loads the module (running it once, if it hasn't been run already), and it binds only the specific imported name in the current file. The module itself does not get a name in your program, so you cannot use `math.pi`, `math.floor`, or anything else from `math` unless you import those too. This is different from `import math`, which binds the module itself under the name `math`."
+  section: "1-import-basics"
+  sectionTitle: "import"

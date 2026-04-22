@@ -1,0 +1,91 @@
+---
+kind: section
+title: "Variables and assignment"
+order: 1
+moduleSlug: "02-variables-and-types"
+---
+
+A **variable** is a name that points to a value. To create one, you write the name, an equals sign, and the value:
+
+```python
+x = 5
+```
+
+Read this as "let `x` stand for `5`." Python calls the `=` sign the **assignment operator**, and this whole line an **assignment statement**. From now on, whenever you use `x`, Python will substitute in the value `5`:
+
+```python
+x = 5
+print(x)        # 5
+print(x + 1)    # 6
+print(x * x)    # 25
+```
+
+Notice that `=` is not the same as the equals sign from math class. In math, `x = 5` is a claim that both sides are the same. In Python, `=` is an instruction: "take the value on the right and attach the name on the left to it." The left side must be a single name; you can't write `5 = x`.
+
+## Reassignment
+
+A variable isn't a permanent label. You can point the same name at a new value whenever you want, by just assigning again:
+
+```python
+x = 5
+print(x)    # 5
+x = 10
+print(x)    # 10
+x = "hello"
+print(x)    # hello
+```
+
+Each assignment replaces what `x` points to. The old value is forgotten (unless another variable still points to it).
+
+You can also use the current value of a variable to compute its next value:
+
+```python
+score = 0
+score = score + 10   # now 10
+score = score + 5    # now 15
+```
+
+Python reads the right side first, using the current value of `score`, then assigns the result back to `score`.
+
+## Naming rules
+
+Python is strict about what you can name a variable. The rules:
+
+1. A name can only contain **letters**, **digits**, and **underscores** (`_`).
+2. A name **cannot start with a digit**. So `x1` is fine, but `1x` is a syntax error.
+3. A name **cannot be a Python keyword** — words Python has reserved for its own grammar, like `if`, `for`, `while`, `def`, `class`, `True`, `False`, `None`, `and`, `or`, `not`, `return`, `import`. (There are about 35 of these; you'll learn them as you go.)
+4. Names are **case-sensitive**: `age`, `Age`, and `AGE` are three different variables.
+
+Examples of legal names: `x`, `user_name`, `total_2024`, `_hidden`, `pi`.
+
+Examples of illegal names: `2cool` (starts with digit), `my-name` (contains `-`), `class` (keyword), `user name` (contains a space).
+
+## The snake_case convention
+
+Beyond the hard rules above, Python has a strong **convention** for multi-word names: use lowercase letters with underscores between words. This is called **snake_case**:
+
+```python
+first_name = "Ada"
+total_score = 100
+is_ready = True
+```
+
+You *could* also write `firstName` or `TotalScore`, and Python wouldn't complain. But Python programmers overwhelmingly agree on snake_case, and code that follows the convention is easier for other people (and future you) to read. Stick with it.
+
+## Good names matter
+
+One last thing. Python doesn't care what you call your variables, but the humans reading your code do. A variable named `x` tells the reader nothing. A variable named `total_price` tells them exactly what's inside. Prefer descriptive names unless the variable's role is obvious (like a short-lived counter in a loop).
+
+```python
+# hard to read:
+a = 19.99
+b = 3
+c = a * b
+
+# much clearer:
+price = 19.99
+quantity = 3
+total = price * quantity
+```
+
+Both pieces of code do the same thing. Only one of them makes sense to a human.
